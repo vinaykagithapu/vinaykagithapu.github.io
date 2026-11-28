@@ -2,7 +2,7 @@
 sidebar_position: 1
 slug: /ai-tools
 title: AI Tools
-description: A curated guide to AI coding tools — OpenCode, Herdr, DeepSeek Harness, Cursor, Claude Code, and how to choose the right one for your workflow.
+description: A curated guide to AI coding tools — OpenCode, Herdr, DeepSeek Harness, Hex, Cursor, Claude Code, and how to choose the right one for your workflow.
 ---
 
 # AI Tools
@@ -16,6 +16,7 @@ AI coding tools have moved from autocomplete to **autonomous agents** that can r
 | **OpenCode** | Terminal coding agent | Complex multi-file changes, builds, tests, deploys | ✅ | Any (Anthropic, OpenAI, Google, OpenRouter, local…) |
 | **Herdr** | Agent workspace manager | Running several agents in parallel, durable sessions, SSH/remote work | ✅ | N/A — it hosts any agent |
 | **DeepSeek Harness** | Agent harness / runtime | Swappable models and tools, auditable runs, CI and SDK automation | ✅ | DeepSeek, Anthropic, OpenAI, Gemini, any compatible gateway |
+| **Hex** | Local voice dictation | Speaking into any app: prompts, notes, PRs, terminal commands | ✅ | On-device speech models (Parakeet, Whisper, Qwen3-ASR, …) |
 | **Cursor** | AI code editor | In-editor AI chat, autocomplete, multi-file edits | ❌ | Claude, GPT-4, etc. |
 | **Claude Code** | Terminal coding agent | Terminal-native agentic coding with Claude | ❌ | Claude (Anthropic) |
 
@@ -47,6 +48,17 @@ OpenCode turns your terminal into a workshop where AI does the labor and you mak
 - **Fix a repo end to end** → [Walkthrough](/docs/ai-tools/deepseek-harness/workflow-walkthrough)
 - **Full DeepSeek Harness guide** → [DeepSeek Harness docs](/docs/ai-tools/deepseek-harness)
 
+## Hex
+
+**Hex** is free, open-source (MIT) **local voice dictation** from Anomaly, the OpenCode team. Hold a shortcut, speak, and the text is pasted at your cursor in whatever app has focus — transcribed by a model running on your own machine, with no account and no upload. It works in editors, browsers, chat, and terminals, keeps a local History, and exposes a CLI with JSON replies plus a TypeScript transform pipeline.
+
+- **What it is** → [What is Hex?](/docs/ai-tools/hex/what-is-hex)
+- **Install & first dictation** → [Getting started](/docs/ai-tools/hex/getting-started)
+- **The daily loop** → [Dictation workflow](/docs/ai-tools/hex/dictation-workflow)
+- **Full Hex guide** → [Hex docs](/docs/ai-tools/hex)
+
+Hex is the input layer of an AI workflow: dictate the intent into OpenCode or Claude Code, then let the agent do the typing that needs precision.
+
 ## Cursor
 
 **Cursor** is an AI-native code editor (a fork of VS Code) that brings AI chat, autocomplete, and multi-file editing directly into the editor. It's a great choice when you want AI pair-programming inside a familiar IDE with a graphical interface.
@@ -70,11 +82,12 @@ OpenCode turns your terminal into a workshop where AI does the labor and you mak
 | Open source, any model, full repo agency | **OpenCode** |
 | Several agents at once, durable sessions, remote/SSH work | **Herdr** |
 | A swappable model/tool/loop runtime with auditable runs and CI automation | **DeepSeek Harness** |
+| Dictate text into any app, privately, without a subscription | **Hex** |
 | AI inside a visual IDE/editor | **Cursor** |
 | A terminal agent powered by Claude | **Claude Code** |
 
-OpenCode, Cursor, and Claude Code all write, edit, and run code. OpenCode is the fully open-source, model-agnostic one — the default recommendation on this site. Herdr is the complement: put OpenCode, Claude Code, and Codex side by side in one persistent, agent-aware workspace. DeepSeek Harness goes one level deeper: it exposes the harness itself, so you can change the tools, the loop, the log, and the sandbox without forking anything.
+OpenCode, Cursor, and Claude Code all write, edit, and run code. OpenCode is the fully open-source, model-agnostic one — the default recommendation on this site. Herdr is the complement: put OpenCode, Claude Code, and Codex side by side in one persistent, agent-aware workspace. DeepSeek Harness goes one level deeper: it exposes the harness itself, so you can change the tools, the loop, the log, and the sandbox without forking anything. Hex covers the input side: it turns speech into text locally, so the prompt, the issue, or the standup note arrives without typing.
 
 ---
 
-> **Next:** Pick a tool above, or dive into the full [OpenCode guide](/docs/ai-tools/opencode/what-is-opencode), the [Herdr guide](/docs/ai-tools/herdr), or the [DeepSeek Harness guide](/docs/ai-tools/deepseek-harness).
+> **Next:** Pick a tool above, or dive into the full [OpenCode guide](/docs/ai-tools/opencode/what-is-opencode), the [Herdr guide](/docs/ai-tools/herdr), the [DeepSeek Harness guide](/docs/ai-tools/deepseek-harness), or the [Hex guide](/docs/ai-tools/hex).
