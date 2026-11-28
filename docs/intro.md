@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 slug: /intro
-sidebar_label: Welcome to My Tutorials
+sidebar_label: Start Here
 title: Welcome to My Tutorials
 hide_title: true
 ---
