@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 7
 slug: /ai-tools/claude-code
 title: Claude Code
 description: Claude Code — Anthropic's terminal-native coding agent powered by Claude models.

@@ -29,7 +29,7 @@ hide_title: true
 
 </div>
 
-New here? Start with the **[OpenCode Guide](/docs/ai-tools/opencode/what-is-opencode)** — OpenCode (the open-source AI coding agent) from zero to power user — then the **[Herdr Guide](/docs/ai-tools/herdr)** for running several agents in parallel without losing a session, and the **[DeepSeek Harness Guide](/docs/ai-tools/deepseek-harness)** for an agent runtime you can take apart and rebuild.
+New here? Start with the **[OpenCode Guide](/docs/ai-tools/opencode/what-is-opencode)** — OpenCode (the open-source AI coding agent) from zero to power user — then the **[Herdr Guide](/docs/ai-tools/herdr)** for running several agents in parallel without losing a session, the **[DeepSeek Harness Guide](/docs/ai-tools/deepseek-harness)** for an agent runtime you can take apart and rebuild, and the **[Hex Guide](/docs/ai-tools/hex)** for local voice dictation that types what you say into any app.
 
 ## What You'll Find Here
 
@@ -92,7 +92,7 @@ New here? Start with the **[OpenCode Guide](/docs/ai-tools/opencode/what-is-open
       </svg>
     </span>
     <span className="track-title">AI Tools</span>
-    <span className="track-text">A practical guide to AI coding tools — OpenCode, Herdr, DeepSeek Harness, Cursor, and Claude Code — and how to choose the right one for your workflow.</span>
+    <span className="track-text">A practical guide to AI coding tools — OpenCode, Herdr, DeepSeek Harness, Hex, Cursor, and Claude Code — and how to choose the right one for your workflow.</span>
     <span className="track-more">Explore AI Tools →</span>
   </a>
 </div>
