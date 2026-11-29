@@ -35,7 +35,7 @@ You should be comfortable with a terminal, Git, and one programming language. Yo
 | # | Module | What you will be able to do | Status |
 |---|---|---|---|
 | 1 | **[Foundations](/docs/devops/foundations/what-is-devops)** | Explain the delivery loop, measure it with DORA metrics, and choose the right team shape | **Available** |
-| 2 | Containers | Build small, reproducible images and run a service with Compose | Planned |
+| 2 | **[Containers](/docs/devops/containers/why-containers)** | Build small, reproducible images and run a service with Compose | **Available** |
 | 3 | CI/CD | Design a pipeline that builds once, tests honestly, and promotes the same artifact | Planned |
 | 4 | Infrastructure as Code | Provision environments with Terraform, manage state, and detect drift | Planned |
 | 5 | Kubernetes | Run, expose, scale, and debug a real workload | Planned |
@@ -44,7 +44,7 @@ You should be comfortable with a terminal, Git, and one programming language. Yo
 | 8 | Reliability | Write runbooks, run incident response, and learn from postmortems | Planned |
 | 9 | Platform engineering | Turn the golden path into a self-service platform | Planned |
 
-Modules 2–9 are being written next. The foundations module is complete and self-contained.
+Modules 3–9 are being written next. The foundations and containers modules are complete and self-contained.
 
 ## How each module works
 

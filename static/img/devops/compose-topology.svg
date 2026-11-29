@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="cmpTitle cmpDesc">
+  <title id="cmpTitle">A Compose project for checkout-api and Postgres</title>
+  <desc id="cmpDesc">A dashed project boundary contains an api service publishing port 8080 and a Postgres service on the internal network with a named volume. A healthcheck gates startup, the api reaches the database by service name, and configuration arrives from an env file. Outside the boundary, a browser calls localhost:8080.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 13.5px; fill: #94a3b8; }
+      .box { font-size: 12.5px; font-weight: 700; fill: #e2e8f0; }
+      .tiny { font-size: 11px; fill: #64748b; }
+      .small { font-size: 12px; fill: #94a3b8; }
+      .flow { stroke-dasharray: 5 6; animation: cmDash 1.2s linear infinite; }
+      .pulse { animation: cmPulse 2.2s ease-in-out infinite; }
+      @keyframes cmDash { to { stroke-dashoffset: -22; } }
+      @keyframes cmPulse { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="cmArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="cmArrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="470" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">One command, two services, one network</text>
+  <text x="32" y="62" class="sub">Compose is a local orchestration spec: images, config, health, and DNS names that match production patterns.</text>
+
+  <!-- browser outside -->
+  <rect x="32" y="128" width="150" height="90" rx="9" fill="#101728" stroke="#22304a"/>
+  <text x="48" y="154" class="box">browser</text>
+  <text x="48" y="176" class="tiny">curl / UI</text>
+  <text x="48" y="196" class="tiny" fill="#67e8f9">localhost:8080</text>
+
+  <line x1="186" y1="173" x2="262" y2="173" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#cmArrow)"/>
+  <text x="192" y="162" class="tiny" fill="#67e8f9">publish</text>
+
+  <!-- project boundary -->
+  <rect x="240" y="88" width="728" height="292" rx="14" fill="#0c1322" stroke="#22304a" stroke-dasharray="7 6"/>
+  <text x="260" y="112" class="tiny" fill="#67e8f9">compose project · checkout</text>
+
+  <!-- api service -->
+  <rect x="268" y="132" width="300" height="196" rx="10" fill="#101728" stroke="#22d3ee"/>
+  <text x="286" y="158" class="box">api</text>
+  <text x="286" y="180" class="tiny">image: checkout-api:1.8.0</text>
+  <text x="286" y="200" class="tiny">ports: 8080:8080</text>
+  <text x="286" y="220" class="tiny">env_file: .env</text>
+  <text x="286" y="240" class="tiny">depends_on: db (healthy)</text>
+  <rect x="286" y="256" width="264" height="52" rx="7" fill="#0a0f1c" stroke="#1e2940"/>
+  <text x="300" y="276" class="tiny" fill="#34d399">healthcheck</text>
+  <text x="300" y="294" class="tiny">GET /healthz every 10s</text>
+
+  <!-- db service -->
+  <rect x="636" y="132" width="300" height="196" rx="10" fill="#101728" stroke="#818cf8"/>
+  <text x="654" y="158" class="box">db</text>
+  <text x="654" y="180" class="tiny">image: postgres:16-alpine</text>
+  <text x="654" y="200" class="tiny">env: POSTGRES_DB/USER</text>
+  <text x="654" y="220" class="tiny">volumes: pgdata:/var/lib/…</text>
+  <text x="654" y="240" class="tiny">no published port</text>
+  <rect x="654" y="256" width="264" height="52" rx="7" fill="#0a0f1c" stroke="#1e2940"/>
+  <text x="668" y="276" class="tiny" fill="#34d399">healthcheck</text>
+  <text x="668" y="294" class="tiny">pg_isready -U checkout</text>
+
+  <!-- api -> db -->
+  <line x1="568" y1="186" x2="630" y2="186" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#cmArrow)"/>
+  <text x="572" y="174" class="tiny" fill="#67e8f9">db:5432</text>
+
+  <!-- volume -->
+  <path d="M 744 345 v 12 c 0 6 19 11 42 11 s 42 -5 42 -11 v -12" fill="#101728" stroke="#818cf8"/>
+  <ellipse cx="786" cy="345" rx="42" ry="11" fill="#101728" stroke="#818cf8"/>
+  <text x="840" y="361" class="tiny" fill="#a5b4fc">pgdata</text>
+  <line x1="786" y1="328" x2="786" y2="344" stroke="#818cf8" stroke-width="1.6" stroke-dasharray="4 5"/>
+
+  <!-- footer -->
+  <rect x="32" y="392" width="580" height="56" rx="10" fill="#0f1b2e" stroke="#22304a"/>
+  <text x="50" y="414" class="small" fill="#e2e8f0">Service names are DNS names</text>
+  <text x="50" y="434" class="tiny">Inside the network, the API connects to <tspan fill="#67e8f9">db:5432</tspan> — no IPs, no hosts file.</text>
+</svg>
