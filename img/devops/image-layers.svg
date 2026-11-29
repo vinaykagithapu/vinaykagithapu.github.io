@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="layTitle layDesc">
+  <title id="layTitle">How a Dockerfile becomes an image digest</title>
+  <desc id="layDesc">Three columns. Dockerfile instructions on the left are executed top to bottom. The middle column stacks the resulting layers: base image, dependency download, and source build are cached and reused, while the final binary copy is rebuilt. The right column shows the immutable image, its digest, and the registry it is pushed to.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 13.5px; fill: #94a3b8; }
+      .col { font-size: 11.5px; font-weight: 700; letter-spacing: 1px; fill: #67e8f9; }
+      .code { font-size: 11.5px; fill: #cbd5e1; }
+      .box { font-size: 12px; font-weight: 700; fill: #e2e8f0; }
+      .tiny { font-size: 11px; fill: #64748b; }
+      .small { font-size: 12.5px; fill: #94a3b8; }
+      .hit { animation: layHit 3s ease-in-out infinite; }
+      .hit-2 { animation: layHit 3s ease-in-out infinite; animation-delay: .4s; }
+      .hit-3 { animation: layHit 3s ease-in-out infinite; animation-delay: .8s; }
+      .miss { animation: layMiss 3s ease-in-out infinite; }
+      .flow { stroke-dasharray: 5 6; animation: layDash 1.2s linear infinite; }
+      @keyframes layHit { 0%, 100% { opacity: .55; } 45%, 70% { opacity: 1; } }
+      @keyframes layMiss { 0%, 100% { opacity: 1; } 45%, 70% { opacity: .5; } }
+      @keyframes layDash { to { stroke-dashoffset: -22; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="layArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="520" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">A Dockerfile is a recipe; layers are the cache</text>
+  <text x="32" y="62" class="sub">Each instruction that changes the filesystem creates a layer. Unchanged layers are reused, so order matters.</text>
+
+  <!-- Dockerfile column -->
+  <text x="32" y="96" class="col">DOCKERFILE</text>
+  <rect x="32" y="106" width="300" height="286" rx="10" fill="#0a0f1c" stroke="#1e2940"/>
+  <g class="code">
+    <text x="48" y="130" fill="#67e8f9">FROM</text><text x="102" y="130">golang:1.23 AS build</text>
+    <text x="48" y="152" fill="#67e8f9">COPY</text><text x="102" y="152">go.mod go.sum ./</text>
+    <text x="48" y="174" fill="#67e8f9">RUN</text><text x="102" y="174">go mod download</text>
+    <text x="48" y="196" fill="#67e8f9">COPY</text><text x="102" y="196">. .</text>
+    <text x="48" y="218" fill="#67e8f9">RUN</text><text x="102" y="218">go build -o /out/api</text>
+    <text x="48" y="246" fill="#67e8f9">FROM</text><text x="102" y="246">alpine:3.20</text>
+    <text x="48" y="268" fill="#67e8f9">COPY</text><text x="102" y="268">--from=build /out/api /</text>
+    <text x="48" y="290" fill="#67e8f9">USER</text><text x="102" y="290">app</text>
+    <text x="48" y="312" fill="#67e8f9">ENTRYPOINT</text><text x="102" y="312">["/api"]</text>
+  </g>
+  <text x="48" y="344" class="tiny">go.mod copied before source so</text>
+  <text x="48" y="362" class="tiny">dependency layers survive edits</text>
+  <text x="48" y="380" class="tiny" fill="#67e8f9">the most-edited line goes last</text>
+
+  <!-- layers column -->
+  <text x="364" y="96" class="col">LAYERS</text>
+  <g>
+    <rect x="364" y="106" width="260" height="40" rx="7" fill="#101728" stroke="#22d3ee"/>
+    <text x="380" y="131" class="box">base · golang:1.23</text>
+    <text x="596" y="131" text-anchor="end" class="tiny" fill="#34d399">cached</text>
+
+    <rect x="364" y="152" width="260" height="40" rx="7" fill="#101728" stroke="#22304a" class="hit"/>
+    <text x="380" y="177" class="box">go.mod · go.sum</text>
+    <text x="596" y="177" text-anchor="end" class="tiny" fill="#34d399">cached</text>
+
+    <rect x="364" y="198" width="260" height="40" rx="7" fill="#101728" stroke="#22304a" class="hit-2"/>
+    <text x="380" y="223" class="box">module cache</text>
+    <text x="596" y="223" text-anchor="end" class="tiny" fill="#34d399">cached</text>
+
+    <rect x="364" y="244" width="260" height="40" rx="7" fill="#101728" stroke="#fbbf24" class="miss"/>
+    <text x="380" y="269" class="box">source + build</text>
+    <text x="596" y="269" text-anchor="end" class="tiny" fill="#fbbf24">rebuilt</text>
+
+    <rect x="364" y="290" width="260" height="40" rx="7" fill="#101728" stroke="#818cf8"/>
+    <text x="380" y="315" class="box">runtime + binary</text>
+    <text x="596" y="315" text-anchor="end" class="tiny" fill="#a5b4fc">~27 MB</text>
+  </g>
+  <text x="364" y="352" class="tiny">a change to one layer invalidates</text>
+  <text x="364" y="370" class="tiny">every layer below it</text>
+  <text x="364" y="388" class="tiny" fill="#67e8f9">hence: dependencies first, source last</text>
+
+  <!-- image column -->
+  <text x="676" y="96" class="col">IMAGE</text>
+  <rect x="676" y="106" width="292" height="130" rx="10" fill="#101728" stroke="#818cf8"/>
+  <text x="694" y="132" class="box">ghcr.io/acme/checkout-api</text>
+  <text x="694" y="154" class="tiny">tag</text>
+  <text x="728" y="154" class="small" fill="#cbd5e1">:1.8.0</text>
+  <text x="694" y="178" class="tiny">digest</text>
+  <text x="748" y="178" class="small" fill="#a5b4fc">sha256:4b1e…</text>
+  <text x="694" y="204" class="tiny">platform</text>
+  <text x="768" y="204" class="small" fill="#cbd5e1">linux/amd64</text>
+  <text x="694" y="224" class="tiny" fill="#67e8f9">immutable once pushed</text>
+
+  <line x1="822" y1="240" x2="822" y2="272" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#layArrow)"/>
+  <text x="832" y="260" class="tiny" fill="#67e8f9">push</text>
+
+  <rect x="676" y="278" width="292" height="114" rx="10" fill="#101728" stroke="#22d3ee"/>
+  <text x="694" y="304" class="box">registry</text>
+  <text x="694" y="326" class="tiny">content-addressed storage</text>
+  <text x="694" y="346" class="tiny">layers deduplicated across images</text>
+  <text x="694" y="366" class="tiny" fill="#67e8f9">pull by digest in every environment</text>
+
+  <!-- footer -->
+  <rect x="32" y="412" width="936" height="82" rx="10" fill="#0f1b2e" stroke="#22304a"/>
+  <text x="50" y="436" class="small" fill="#e2e8f0">The same digest everywhere</text>
+  <text x="50" y="458" class="tiny">A tag is a mutable pointer; a digest is the content. Deploy the digest, and “what is running?” has an exact answer.</text>
+  <text x="50" y="478" class="tiny" fill="#67e8f9">Rebuild only in CI, never in staging or production.</text>
+</svg>
