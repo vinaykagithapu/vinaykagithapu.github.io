@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkvinay_portfolio=globalThis.webpackChunkvinay_portfolio||[]).push([[8976],{38976(i,a,e){e.d(a,{createPieServices:()=>o.f});var o=e(16019);e(51400)}}]);

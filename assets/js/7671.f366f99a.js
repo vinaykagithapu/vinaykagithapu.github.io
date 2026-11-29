@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkvinay_portfolio=globalThis.webpackChunkvinay_portfolio||[]).push([[7671],{47671(a,e,i){i.d(e,{createTreemapServices:()=>o.d});var o=i(14687);i(51400)}}]);

@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkvinay_portfolio=globalThis.webpackChunkvinay_portfolio||[]).push([[8478],{48478(a,e,i){i.d(e,{createWardleyServices:()=>o.J});var o=i(88937);i(51400)}}]);
