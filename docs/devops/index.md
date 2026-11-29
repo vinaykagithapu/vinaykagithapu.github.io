@@ -1,0 +1,72 @@
+---
+sidebar_position: 1
+slug: /devops
+sidebar_label: Overview
+title: DevOps
+description: A hands-on DevOps track — the delivery loop, DORA metrics, containers, CI/CD, infrastructure as code, Kubernetes, GitOps, observability, and platform engineering.
+---
+
+# DevOps
+
+**DevOps** is the practice of shortening the path from an idea to running software — and keeping that path safe enough to use every day. It is not a team you hire or a tool you install; it is a set of technical and organisational decisions that make small, frequent, reversible changes the normal way to work.
+
+This track builds those decisions up in order, using one running example from first commit to production incident.
+
+![Animated loop: plan, code, build, test, release, deploy, operate, and monitor around one value stream, with feedback returning to plan](/img/devops/devops-loop.svg)
+
+## The running example
+
+Every module uses the same small service, so the pieces fit together instead of arriving as isolated tool tours:
+
+> **`checkout-api`** — a containerised HTTP service with a Postgres database, a handful of internal consumers, and real users who notice when it is down. It is deployed to Kubernetes, built by GitHub Actions, provisioned with Terraform, delivered by Argo CD, and watched with Prometheus and Grafana.
+
+Nothing in the track depends on that exact stack. The patterns — immutable artifacts, environment parity, progressive delivery, infrastructure as code, SLOs — transfer to ECS, Nomad, Cloud Run, or a plain VM with systemd.
+
+## Who this is for
+
+- **Developers** who own the services they ship and want the path to production to stop being someone else's job.
+- **Operations and SRE engineers** moving from ticket-driven hand-offs to self-service platforms.
+- **Platform teams** who need a curriculum to point new hires at, not a pile of links.
+
+You should be comfortable with a terminal, Git, and one programming language. You do **not** need Kubernetes experience to start; the foundations modules build the vocabulary first.
+
+## The curriculum
+
+| # | Module | What you will be able to do | Status |
+|---|---|---|---|
+| 1 | **[Foundations](/docs/devops/foundations/what-is-devops)** | Explain the delivery loop, measure it with DORA metrics, and choose the right team shape | **Available** |
+| 2 | Containers | Build small, reproducible images and run a service with Compose | Planned |
+| 3 | CI/CD | Design a pipeline that builds once, tests honestly, and promotes the same artifact | Planned |
+| 4 | Infrastructure as Code | Provision environments with Terraform, manage state, and detect drift | Planned |
+| 5 | Kubernetes | Run, expose, scale, and debug a real workload | Planned |
+| 6 | GitOps & progressive delivery | Deliver from Git with Argo CD, canaries, and instant rollback | Planned |
+| 7 | Observability | Instrument metrics, logs, and traces; define SLOs that mean something | Planned |
+| 8 | Reliability | Write runbooks, run incident response, and learn from postmortems | Planned |
+| 9 | Platform engineering | Turn the golden path into a self-service platform | Planned |
+
+Modules 2–9 are being written next. The foundations module is complete and self-contained.
+
+## How each module works
+
+1. **The problem** — the failure mode the practice prevents, described concretely.
+2. **The model** — one diagram and the minimum theory needed to reason about it.
+3. **The commands** — copy-pasteable steps against `checkout-api`.
+4. **The lab** — a small change you make in your own repo or cluster.
+5. **The checklist** — what "done" looks like, so you can audit an existing setup.
+
+## Start here
+
+Read the four foundations pages in order. They are short on purpose: the goal is a shared vocabulary for every later module.
+
+1. [What is DevOps?](/docs/devops/foundations/what-is-devops) — the loop, the Three Ways, and what DevOps is not
+2. [The delivery lifecycle](/docs/devops/foundations/delivery-lifecycle) — commit to production, artifacts, environments, rollback
+3. [DORA metrics](/docs/devops/foundations/dora-metrics) — four numbers that keep speed and safety honest
+4. [Roles and team topologies](/docs/devops/foundations/roles-and-topologies) — who owns what, and why platform teams exist
+
+:::tip How to read this track
+Do not read it as a tool catalogue. For each practice, ask two questions: *what failure does this prevent?* and *how would I measure whether it is working?* The tools change; those questions do not.
+:::
+
+---
+
+**Related:** [MLOps](/docs/mlops/mlops-fundamentals/getting-started) applies these practices to models and data; [DevSecOps](/docs/devsecops/getting-started) adds security to the same pipeline; [AI Tools](/docs/ai-tools) covers the agents that increasingly write the code being delivered.

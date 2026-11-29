@@ -67,6 +67,18 @@ const config = {
     locales: ['en'],
   },
 
+  plugins: [
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          { from: '/docs/devops/getting-started', to: '/docs/devops/' },
+          { from: '/docs/category/devops', to: '/docs/devops/' },
+        ],
+      },
+    ],
+  ],
+
   presets: [
     [
       'classic',
