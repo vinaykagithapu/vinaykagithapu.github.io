@@ -47,7 +47,7 @@ New here? Start with the **[OpenCode Guide](/docs/ai-tools/opencode/what-is-open
     <span className="track-more">Explore MLOps →</span>
   </a>
 
-  <a className="track-card" href="/docs/category/devops/">
+  <a className="track-card" href="/docs/devops/">
     <span className="track-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="3" />
@@ -55,7 +55,7 @@ New here? Start with the **[OpenCode Guide](/docs/ai-tools/opencode/what-is-open
       </svg>
     </span>
     <span className="track-title">DevOps</span>
-    <span className="track-text">Master CI/CD pipelines, infrastructure as code, containerization with Docker, and orchestration with Kubernetes.</span>
+    <span className="track-text">Go from the delivery loop and DORA metrics to containers, CI/CD, Terraform, Kubernetes, GitOps, and observability — all on one running service.</span>
     <span className="track-more">Explore DevOps →</span>
   </a>
 

@@ -2,8 +2,7 @@
   "label": "DevOps",
   "position": 4,
   "link": {
-    "type": "generated-index",
-    "description": "Master CI/CD pipelines, infrastructure as code, Docker, and Kubernetes."
+    "type": "doc",
+    "id": "devops/index"
   }
 }
-
