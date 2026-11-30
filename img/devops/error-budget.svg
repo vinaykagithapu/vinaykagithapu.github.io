@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="budgetTitle budgetDesc">
+  <title id="budgetTitle">An error budget turns reliability into a number and a burn rate</title>
+  <desc id="budgetDesc">For a 99.9 percent availability SLO over 30 days, the error budget is 43 minutes and 12 seconds. A bar shows 18 percent of the budget consumed. Burn-rate thresholds page at 14.4 times over one hour and 6 times over six hours, and open a ticket at 1 times over three days. A multiwindow policy catches both fast outages and slow leaks.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 13.5px; fill: #94a3b8; }
+      .box { font-size: 12.5px; font-weight: 700; fill: #e2e8f0; }
+      .tiny { font-size: 11px; fill: #64748b; }
+      .small { font-size: 12px; fill: #94a3b8; }
+      .pulse { animation: budgetPulse 2.6s ease-in-out infinite; }
+      @keyframes budgetPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="470" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">Reliability is a budget, not a feeling</text>
+  <text x="32" y="62" class="sub">The SLO sets the target. The budget is what remains for change, risk, and ordinary failure.</text>
+
+  <!-- budget panel -->
+  <rect x="32" y="92" width="440" height="192" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="50" y="118" class="box">availability SLO</text>
+  <text x="50" y="146" class="tiny">target</text>
+  <text x="150" y="146" class="tiny" style="fill:#67e8f9">99.9% of requests succeed</text>
+  <text x="50" y="168" class="tiny">window</text>
+  <text x="150" y="168" class="tiny">30 days, rolling</text>
+  <text x="50" y="190" class="tiny">budget</text>
+  <text x="150" y="190" class="tiny" style="fill:#67e8f9">43m 12s of failure</text>
+
+  <rect x="50" y="210" width="404" height="16" rx="8" fill="#1e293b"/>
+  <rect x="50" y="210" width="73" height="16" rx="8" fill="#fbbf24" class="pulse"/>
+  <text x="50" y="248" class="tiny" style="fill:#fbbf24">18% consumed</text>
+  <text x="454" y="248" text-anchor="end" class="tiny" style="fill:#94a3b8">82% remaining</text>
+  <text x="50" y="270" class="tiny">Every deploy and experiment spends from the same account.</text>
+
+  <!-- burn panel -->
+  <rect x="496" y="92" width="472" height="192" rx="10" fill="#101728" stroke="#818cf8"/>
+  <text x="514" y="118" class="box">burn rate = observed error rate / budget rate</text>
+  <text x="514" y="146" class="tiny">1× spends the budget exactly at the end of the window</text>
+  <text x="514" y="166" class="tiny">14.4× consumes 2% of the budget in one hour</text>
+  <line x1="514" y1="182" x2="950" y2="182" stroke="#1e293b"/>
+  <text x="514" y="206" class="tiny" style="fill:#f87171">fast burn → page now</text>
+  <text x="514" y="226" class="tiny">sustained high rate, short window</text>
+  <text x="514" y="250" class="tiny" style="fill:#fbbf24">slow burn → ticket</text>
+  <text x="514" y="270" class="tiny">low rate that still exhausts the month</text>
+
+  <!-- multiwindow -->
+  <rect x="32" y="308" width="936" height="112" rx="10" fill="#0f1b2e" stroke="#22304a"/>
+  <text x="50" y="332" class="small" style="fill:#e2e8f0">multiwindow, multi-burn-rate alerts</text>
+
+  <rect x="50" y="346" width="270" height="52" rx="6" fill="#1a1526" stroke="#f87171"/>
+  <text x="62" y="366" class="tiny" style="fill:#fca5a5">1h at 14.4× — page</text>
+  <text x="62" y="384" class="tiny">short window confirms it is real</text>
+
+  <rect x="332" y="346" width="290" height="52" rx="6" fill="#1a1526" stroke="#fbbf24"/>
+  <text x="344" y="366" class="tiny" style="fill:#fbbf24">6h at 6× — page</text>
+  <text x="344" y="384" class="tiny">catches a slower, steady failure</text>
+
+  <rect x="634" y="346" width="316" height="52" rx="6" fill="#101728" stroke="#818cf8"/>
+  <text x="646" y="366" class="tiny" style="fill:#a5b4fc">3d at 1× — ticket</text>
+  <text x="646" y="384" class="tiny">the leak that never trips a short window</text>
+
+  <text x="32" y="444" class="tiny" style="fill:#67e8f9">A single short window flaps. Pair a long window for the trend with a short one to confirm the burn is still happening.</text>
+</svg>
