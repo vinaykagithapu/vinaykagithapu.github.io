@@ -1,0 +1,8 @@
+{
+  "label": "CI/CD",
+  "position": 3,
+  "link": {
+    "type": "doc",
+    "id": "devops/ci-cd/pipeline-anatomy"
+  }
+}

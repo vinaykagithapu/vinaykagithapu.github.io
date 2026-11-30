@@ -96,7 +96,7 @@
   <!-- three ways -->
   <g transform="translate(180 494)">
     <rect x="0" y="0" width="200" height="30" rx="15" fill="#0f1b2e" stroke="#155e75"/>
-    <text x="100" y="20" text-anchor="middle" class="tiny" fill="#67e8f9">1 · flow</text>
+    <text x="100" y="20" text-anchor="middle" class="tiny" style="fill:#67e8f9">1 · flow</text>
     <rect x="220" y="0" width="200" height="30" rx="15" fill="#0f1b2e" stroke="#22304a"/>
     <text x="320" y="20" text-anchor="middle" class="tiny">2 · feedback</text>
     <rect x="440" y="0" width="200" height="30" rx="15" fill="#0f1b2e" stroke="#22304a"/>

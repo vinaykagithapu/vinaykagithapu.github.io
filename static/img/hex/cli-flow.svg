@@ -75,7 +75,7 @@
   <text x="598" y="140" class="tiny">status · dictation · paste-last · window</text>
   <text x="598" y="158" class="tiny">settings · vocabulary · labs · quit</text>
   <circle cx="944" cy="112" r="4" fill="#34d399" class="ping"/>
-  <text x="598" y="182" class="tiny" fill="#67e8f9">exit 3 when Hex isn't running</text>
+  <text x="598" y="182" class="tiny" style="fill:#67e8f9">exit 3 when Hex isn't running</text>
 
   <rect x="580" y="210" width="388" height="76" rx="12" fill="#101728" stroke="#22304a"/>
   <text x="598" y="236" class="label">model store</text>

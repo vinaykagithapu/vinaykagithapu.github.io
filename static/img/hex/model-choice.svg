@@ -38,31 +38,31 @@
 
   <g class="ask">
     <rect x="32" y="112" width="520" height="58" rx="9" fill="#101728" stroke="#22304a"/>
-    <text x="48" y="136" class="small" fill="#67e8f9">English only, and you want live words</text>
+    <text x="48" y="136" class="small" style="fill:#67e8f9">English only, and you want live words</text>
     <text x="48" y="156" class="tiny">Parakeet Unified English · 731 MB · streams · the default</text>
     <circle cx="536" cy="141" r="4" fill="#22d3ee"/>
   </g>
   <g class="ask-2">
     <rect x="32" y="180" width="520" height="58" rx="9" fill="#101728" stroke="#22304a"/>
-    <text x="48" y="204" class="small" fill="#67e8f9">You switch between many languages</text>
+    <text x="48" y="204" class="small" style="fill:#67e8f9">You switch between many languages</text>
     <text x="48" y="224" class="tiny">Parakeet v3 (26) · Whisper large-v3-turbo (auto) · Nemotron 3.5 (28)</text>
     <circle cx="536" cy="209" r="4" fill="#38bdf8"/>
   </g>
   <g class="ask-3">
     <rect x="32" y="248" width="520" height="58" rx="9" fill="#101728" stroke="#22304a"/>
-    <text x="48" y="272" class="small" fill="#67e8f9">Small download, modest hardware</text>
+    <text x="48" y="272" class="small" style="fill:#67e8f9">Small download, modest hardware</text>
     <text x="48" y="292" class="tiny">SenseVoice Small · 252 MB · zh, yue, en, ja, ko</text>
     <circle cx="536" cy="277" r="4" fill="#818cf8"/>
   </g>
   <g class="ask-4">
     <rect x="32" y="316" width="520" height="58" rx="9" fill="#101728" stroke="#22304a"/>
-    <text x="48" y="340" class="small" fill="#67e8f9">One non-English language, done well</text>
+    <text x="48" y="340" class="small" style="fill:#67e8f9">One non-English language, done well</text>
     <text x="48" y="360" class="tiny">ivrit Whisper (he) · GigaAM (ru) · NB/KB-Whisper (no/sv)</text>
     <circle cx="536" cy="345" r="4" fill="#6366f1"/>
   </g>
   <g class="ask-5">
     <rect x="32" y="384" width="520" height="58" rx="9" fill="#101728" stroke="#22304a"/>
-    <text x="48" y="408" class="small" fill="#67e8f9">Accuracy first, disk and time are free</text>
+    <text x="48" y="408" class="small" style="fill:#67e8f9">Accuracy first, disk and time are free</text>
     <text x="48" y="428" class="tiny">Cohere Transcribe · 2.4 GB · 14 languages · slowest to load</text>
     <circle cx="536" cy="413" r="4" fill="#a5b4fc"/>
   </g>
@@ -88,7 +88,7 @@
     <text x="0" y="146" class="tiny">731 MB</text>
     <rect x="60" y="136" width="55" height="16" rx="4" fill="url(#mcGrad)" class="grow" style="animation-delay:.32s"/>
     <circle cx="121" cy="144" r="4" fill="#67e8f9" class="star"/>
-    <text x="133" y="146" class="tiny" fill="#e2e8f0">Parakeet Unified · default</text>
+    <text x="133" y="146" class="tiny" style="fill:#e2e8f0">Parakeet Unified · default</text>
 
     <text x="0" y="180" class="tiny">739 MB</text>
     <rect x="60" y="170" width="55" height="16" rx="4" fill="#22d3ee" class="grow" style="animation-delay:.4s"/>

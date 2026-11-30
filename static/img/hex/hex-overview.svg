@@ -84,7 +84,7 @@
   <text x="344" y="188" class="tiny">streams while you speak · 731 MB</text>
   <g transform="translate(330 224)">
     <rect x="0" y="0" width="76" height="24" rx="12" fill="#0f2a33" stroke="#155e75"/>
-    <text x="38" y="16" text-anchor="middle" class="tiny" fill="#67e8f9">transcribe</text>
+    <text x="38" y="16" text-anchor="middle" class="tiny" style="fill:#67e8f9">transcribe</text>
     <circle cx="96" cy="12" r="4" fill="#22d3ee" class="dot"/>
     <circle cx="110" cy="12" r="4" fill="#22d3ee" class="dot2"/>
     <circle cx="124" cy="12" r="4" fill="#22d3ee" class="dot3"/>
@@ -116,13 +116,13 @@
   <line x1="644" y1="172" x2="950" y2="172" stroke="#1e2940"/>
   <text x="662" y="202" class="mono">Release notes</text>
   <g class="line-in">
-    <text x="662" y="228" class="mono" fill="#e5e7eb">Ship the vLLM upgrade</text>
+    <text x="662" y="228" class="mono" style="fill:#e5e7eb">Ship the vLLM upgrade</text>
   </g>
   <g class="line-in-2">
-    <text x="662" y="254" class="mono" fill="#e5e7eb">on Friday, with the</text>
+    <text x="662" y="254" class="mono" style="fill:#e5e7eb">on Friday, with the</text>
   </g>
   <g class="line-in-3">
-    <text x="662" y="280" class="mono" fill="#e5e7eb">rollback plan linked.</text>
+    <text x="662" y="280" class="mono" style="fill:#e5e7eb">rollback plan linked.</text>
   </g>
   <rect x="662" y="294" width="2" height="14" fill="#22d3ee" class="caret"/>
   <text x="662" y="352" class="tiny">pasted at the cursor · Ctrl-Alt-V repeats</text>

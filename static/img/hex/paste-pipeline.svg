@@ -74,12 +74,12 @@
   <rect x="266" y="92" width="216" height="248" rx="12" fill="#101728" stroke="#22304a"/>
   <text x="284" y="120" class="label">2 · local model</text>
   <rect x="284" y="136" width="180" height="66" rx="8" fill="#0a0f1c" stroke="#1e2940"/>
-  <text x="296" y="160" class="mono" fill="#e5e7eb">Parakeet Unified</text>
+  <text x="296" y="160" class="mono" style="fill:#e5e7eb">Parakeet Unified</text>
   <text x="296" y="180" class="tiny">English · 731 MB</text>
-  <text x="296" y="196" class="tiny" fill="#67e8f9">streams · Vulkan or CPU</text>
+  <text x="296" y="196" class="tiny" style="fill:#67e8f9">streams · Vulkan or CPU</text>
   <g transform="translate(284 216)">
     <rect x="0" y="0" width="84" height="24" rx="12" fill="#0f2a33" stroke="#155e75"/>
-    <text x="42" y="16" text-anchor="middle" class="tiny" fill="#67e8f9">transcribe</text>
+    <text x="42" y="16" text-anchor="middle" class="tiny" style="fill:#67e8f9">transcribe</text>
     <circle cx="104" cy="12" r="4" fill="#22d3ee" class="pulse"/>
     <circle cx="118" cy="12" r="4" fill="#22d3ee" class="pulse-2"/>
     <circle cx="132" cy="12" r="4" fill="#22d3ee" class="pulse-3"/>
@@ -101,19 +101,19 @@
 
   <g class="step-1">
     <rect x="534" y="150" width="216" height="34" rx="7" fill="#0a0f1c" stroke="#155e75"/>
-    <text x="546" y="171" class="tiny" fill="#e2e8f0">word replacements</text>
+    <text x="546" y="171" class="tiny" style="fill:#e2e8f0">word replacements</text>
   </g>
   <g class="step-2">
     <rect x="534" y="190" width="216" height="34" rx="7" fill="#0a0f1c" stroke="#1e2940"/>
-    <text x="546" y="211" class="tiny" fill="#e2e8f0">built-in cleanups</text>
+    <text x="546" y="211" class="tiny" style="fill:#e2e8f0">built-in cleanups</text>
   </g>
   <g class="step-3">
     <rect x="534" y="230" width="216" height="34" rx="7" fill="#0a0f1c" stroke="#1e2940"/>
-    <text x="546" y="251" class="tiny" fill="#e2e8f0">your script</text>
+    <text x="546" y="251" class="tiny" style="fill:#e2e8f0">your script</text>
   </g>
   <g class="step-4">
     <rect x="534" y="270" width="216" height="34" rx="7" fill="#0a0f1c" stroke="#1e2940"/>
-    <text x="546" y="291" class="tiny" fill="#e2e8f0">OpenCode rewrite</text>
+    <text x="546" y="291" class="tiny" style="fill:#e2e8f0">OpenCode rewrite</text>
   </g>
   <text x="534" y="326" class="tiny">off by default · order is yours</text>
 
@@ -124,14 +124,14 @@
   <rect x="802" y="92" width="166" height="248" rx="12" fill="#101728" stroke="#22304a"/>
   <text x="820" y="120" class="label">4 · paste</text>
   <rect x="820" y="136" width="130" height="26" rx="6" fill="#0a0f1c" stroke="#22d3ee"/>
-  <text x="885" y="153" text-anchor="middle" class="tiny" fill="#67e8f9">clipboard</text>
+  <text x="885" y="153" text-anchor="middle" class="tiny" style="fill:#67e8f9">clipboard</text>
   <text x="820" y="180" class="tiny">Ctrl+V</text>
   <text x="820" y="198" class="tiny">most apps</text>
-  <text x="820" y="226" class="tiny" fill="#67e8f9">Ctrl+Shift+V</text>
+  <text x="820" y="226" class="tiny" style="fill:#67e8f9">Ctrl+Shift+V</text>
   <text x="820" y="244" class="tiny">terminals · opt-in</text>
   <rect x="820" y="262" width="130" height="62" rx="7" fill="#0a0f1c" stroke="#1e2940"/>
   <text x="832" y="282" class="tiny">focused field</text>
-  <text x="832" y="300" class="mono" fill="#e5e7eb">Ship it Friday.</text>
+  <text x="832" y="300" class="mono" style="fill:#e5e7eb">Ship it Friday.</text>
   <rect x="832" y="306" width="2" height="12" fill="#22d3ee" class="caret"/>
 
   <!-- history branch -->
@@ -141,8 +141,8 @@
   <text x="50" y="428" class="tiny">searchable, kept for 7 days by default</text>
   <g transform="translate(50 440)">
     <rect x="0" y="0" width="380" height="34" rx="7" fill="#0a0f1c" stroke="#1e2940"/>
-    <text x="12" y="21" class="tiny" fill="#94a3b8">Today 14:32 · standup-notes.md</text>
-    <text x="12" y="21" class="tiny" fill="#94a3b8" opacity="0">.</text>
+    <text x="12" y="21" class="tiny" style="fill:#94a3b8">Today 14:32 · standup-notes.md</text>
+    <text x="12" y="21" class="tiny" opacity="0" style="fill:#94a3b8">.</text>
     <circle cx="366" cy="17" r="3" fill="#22d3ee" class="pulse"/>
   </g>
 
@@ -153,7 +153,7 @@
   <text x="494" y="428" class="tiny">repeat the previous dictation without speaking again</text>
   <g transform="translate(494 440)">
     <rect x="0" y="0" width="110" height="34" rx="7" fill="#0a0f1c" stroke="#155e75"/>
-    <text x="55" y="21" text-anchor="middle" class="tiny" fill="#67e8f9">last transcript</text>
+    <text x="55" y="21" text-anchor="middle" class="tiny" style="fill:#67e8f9">last transcript</text>
     <path d="M 126 17 h 44" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#ppArrow)"/>
     <rect x="184" y="0" width="140" height="34" rx="7" fill="#0a0f1c" stroke="#1e2940"/>
     <text x="254" y="21" text-anchor="middle" class="tiny">pasted at focus</text>
