@@ -41,10 +41,10 @@ You should be comfortable with a terminal, Git, and one programming language. Yo
 | 5 | **[Kubernetes](/docs/devops/kubernetes/why-kubernetes)** | Run, expose, scale, and debug a real workload | **Available** |
 | 6 | **[GitOps & progressive delivery](/docs/devops/gitops/why-gitops)** | Deliver from Git with Argo CD, canaries, and instant rollback | **Available** |
 | 7 | **[Observability](/docs/devops/observability/why-observability)** | Instrument metrics, logs, and traces; define SLOs that mean something | **Available** |
-| 8 | Reliability | Write runbooks, run incident response, and learn from postmortems | Planned |
+| 8 | **[Reliability](/docs/devops/reliability/designing-for-failure)** | Write runbooks, run incident response, and learn from postmortems | **Available** |
 | 9 | Platform engineering | Turn the golden path into a self-service platform | Planned |
 
-Modules 8–9 are being written next. The foundations, containers, CI/CD, infrastructure-as-code, Kubernetes, GitOps, and observability modules are complete and self-contained.
+Module 9 is being written next. The foundations, containers, CI/CD, infrastructure-as-code, Kubernetes, GitOps, observability, and reliability modules are complete and self-contained.
 
 ## How each module works
 

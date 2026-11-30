@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="rtTitle rtDesc">
+  <title id="rtTitle">Four resilience tests: load, chaos, restore, and game day</title>
+  <desc id="rtDesc">Load tests find the breaking point against expected peak traffic. Chaos experiments verify that redundancy and failover work. Restore drills prove backups are usable and measure recovery time. Game days exercise the humans, runbooks, and communication. Each has a cadence, a blast radius, and an abort condition.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 13.5px; fill: #94a3b8; }
+      .box { font-size: 12.5px; font-weight: 700; fill: #e2e8f0; }
+      .tiny { font-size: 11px; fill: #64748b; }
+      .small { font-size: 12px; fill: #94a3b8; }
+      .pulse { animation: rtPulse 2.8s ease-in-out infinite; }
+      @keyframes rtPulse { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="470" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">Test the failure before it tests you</text>
+  <text x="32" y="62" class="sub">Four different questions: where is the limit, does failover work, is the backup real, can humans cope?</text>
+
+  <!-- load -->
+  <rect x="32" y="92" width="224" height="230" rx="10" fill="#101728" stroke="#22d3ee"/>
+  <text x="50" y="118" class="box">load test</text>
+  <text x="50" y="140" class="tiny" style="fill:#67e8f9">where does it break?</text>
+  <text x="50" y="164" class="tiny">ramp to 1×, 2×, 5× peak</text>
+  <text x="50" y="182" class="tiny">measure p99 and error rate</text>
+  <text x="50" y="200" class="tiny">find the first saturated hop</text>
+  <text x="50" y="224" class="tiny" style="fill:#94a3b8">per release + quarterly</text>
+  <text x="50" y="244" class="tiny" style="fill:#94a3b8">staging first, then prod</text>
+  <text x="50" y="268" class="tiny" style="fill:#fca5a5">abort if SLO is breached</text>
+  <text x="50" y="292" class="tiny" style="fill:#67e8f9">output: capacity headroom</text>
+
+  <!-- chaos -->
+  <rect x="268" y="92" width="224" height="230" rx="10" fill="#101728" stroke="#fbbf24"/>
+  <text x="286" y="118" class="box">chaos experiment</text>
+  <text x="286" y="140" class="tiny" style="fill:#fbbf24">does redundancy work?</text>
+  <text x="286" y="164" class="tiny">kill a pod, node, or zone</text>
+  <text x="286" y="182" class="tiny">inject latency or errors</text>
+  <text x="286" y="200" class="tiny">watch endpoint removal</text>
+  <text x="286" y="224" class="tiny" style="fill:#94a3b8">monthly, small blast radius</text>
+  <text x="286" y="244" class="tiny" style="fill:#94a3b8">staging, then one prod AZ</text>
+  <text x="286" y="268" class="tiny" style="fill:#fca5a5">abort on budget burn</text>
+  <text x="286" y="292" class="tiny" style="fill:#fbbf24">output: a fixed assumption</text>
+
+  <!-- restore -->
+  <rect x="504" y="92" width="224" height="230" rx="10" fill="#101728" stroke="#818cf8"/>
+  <text x="522" y="118" class="box">restore drill</text>
+  <text x="522" y="140" class="tiny" style="fill:#a5b4fc">is the backup real?</text>
+  <text x="522" y="164" class="tiny">restore to a new instance</text>
+  <text x="522" y="182" class="tiny">verify row counts and schema</text>
+  <text x="522" y="200" class="tiny">run one real read query</text>
+  <text x="522" y="224" class="tiny" style="fill:#94a3b8">monthly, isolated account</text>
+  <text x="522" y="244" class="tiny" style="fill:#94a3b8">measure time to usable</text>
+  <text x="522" y="268" class="tiny" style="fill:#fca5a5">never restore over prod</text>
+  <text x="522" y="292" class="tiny" style="fill:#a5b4fc">output: a measured RTO</text>
+
+  <!-- game day -->
+  <rect x="740" y="92" width="228" height="230" rx="10" fill="#101728" stroke="#f472b6"/>
+  <text x="758" y="118" class="box">game day</text>
+  <text x="758" y="140" class="tiny" style="fill:#f9a8d4">can humans cope?</text>
+  <text x="758" y="164" class="tiny">inject a realistic scenario</text>
+  <text x="758" y="182" class="tiny">declare, assign, communicate</text>
+  <text x="758" y="200" class="tiny">follow the runbook literally</text>
+  <text x="758" y="224" class="tiny" style="fill:#94a3b8">quarterly, announced</text>
+  <text x="758" y="244" class="tiny" style="fill:#94a3b8">staging or a synthetic service</text>
+  <text x="758" y="268" class="tiny" style="fill:#fca5a5">stop for real customer impact</text>
+  <text x="758" y="292" class="tiny" style="fill:#f9a8d4">output: a better runbook</text>
+
+  <!-- bottom -->
+  <rect x="32" y="342" width="936" height="86" rx="10" fill="#0f1b2e" stroke="#22304a"/>
+  <text x="50" y="366" class="small" style="fill:#e2e8f0">Every experiment has four things before it starts</text>
+  <text x="50" y="390" class="tiny">a steady-state hypothesis (“3 replicas absorb one node loss”) · an abort condition tied to the SLO</text>
+  <text x="50" y="410" class="tiny">an owner who can stop it · a follow-up action with a date, even when it passes</text>
+
+  <text x="32" y="454" class="tiny" style="fill:#67e8f9">Chaos without a hypothesis is an outage you scheduled. Start with the failure most likely to happen to you.</text>
+</svg>

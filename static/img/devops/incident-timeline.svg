@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="incTitle incDesc">
+  <title id="incTitle">The incident timeline from detection to learning, with parallel roles</title>
+  <desc id="incDesc">A SEV-1 incident is detected at 08:02, declared at 08:04, with roles assigned by 08:08 and mitigation at 08:14. The incident resolves at 08:40 and a postmortem follows within 48 hours. Below the timeline, the incident commander, operations lead, communications lead, and scribe work in parallel, with status updates every 30 minutes.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 13.5px; fill: #94a3b8; }
+      .box { font-size: 12.5px; font-weight: 700; fill: #e2e8f0; }
+      .tiny { font-size: 11px; fill: #64748b; }
+      .small { font-size: 12px; fill: #94a3b8; }
+      .pulse { animation: incPulse 2.2s ease-in-out infinite; }
+      @keyframes incPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="incArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="470" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">An incident is a managed process, not a debugging session</text>
+  <text x="32" y="62" class="sub">SEV-1 · checkout errors at 100% · the first job is to reduce impact, not to find the cause.</text>
+
+  <!-- timeline -->
+  <line x1="80" y1="140" x2="880" y2="140" stroke="#334155" stroke-width="2"/>
+
+  <g>
+    <circle cx="80" cy="140" r="8" fill="#0b1020" stroke="#f87171" stroke-width="2" class="pulse"/>
+    <text x="80" y="118" text-anchor="middle" class="tiny" style="fill:#fca5a5">detect</text>
+    <text x="80" y="164" text-anchor="middle" class="tiny">08:02</text>
+
+    <circle cx="240" cy="140" r="8" fill="#0b1020" stroke="#fbbf24" stroke-width="2"/>
+    <text x="240" y="118" text-anchor="middle" class="tiny" style="fill:#fbbf24">declare</text>
+    <text x="240" y="164" text-anchor="middle" class="tiny">08:04</text>
+
+    <circle cx="400" cy="140" r="8" fill="#0b1020" stroke="#fbbf24" stroke-width="2"/>
+    <text x="400" y="118" text-anchor="middle" class="tiny" style="fill:#fbbf24">roles</text>
+    <text x="400" y="164" text-anchor="middle" class="tiny">08:08</text>
+
+    <circle cx="560" cy="140" r="8" fill="#0b1020" stroke="#22d3ee" stroke-width="2"/>
+    <text x="560" y="118" text-anchor="middle" class="tiny" style="fill:#67e8f9">mitigate</text>
+    <text x="560" y="164" text-anchor="middle" class="tiny">08:14</text>
+
+    <circle cx="720" cy="140" r="8" fill="#0b1020" stroke="#22d3ee" stroke-width="2"/>
+    <text x="720" y="118" text-anchor="middle" class="tiny" style="fill:#67e8f9">resolve</text>
+    <text x="720" y="164" text-anchor="middle" class="tiny">08:40</text>
+
+    <circle cx="880" cy="140" r="8" fill="#0b1020" stroke="#818cf8" stroke-width="2"/>
+    <text x="880" y="118" text-anchor="middle" class="tiny" style="fill:#a5b4fc">learn</text>
+    <text x="880" y="164" text-anchor="middle" class="tiny">+48h</text>
+  </g>
+
+  <!-- lanes -->
+  <text x="32" y="206" class="small" style="fill:#e2e8f0">parallel lanes</text>
+
+  <rect x="32" y="216" width="936" height="34" rx="6" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="238" class="tiny" style="fill:#67e8f9">IC</text>
+  <text x="120" y="238" class="tiny">declare → assign roles → decide rollback → call resolution → schedule review</text>
+
+  <rect x="32" y="258" width="936" height="34" rx="6" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="280" class="tiny" style="fill:#67e8f9">Ops</text>
+  <text x="120" y="280" class="tiny">confirm impact → isolate dependency → abort canary / revert → verify recovery</text>
+
+  <rect x="32" y="300" width="936" height="34" rx="6" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="322" class="tiny" style="fill:#67e8f9">Comms</text>
+  <text x="120" y="322" class="tiny">status page at declaration → update every 30 min → notify support and leadership</text>
+
+  <rect x="32" y="342" width="936" height="34" rx="6" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="364" class="tiny" style="fill:#67e8f9">Scribe</text>
+  <text x="120" y="364" class="tiny">timestamp every decision, link the dashboard and trace, record who did what</text>
+
+  <!-- first ten -->
+  <rect x="32" y="392" width="936" height="52" rx="8" fill="#0f1b2e" stroke="#22d3ee"/>
+  <text x="50" y="414" class="tiny" style="fill:#67e8f9">first ten minutes</text>
+  <text x="170" y="414" class="tiny">1 confirm user impact · 2 declare severity · 3 assign an IC · 4 stabilise before diagnosing · 5 start the timeline</text>
+  <text x="50" y="433" class="tiny" style="fill:#94a3b8">If nobody is in charge, nobody is mitigating. A declared incident with a bad first theory beats an undeclared one with a good one.</text>
+</svg>

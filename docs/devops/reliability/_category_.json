@@ -1,0 +1,8 @@
+{
+  "label": "Reliability",
+  "position": 8,
+  "link": {
+    "type": "doc",
+    "id": "devops/reliability/designing-for-failure"
+  }
+}
