@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="pathTitle pathDesc">
+  <title id="pathTitle">Traffic reaches checkout-api through an ingress, a Service, and ready pods</title>
+  <desc id="pathDesc">A client resolves a DNS name and connects over TLS to a load balancer, which forwards to an ingress controller. The ingress routes by host and path to a ClusterIP Service, which load-balances across ready pod endpoints. In-cluster callers use the same service DNS name. A NetworkPolicy panel shows default-deny with narrow allowances.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 13.5px; fill: #94a3b8; }
+      .box { font-size: 12.5px; font-weight: 700; fill: #e2e8f0; }
+      .tiny { font-size: 11px; fill: #64748b; }
+      .small { font-size: 12px; fill: #94a3b8; }
+      .flow { stroke-dasharray: 5 6; animation: netDash 1.2s linear infinite; }
+      .glow { animation: netGlow 2.4s ease-in-out infinite; }
+      @keyframes netDash { to { stroke-dashoffset: -22; } }
+      @keyframes netGlow { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="netArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="470" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">Traffic enters once and reaches pods through stable names</text>
+  <text x="32" y="62" class="sub">Pods are ephemeral; Services and Ingress are the contract clients depend on.</text>
+
+  <!-- client -->
+  <rect x="32" y="104" width="150" height="130" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="48" y="128" class="box">client</text>
+  <text x="48" y="152" class="tiny">checkout.example</text>
+  <text x="48" y="170" class="tiny">TLS 1.3</text>
+  <text x="48" y="188" class="tiny">public internet</text>
+  <text x="48" y="212" class="tiny" style="fill:#67e8f9">DNS, not an IP</text>
+
+  <line x1="182" y1="169" x2="206" y2="169" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#netArrow)"/>
+
+  <!-- load balancer -->
+  <rect x="214" y="104" width="170" height="130" rx="10" fill="#101728" stroke="#818cf8"/>
+  <text x="230" y="128" class="box">load balancer</text>
+  <text x="230" y="152" class="tiny">ACM certificate</text>
+  <text x="230" y="170" class="tiny">WAF + health check</text>
+  <text x="230" y="188" class="tiny">public subnets</text>
+  <text x="230" y="212" class="tiny" style="fill:#a5b4fc">only entry point</text>
+
+  <line x1="384" y1="169" x2="408" y2="169" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#netArrow)"/>
+
+  <!-- ingress -->
+  <rect x="416" y="104" width="170" height="130" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="432" y="128" class="box">ingress</text>
+  <text x="432" y="152" class="tiny">host + path rules</text>
+  <text x="432" y="170" class="tiny">TLS termination</text>
+  <text x="432" y="188" class="tiny">one ALB, many routes</text>
+  <text x="432" y="212" class="tiny" style="fill:#67e8f9">L7 policy lives here</text>
+
+  <line x1="586" y1="169" x2="610" y2="169" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#netArrow)"/>
+
+  <!-- service -->
+  <rect x="618" y="104" width="160" height="130" rx="10" fill="#0f1b2e" stroke="#22d3ee" class="glow"/>
+  <text x="634" y="128" class="box">Service</text>
+  <text x="634" y="152" class="tiny">ClusterIP</text>
+  <text x="634" y="170" class="tiny">80 → 8080</text>
+  <text x="634" y="188" class="tiny">stable virtual IP</text>
+  <text x="634" y="212" class="tiny" style="fill:#67e8f9">stable name</text>
+
+  <line x1="778" y1="169" x2="802" y2="169" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#netArrow)"/>
+
+  <!-- pods -->
+  <rect x="810" y="104" width="158" height="130" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="826" y="128" class="box">pods</text>
+  <text x="826" y="152" class="tiny">10.20.x.x</text>
+  <text x="826" y="170" class="tiny">ephemeral</text>
+  <text x="826" y="188" class="tiny">ready endpoints</text>
+  <text x="826" y="212" class="tiny" style="fill:#67e8f9">replaceable</text>
+
+  <!-- policy -->
+  <rect x="32" y="270" width="566" height="96" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="50" y="294" class="small" style="fill:#e2e8f0">NetworkPolicy</text>
+  <text x="50" y="316" class="tiny">default-deny ingress and egress; allow DNS, the ingress controller,</text>
+  <text x="50" y="334" class="tiny">and Postgres 5432 — nothing else.</text>
+  <text x="50" y="354" class="tiny" style="fill:#67e8f9">Namespace boundaries are not network boundaries by default.</text>
+
+  <!-- dns -->
+  <rect x="618" y="270" width="350" height="96" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="634" y="294" class="small" style="fill:#e2e8f0">In-cluster DNS</text>
+  <text x="634" y="316" class="tiny">checkout-api.checkout.svc.cluster.local</text>
+  <text x="634" y="334" class="tiny">callers use the Service, never a pod IP</text>
+  <text x="634" y="354" class="tiny" style="fill:#67e8f9">the same contract inside and outside</text>
+
+  <text x="32" y="404" class="tiny">A pod IP is an implementation detail. A Service name is the contract.</text>
+  <text x="32" y="426" class="tiny" style="fill:#67e8f9">Expose deliberately: one ingress, private services by default, TLS at the edge.</text>
+</svg>
