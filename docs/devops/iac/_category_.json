@@ -1,0 +1,8 @@
+{
+  "label": "Infrastructure as Code",
+  "position": 4,
+  "link": {
+    "type": "doc",
+    "id": "devops/iac/why-infrastructure-as-code"
+  }
+}
