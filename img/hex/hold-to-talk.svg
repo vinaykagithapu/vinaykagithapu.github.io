@@ -70,10 +70,10 @@
   <text x="62" y="180" class="tiny">shortcut</text>
   <g class="key">
     <rect x="62" y="188" width="58" height="20" rx="5" fill="#0a0f1c" stroke="#22d3ee"/>
-    <text x="91" y="202" text-anchor="middle" class="tiny" fill="#67e8f9">Alt</text>
+    <text x="91" y="202" text-anchor="middle" class="tiny" style="fill:#67e8f9">Alt</text>
     <text x="126" y="203" class="tiny">+</text>
     <rect x="136" y="188" width="44" height="20" rx="5" fill="#0a0f1c" stroke="#22d3ee"/>
-    <text x="158" y="202" text-anchor="middle" class="tiny" fill="#67e8f9">Space</text>
+    <text x="158" y="202" text-anchor="middle" class="tiny" style="fill:#67e8f9">Space</text>
   </g>
 
   <!-- phase 2: waveform -->
@@ -133,13 +133,13 @@
   <!-- phase 4: paste -->
   <rect x="816" y="158" width="136" height="58" rx="10" fill="#101728" stroke="#22304a"/>
   <text x="830" y="180" class="tiny">paste at focus</text>
-  <text x="830" y="200" class="tiny" fill="#67e8f9">Ctrl+V · synthetic</text>
+  <text x="830" y="200" class="tiny" style="fill:#67e8f9">Ctrl+V · synthetic</text>
 
   <!-- HUD -->
   <g transform="translate(700 64)">
     <rect x="0" y="0" width="240" height="34" rx="17" fill="#0f1b2e" stroke="#155e75"/>
     <circle cx="20" cy="17" r="5" fill="#f87171" class="hud-dot"/>
-    <text x="36" y="21" class="tiny" fill="#e2e8f0">listening · 0:06</text>
+    <text x="36" y="21" class="tiny" style="fill:#e2e8f0">listening · 0:06</text>
     <g transform="translate(150 8)">
       <rect x="0" y="0" width="4" height="18" rx="2" fill="#22d3ee" class="bar" style="animation-delay:0s"/>
       <rect x="9" y="0" width="4" height="18" rx="2" fill="#38bdf8" class="bar" style="animation-delay:.15s"/>
@@ -156,11 +156,11 @@
   <circle cx="96" cy="262" r="4" fill="#34d399"/>
   <text x="116" y="266" class="tiny">standup-notes.md</text>
   <line x1="48" y1="280" x2="952" y2="280" stroke="#1e2940"/>
-  <text x="70" y="310" class="mono" fill="#64748b"># Friday</text>
-  <text x="70" y="338" class="mono" fill="#94a3b8">- rollback plan: </text>
-  <g class="reveal-1"><text x="238" y="338" class="mono" fill="#e5e7eb">run the vLLM upgrade</text></g>
-  <g class="reveal-2"><text x="70" y="364" class="mono" fill="#e5e7eb">  Friday after 14:00,</text></g>
-  <g class="reveal-3"><text x="70" y="390" class="mono" fill="#e5e7eb">  then watch the p99 latency.</text></g>
+  <text x="70" y="310" class="mono" style="fill:#64748b"># Friday</text>
+  <text x="70" y="338" class="mono" style="fill:#94a3b8">- rollback plan: </text>
+  <g class="reveal-1"><text x="238" y="338" class="mono" style="fill:#e5e7eb">run the vLLM upgrade</text></g>
+  <g class="reveal-2"><text x="70" y="364" class="mono" style="fill:#e5e7eb">  Friday after 14:00,</text></g>
+  <g class="reveal-3"><text x="70" y="390" class="mono" style="fill:#e5e7eb">  then watch the p99 latency.</text></g>
   <rect x="70" y="400" width="2" height="14" fill="#22d3ee" class="caret"/>
 
   <text x="48" y="462" class="tiny">Release finishes the capture · Escape cancels · Ctrl-Alt-V pastes the last dictation again</text>

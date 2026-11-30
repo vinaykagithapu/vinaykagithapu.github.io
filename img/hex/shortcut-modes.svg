@@ -44,10 +44,10 @@
   <rect x="24" y="118" width="952" height="100" rx="10" fill="#101728" stroke="#22304a"/>
   <text x="44" y="150" class="row">Hold</text>
   <text x="44" y="170" class="tiny">the default</text>
-  <text x="44" y="196" class="tiny" fill="#67e8f9">speak while held</text>
+  <text x="44" y="196" class="tiny" style="fill:#67e8f9">speak while held</text>
   <g class="press">
     <rect x="240" y="134" width="440" height="20" rx="5" fill="#0a0f1c" stroke="#22d3ee"/>
-    <text x="252" y="148" class="tiny" fill="#67e8f9">Alt+Space held</text>
+    <text x="252" y="148" class="tiny" style="fill:#67e8f9">Alt+Space held</text>
   </g>
   <rect x="240" y="162" width="440" height="34" rx="8" fill="url(#smGrad)" opacity=".35" class="speech"/>
   <g transform="translate(252 170)">
@@ -62,14 +62,14 @@
   <rect x="24" y="230" width="952" height="100" rx="10" fill="#101728" stroke="#22304a"/>
   <text x="44" y="262" class="row">Tap</text>
   <text x="44" y="282" class="tiny">toggle mode</text>
-  <text x="44" y="308" class="tiny" fill="#67e8f9">press to start and stop</text>
+  <text x="44" y="308" class="tiny" style="fill:#67e8f9">press to start and stop</text>
   <g class="press">
     <rect x="240" y="246" width="44" height="20" rx="5" fill="#0a0f1c" stroke="#22d3ee"/>
-    <text x="262" y="260" text-anchor="middle" class="tiny" fill="#67e8f9">tap</text>
+    <text x="262" y="260" text-anchor="middle" class="tiny" style="fill:#67e8f9">tap</text>
   </g>
   <g class="press-late">
     <rect x="700" y="246" width="44" height="20" rx="5" fill="#0a0f1c" stroke="#22d3ee"/>
-    <text x="722" y="260" text-anchor="middle" class="tiny" fill="#67e8f9">tap</text>
+    <text x="722" y="260" text-anchor="middle" class="tiny" style="fill:#67e8f9">tap</text>
   </g>
   <rect x="292" y="274" width="400" height="34" rx="8" fill="url(#smGrad)" opacity=".35" class="speech"/>
   <text x="760" y="262" class="tiny">Escape cancels</text>
@@ -78,7 +78,7 @@
   <rect x="24" y="342" width="952" height="100" rx="10" fill="#101728" stroke="#22304a"/>
   <text x="44" y="374" class="row">Double-tap</text>
   <text x="44" y="394" class="tiny">lock, then finish</text>
-  <text x="44" y="420" class="tiny" fill="#67e8f9">no key held while talking</text>
+  <text x="44" y="420" class="tiny" style="fill:#67e8f9">no key held while talking</text>
   <g class="press">
     <rect x="240" y="358" width="30" height="20" rx="5" fill="#0a0f1c" stroke="#22d3ee"/>
   </g>
@@ -88,7 +88,7 @@
   <rect x="316" y="386" width="480" height="34" rx="8" fill="url(#smGrad)" opacity=".35" class="speech"/>
   <g class="press-late">
     <rect x="812" y="358" width="72" height="20" rx="5" fill="#0a0f1c" stroke="#22d3ee"/>
-    <text x="848" y="372" text-anchor="middle" class="tiny" fill="#67e8f9">press</text>
+    <text x="848" y="372" text-anchor="middle" class="tiny" style="fill:#67e8f9">press</text>
   </g>
   <text x="812" y="394" class="tiny">finishes it</text>
 </svg>
