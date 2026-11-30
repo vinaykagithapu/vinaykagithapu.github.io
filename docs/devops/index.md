@@ -40,11 +40,11 @@ You should be comfortable with a terminal, Git, and one programming language. Yo
 | 4 | **[Infrastructure as Code](/docs/devops/iac/why-infrastructure-as-code)** | Provision environments with Terraform, manage state, and detect drift | **Available** |
 | 5 | **[Kubernetes](/docs/devops/kubernetes/why-kubernetes)** | Run, expose, scale, and debug a real workload | **Available** |
 | 6 | **[GitOps & progressive delivery](/docs/devops/gitops/why-gitops)** | Deliver from Git with Argo CD, canaries, and instant rollback | **Available** |
-| 7 | Observability | Instrument metrics, logs, and traces; define SLOs that mean something | Planned |
+| 7 | **[Observability](/docs/devops/observability/why-observability)** | Instrument metrics, logs, and traces; define SLOs that mean something | **Available** |
 | 8 | Reliability | Write runbooks, run incident response, and learn from postmortems | Planned |
 | 9 | Platform engineering | Turn the golden path into a self-service platform | Planned |
 
-Modules 7–9 are being written next. The foundations, containers, CI/CD, infrastructure-as-code, Kubernetes, and GitOps modules are complete and self-contained.
+Modules 8–9 are being written next. The foundations, containers, CI/CD, infrastructure-as-code, Kubernetes, GitOps, and observability modules are complete and self-contained.
 
 ## How each module works
 
