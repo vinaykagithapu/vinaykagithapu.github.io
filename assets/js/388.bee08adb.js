@@ -1,1 +1,0 @@
-"use strict";(globalThis.webpackChunkvinay_portfolio=globalThis.webpackChunkvinay_portfolio||[]).push([[388],{10388(a,i,o){o.d(i,{createRailroadServices:()=>l.l});var l=o(40805);o(51400)}}]);
