@@ -37,7 +37,7 @@
   <text x="48" y="150" class="stage">commit</text>
   <text x="48" y="174" class="small">small change</text>
   <text x="48" y="194" class="tiny">trunk-based</text>
-  <text x="48" y="216" class="tiny" fill="#67e8f9">seconds</text>
+  <text x="48" y="216" class="tiny" style="fill:#67e8f9">seconds</text>
   <line x1="168" y1="176" x2="184" y2="176" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#dpArrow)"/>
 
   <!-- stage 2: CI -->
@@ -45,7 +45,7 @@
   <text x="204" y="150" class="stage">CI</text>
   <text x="204" y="174" class="small">lint · unit · build</text>
   <text x="204" y="194" class="small">integration · scan</text>
-  <text x="204" y="216" class="tiny" fill="#67e8f9">minutes</text>
+  <text x="204" y="216" class="tiny" style="fill:#67e8f9">minutes</text>
   <line x1="370" y1="176" x2="386" y2="176" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#dpArrow)"/>
 
   <!-- stage 3: artifact -->
@@ -53,7 +53,7 @@
   <text x="406" y="150" class="stage">artifact</text>
   <text x="406" y="174" class="small">image @ digest</text>
   <text x="406" y="194" class="tiny">signed, pinned</text>
-  <text x="406" y="216" class="tiny" fill="#a5b4fc">the only build</text>
+  <text x="406" y="216" class="tiny" style="fill:#a5b4fc">the only build</text>
   <line x1="554" y1="176" x2="570" y2="176" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#dpArrow)"/>
 
   <!-- stage 4: staging -->
@@ -61,7 +61,7 @@
   <text x="590" y="150" class="stage">staging</text>
   <text x="590" y="174" class="small">smoke + e2e</text>
   <text x="590" y="194" class="tiny">prod-like data</text>
-  <text x="590" y="216" class="tiny" fill="#67e8f9">minutes</text>
+  <text x="590" y="216" class="tiny" style="fill:#67e8f9">minutes</text>
   <line x1="718" y1="176" x2="734" y2="176" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#dpArrow)"/>
 
   <!-- stage 5: production -->
@@ -69,22 +69,22 @@
   <text x="754" y="150" class="stage">production</text>
   <text x="754" y="174" class="small">canary 10% → 100%</text>
   <text x="754" y="194" class="tiny">gate: auto or manual</text>
-  <text x="754" y="216" class="tiny" fill="#67e8f9">deploy ≠ release</text>
+  <text x="754" y="216" class="tiny" style="fill:#67e8f9">deploy ≠ release</text>
 
   <!-- rollback to the stored digest -->
   <path d="M 853 228 V 284 H 470 V 234" fill="none" stroke="#f87171" stroke-width="1.8" class="flow-slow" marker-end="url(#dpArrowRed)" opacity=".85"/>
-  <text x="661" y="308" text-anchor="middle" class="tiny" fill="#fca5a5">rollback = redeploy the previous digest, not rebuild</text>
+  <text x="661" y="308" text-anchor="middle" class="tiny" style="fill:#fca5a5">rollback = redeploy the previous digest, not rebuild</text>
 
   <!-- bottom cards -->
   <rect x="32" y="330" width="456" height="104" rx="10" fill="#101728" stroke="#22304a"/>
-  <text x="50" y="356" class="small" fill="#e2e8f0">One artifact, every environment</text>
+  <text x="50" y="356" class="small" style="fill:#e2e8f0">One artifact, every environment</text>
   <text x="50" y="380" class="tiny">The digest that passed CI is what runs in prod.</text>
   <text x="50" y="400" class="tiny">Config comes from the environment, not the build.</text>
-  <text x="50" y="420" class="tiny" fill="#67e8f9">No per-stage rebuilds. No “works on staging”.</text>
+  <text x="50" y="420" class="tiny" style="fill:#67e8f9">No per-stage rebuilds. No “works on staging”.</text>
 
   <rect x="504" y="330" width="464" height="104" rx="10" fill="#101728" stroke="#22304a"/>
-  <text x="522" y="356" class="small" fill="#e2e8f0">Deploy is not release</text>
+  <text x="522" y="356" class="small" style="fill:#e2e8f0">Deploy is not release</text>
   <text x="522" y="380" class="tiny">Deploy ships the code; a flag decides who sees it.</text>
   <text x="522" y="400" class="tiny">Canary, blue/green, and flags separate the two.</text>
-  <text x="522" y="420" class="tiny" fill="#67e8f9">Rollback is a routing decision, not a rebuild.</text>
+  <text x="522" y="420" class="tiny" style="fill:#67e8f9">Rollback is a routing decision, not a rebuild.</text>
 </svg>

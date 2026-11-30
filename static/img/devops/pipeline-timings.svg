@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="timeTitle timeDesc">
+  <title id="timeTitle">Pipeline duration: serial, parallel, and warm cache</title>
+  <desc id="timeDesc">A Gantt chart compares three pipeline shapes on a zero-to-eighteen-minute axis. Serial runs each stage in order and takes about eighteen minutes. Parallel runs the checks together and takes thirteen. Parallel with a warm build cache takes ten, with the first signal still arriving at two minutes.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 13.5px; fill: #94a3b8; }
+      .row { font-size: 12px; font-weight: 700; fill: #e2e8f0; }
+      .tiny { font-size: 11px; fill: #64748b; }
+      .bar { animation: tmIn 1.4s ease-out both; transform-box: fill-box; transform-origin: left center; }
+      .bar-2 { animation-delay: .2s; }
+      .bar-3 { animation-delay: .4s; }
+      @keyframes tmIn { from { transform: scaleX(.02); opacity: .2; } to { transform: scaleX(1); opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="470" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">Feedback speed is a design choice</text>
+  <text x="32" y="62" class="sub">Same checks, three shapes. The axis is wall-clock minutes; the bars are stages, not tools.</text>
+
+  <!-- axis -->
+  <g>
+    <line x1="200" y1="92" x2="952" y2="92" stroke="#1e2940"/>
+    <line x1="200" y1="92" x2="200" y2="100" stroke="#334155"/>
+    <line x1="326" y1="92" x2="326" y2="100" stroke="#334155"/>
+    <line x1="451" y1="92" x2="451" y2="100" stroke="#334155"/>
+    <line x1="577" y1="92" x2="577" y2="100" stroke="#334155"/>
+    <line x1="702" y1="92" x2="702" y2="100" stroke="#334155"/>
+    <line x1="828" y1="92" x2="828" y2="100" stroke="#334155"/>
+    <line x1="952" y1="92" x2="952" y2="100" stroke="#334155"/>
+    <text x="200" y="84" text-anchor="middle" class="tiny">0</text>
+    <text x="326" y="84" text-anchor="middle" class="tiny">3</text>
+    <text x="451" y="84" text-anchor="middle" class="tiny">6</text>
+    <text x="577" y="84" text-anchor="middle" class="tiny">9</text>
+    <text x="702" y="84" text-anchor="middle" class="tiny">12</text>
+    <text x="828" y="84" text-anchor="middle" class="tiny">15</text>
+    <text x="952" y="84" text-anchor="middle" class="tiny">18 min</text>
+  </g>
+
+  <!-- serial -->
+  <text x="32" y="124" class="row">serial</text>
+  <text x="32" y="142" class="tiny">cold cache · 18m</text>
+  <g class="bar">
+    <rect x="200" y="110" width="84" height="30" rx="5" fill="#155e75"/>
+    <text x="242" y="129" text-anchor="middle" class="tiny" style="fill:#e0f2fe">lint 2m</text>
+  </g>
+  <g class="bar bar-2">
+    <rect x="284" y="110" width="126" height="30" rx="5" fill="#0e7490"/>
+    <text x="347" y="129" text-anchor="middle" class="tiny" style="fill:#e0f2fe">unit 3m</text>
+  </g>
+  <g class="bar bar-2">
+    <rect x="410" y="110" width="167" height="30" rx="5" fill="#0891b2"/>
+    <text x="493" y="129" text-anchor="middle" class="tiny" style="fill:#e0f2fe">integration 4m</text>
+  </g>
+  <g class="bar bar-3">
+    <rect x="577" y="110" width="209" height="30" rx="5" fill="#6366f1"/>
+    <text x="681" y="129" text-anchor="middle" class="tiny" style="fill:#eef2ff">build 5m</text>
+  </g>
+  <g class="bar bar-3">
+    <rect x="786" y="110" width="84" height="30" rx="5" fill="#818cf8"/>
+    <text x="828" y="129" text-anchor="middle" class="tiny" style="fill:#eef2ff">scan 2m</text>
+  </g>
+  <g class="bar bar-3">
+    <rect x="870" y="110" width="84" height="30" rx="5" fill="#a5b4fc"/>
+    <text x="912" y="129" text-anchor="middle" class="tiny" style="fill:#1e1b4b">deploy 2m</text>
+  </g>
+
+  <!-- parallel -->
+  <text x="32" y="196" class="row">parallel</text>
+  <text x="32" y="214" class="tiny">cold cache · 13m</text>
+  <g class="bar bar-2">
+    <rect x="200" y="182" width="84" height="30" rx="5" fill="#155e75"/>
+    <text x="242" y="201" text-anchor="middle" class="tiny" style="fill:#e0f2fe">lint 2m</text>
+  </g>
+  <g class="bar bar-2">
+    <rect x="200" y="214" width="126" height="30" rx="5" fill="#0e7490"/>
+    <text x="263" y="233" text-anchor="middle" class="tiny" style="fill:#e0f2fe">unit 3m</text>
+  </g>
+  <g class="bar bar-2">
+    <rect x="200" y="246" width="167" height="30" rx="5" fill="#0891b2"/>
+    <text x="283" y="265" text-anchor="middle" class="tiny" style="fill:#e0f2fe">integration 4m</text>
+  </g>
+  <g class="bar bar-3">
+    <rect x="367" y="182" width="209" height="30" rx="5" fill="#6366f1"/>
+    <text x="471" y="201" text-anchor="middle" class="tiny" style="fill:#eef2ff">build 5m</text>
+  </g>
+  <g class="bar bar-3">
+    <rect x="576" y="182" width="84" height="30" rx="5" fill="#818cf8"/>
+    <text x="618" y="201" text-anchor="middle" class="tiny" style="fill:#eef2ff">scan 2m</text>
+  </g>
+  <g class="bar bar-3">
+    <rect x="660" y="182" width="84" height="30" rx="5" fill="#a5b4fc"/>
+    <text x="702" y="201" text-anchor="middle" class="tiny" style="fill:#1e1b4b">deploy 2m</text>
+  </g>
+
+  <!-- parallel + warm -->
+  <text x="32" y="306" class="row">parallel + cache</text>
+  <text x="32" y="324" class="tiny">warm buildx cache · 10m</text>
+  <g class="bar bar-3">
+    <rect x="200" y="292" width="84" height="30" rx="5" fill="#155e75"/>
+    <text x="242" y="311" text-anchor="middle" class="tiny" style="fill:#e0f2fe">lint 2m</text>
+  </g>
+  <g class="bar bar-3">
+    <rect x="200" y="324" width="126" height="30" rx="5" fill="#0e7490"/>
+    <text x="263" y="343" text-anchor="middle" class="tiny" style="fill:#e0f2fe">unit 3m</text>
+  </g>
+  <g class="bar bar-3">
+    <rect x="200" y="356" width="167" height="30" rx="5" fill="#0891b2"/>
+    <text x="283" y="375" text-anchor="middle" class="tiny" style="fill:#e0f2fe">integration 4m</text>
+  </g>
+  <g class="bar bar-3">
+    <rect x="367" y="292" width="84" height="30" rx="5" fill="#6366f1"/>
+    <text x="409" y="311" text-anchor="middle" class="tiny" style="fill:#eef2ff">build 2m</text>
+  </g>
+  <g class="bar bar-3">
+    <rect x="451" y="292" width="84" height="30" rx="5" fill="#818cf8"/>
+    <text x="493" y="311" text-anchor="middle" class="tiny" style="fill:#eef2ff">scan 2m</text>
+  </g>
+  <g class="bar bar-3">
+    <rect x="535" y="292" width="84" height="30" rx="5" fill="#a5b4fc"/>
+    <text x="577" y="311" text-anchor="middle" class="tiny" style="fill:#1e1b4b">deploy 2m</text>
+  </g>
+
+  <!-- first signal marker -->
+  <line x1="284" y1="100" x2="284" y2="396" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="4 6" opacity=".7"/>
+  <text x="290" y="408" class="tiny" style="fill:#fbbf24">first signal (lint) at 2m in every shape</text>
+
+  <!-- footer -->
+  <rect x="32" y="424" width="936" height="30" rx="8" fill="#0f1b2e" stroke="#22304a"/>
+  <text x="50" y="444" class="tiny" style="fill:#94a3b8">Optimise the longest path, then the cache. Adding runners to a serial pipeline changes the bill, not the duration.</text>
+</svg>

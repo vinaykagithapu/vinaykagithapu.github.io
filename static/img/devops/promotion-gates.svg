@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="gateTitle gateDesc">
+  <title id="gateTitle">Promoting one digest through staging, an approval gate, and production</title>
+  <desc id="gateDesc">A digest enters staging for smoke and end-to-end tests, passes a human or automated approval gate, and is promoted to production as a canary. Evidence badges at each gate show tests, scan, signature, smoke results, and canary SLOs. A red rollback arrow returns production to the previous digest.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 13.5px; fill: #94a3b8; }
+      .box { font-size: 12.5px; font-weight: 700; fill: #e2e8f0; }
+      .tiny { font-size: 11px; fill: #64748b; }
+      .small { font-size: 12px; fill: #94a3b8; }
+      .flow { stroke-dasharray: 5 6; animation: pgDash 1.2s linear infinite; }
+      .glow { animation: pgGlow 2.4s ease-in-out infinite; }
+      .glow-2 { animation: pgGlow 2.4s ease-in-out infinite; animation-delay: .8s; }
+      @keyframes pgDash { to { stroke-dashoffset: -22; } }
+      @keyframes pgGlow { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="pgArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="pgArrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f87171"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="470" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">The digest does not change. The environment does.</text>
+  <text x="32" y="62" class="sub">Each gate answers one question and records the answer next to the digest.</text>
+
+  <!-- digest -->
+  <rect x="32" y="128" width="168" height="88" rx="10" fill="#0f1b2e" stroke="#22d3ee" class="glow"/>
+  <text x="48" y="154" class="box">digest</text>
+  <text x="48" y="176" class="tiny" style="fill:#67e8f9">sha256:4b1e…</text>
+  <text x="48" y="196" class="tiny">built once, signed</text>
+
+  <line x1="200" y1="172" x2="236" y2="172" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#pgArrow)"/>
+
+  <!-- staging -->
+  <rect x="240" y="116" width="200" height="112" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="256" y="142" class="box">staging</text>
+  <text x="256" y="164" class="tiny">smoke + e2e</text>
+  <text x="256" y="182" class="tiny">prod-like data</text>
+  <text x="256" y="200" class="tiny">same manifests</text>
+  <rect x="256" y="210" width="168" height="8" rx="4" fill="#0a0f1c"/>
+  <rect x="256" y="210" width="168" height="8" rx="4" fill="#22d3ee" opacity=".55"/>
+
+  <line x1="440" y1="172" x2="476" y2="172" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#pgArrow)"/>
+
+  <!-- approval gate -->
+  <rect x="480" y="116" width="180" height="112" rx="10" fill="#101728" stroke="#fbbf24" class="glow-2"/>
+  <text x="496" y="142" class="box" style="fill:#fbbf24">approval gate</text>
+  <text x="496" y="164" class="tiny">manual or policy</text>
+  <text x="496" y="182" class="tiny">who, what, when</text>
+  <text x="496" y="200" class="tiny">recorded in the run</text>
+  <text x="496" y="218" class="tiny" style="fill:#fbbf24">the only human step</text>
+
+  <line x1="660" y1="172" x2="696" y2="172" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#pgArrow)"/>
+
+  <!-- production -->
+  <rect x="700" y="116" width="268" height="112" rx="10" fill="#101728" stroke="#22d3ee"/>
+  <text x="716" y="142" class="box">production</text>
+  <text x="716" y="164" class="tiny">canary 10% → 100%</text>
+  <text x="716" y="182" class="tiny">auto-promote on SLOs</text>
+  <text x="716" y="200" class="tiny">or abort automatically</text>
+  <text x="716" y="218" class="tiny" style="fill:#67e8f9">deploy ≠ release</text>
+
+  <!-- evidence caption -->
+  <text x="140" y="264" class="tiny" style="fill:#67e8f9">The digest carries its evidence: tests · scan · signature · smoke · canary</text>
+
+  <!-- rollback -->
+  <path d="M 834 228 V 318 H 116 V 220" fill="none" stroke="#f87171" stroke-width="1.8" class="flow" marker-end="url(#pgArrowRed)" opacity=".85"/>
+  <text x="490" y="342" text-anchor="middle" class="tiny" style="fill:#fca5a5">rollback = redeploy the previous digest; no rebuild, no archaeology</text>
+
+  <!-- footer -->
+  <rect x="32" y="366" width="936" height="66" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="50" y="392" class="small" style="fill:#e2e8f0">A gate is only real if it can say no.</text>
+  <text x="50" y="414" class="tiny">If the approval is always granted, it is a delay, not a control. Automate the checks and keep the human for judgement.</text>
+</svg>
