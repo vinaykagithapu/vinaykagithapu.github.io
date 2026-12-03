@@ -270,4 +270,4 @@ Without governance, the flywheel becomes a pile of unlabelled traces.
 - [ ] Every incident becomes a minimal, permanent case.
 - [ ] The flywheel has an owner and a review cadence.
 
-Next module: **Tools, Actions, and Guardrails** — designing the tool surface, permissions, confirmation, and recovery paths that keep an agent inside its authority.
+Next: [Module 4 — Tools, Actions, and Guardrails](/docs/mlops/llmops/tools-actions-and-guardrails/why-tools-change-the-risk) covers the tool surface, permissions, confirmation, and recovery paths that keep an agent inside its authority.

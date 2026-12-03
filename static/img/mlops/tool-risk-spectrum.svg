@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="riskTitle riskDesc">
+  <title id="riskTitle">Every tool moves the risk boundary</title>
+  <desc id="riskDesc">Four tool risk tiers: read-only tools have no side effects and are safe to retry; suggest tools draft an action but do not execute it; reversible writes change state and need authorization, idempotency, and compensation; irreversible or external actions have the largest blast radius and need explicit confirmation and dual control.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 14px; fill: #94a3b8; }
+      .head { font-size: 11px; font-weight: 750; letter-spacing: .08em; }
+      .name { font-size: 15px; font-weight: 800; fill: #f8fafc; }
+      .tiny { font-size: 10.5px; fill: #94a3b8; }
+      .item { font-size: 11px; fill: #cbd5e1; }
+      .tag { font-size: 10px; font-weight: 750; }
+      .pulse { animation: riskPulse 3.2s ease-in-out infinite; }
+      @keyframes riskPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+      .flow { stroke-dasharray: 5 7; animation: riskFlow 1.6s linear infinite; }
+      @keyframes riskFlow { to { stroke-dashoffset: -24; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="riskArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f87171"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="42" class="title">Every tool moves the risk boundary</text>
+  <text x="28" y="66" class="sub">The model proposes. The orchestrator authorizes. The tool executes. The audit records.</text>
+
+  <!-- risk axis -->
+  <text x="28" y="102" class="tiny" style="fill:#6ee7b7">lower blast radius</text>
+  <text x="772" y="102" text-anchor="end" class="tiny" style="fill:#fda4af">higher blast radius</text>
+  <line x1="28" y1="112" x2="772" y2="112" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#riskArrow)"/>
+
+  <!-- tier 1 -->
+  <rect x="28" y="128" width="180" height="246" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="44" y="154" class="head" style="fill:#67e8f9">READ</text>
+  <text x="44" y="180" class="name">Observe</text>
+  <text x="44" y="202" class="item">search_policy</text>
+  <text x="44" y="220" class="item">lookup_order</text>
+  <line x1="44" y1="238" x2="192" y2="238" stroke="#1e293b"/>
+  <text x="44" y="262" class="tiny">No side effects.</text>
+  <text x="44" y="280" class="tiny">Safe to retry.</text>
+  <text x="44" y="298" class="tiny">Audit the access.</text>
+  <rect x="44" y="322" width="104" height="22" rx="11" fill="#052e2b" stroke="#34d399"/>
+  <text x="96" y="337" text-anchor="middle" class="tag" style="fill:#6ee7b7">LOW RISK</text>
+  <text x="44" y="362" class="tiny">Still scoped to the user.</text>
+
+  <!-- tier 2 -->
+  <rect x="218" y="128" width="180" height="246" rx="10" fill="#101728" stroke="#4c1d95"/>
+  <text x="234" y="154" class="head" style="fill:#c4b5fd">SUGGEST</text>
+  <text x="234" y="180" class="name">Draft</text>
+  <text x="234" y="202" class="item">draft_refund</text>
+  <text x="234" y="220" class="item">suggest_credit</text>
+  <line x1="234" y1="238" x2="382" y2="238" stroke="#1e293b"/>
+  <text x="234" y="262" class="tiny">No mutation yet.</text>
+  <text x="234" y="280" class="tiny">A human decides.</text>
+  <text x="234" y="298" class="tiny">Show exact terms.</text>
+  <rect x="234" y="322" width="104" height="22" rx="11" fill="#2e1065" stroke="#a78bfa"/>
+  <text x="286" y="337" text-anchor="middle" class="tag" style="fill:#c4b5fd">REVIEW</text>
+  <text x="234" y="362" class="tiny">Bad drafts become bad actions.</text>
+
+  <!-- tier 3 -->
+  <rect x="408" y="128" width="180" height="246" rx="10" fill="#101728" stroke="#78350f"/>
+  <text x="424" y="154" class="head" style="fill:#fbbf24">REVERSIBLE WRITE</text>
+  <text x="424" y="180" class="name">Change state</text>
+  <text x="424" y="202" class="item">issue_refund</text>
+  <text x="424" y="220" class="item">update_address</text>
+  <line x1="424" y1="238" x2="572" y2="238" stroke="#1e293b"/>
+  <text x="424" y="262" class="tiny">Authorize and validate.</text>
+  <text x="424" y="280" class="tiny">Idempotency key.</text>
+  <text x="424" y="298" class="tiny">Compensating action.</text>
+  <rect x="424" y="322" width="104" height="22" rx="11" fill="#451a03" stroke="#fbbf24"/>
+  <text x="476" y="337" text-anchor="middle" class="tag" style="fill:#fbbf24">CONTROL</text>
+  <text x="424" y="362" class="tiny">A retry must not double-charge.</text>
+
+  <!-- tier 4 -->
+  <rect x="598" y="128" width="174" height="246" rx="10" fill="#0f1b2e" stroke="#be123c" class="pulse"/>
+  <text x="614" y="154" class="head" style="fill:#fda4af">IRREVERSIBLE</text>
+  <text x="614" y="180" class="name">Commit</text>
+  <text x="614" y="202" class="item">charge_card</text>
+  <text x="614" y="220" class="item">delete_account</text>
+  <line x1="614" y1="238" x2="756" y2="238" stroke="#1e293b"/>
+  <text x="614" y="262" class="tiny">Explicit confirmation.</text>
+  <text x="614" y="280" class="tiny">Dual control.</text>
+  <text x="614" y="298" class="tiny">No silent retry.</text>
+  <rect x="614" y="322" width="104" height="22" rx="11" fill="#450a16" stroke="#fb7185"/>
+  <text x="666" y="337" text-anchor="middle" class="tag" style="fill:#fda4af">HIGH RISK</text>
+  <text x="614" y="362" class="tiny">One wrong call can be permanent.</text>
+
+  <text x="28" y="410" class="tiny" style="fill:#fbbf24">The dangerous question is not “can the model call this tool?” It is “what happens if it calls it with the wrong arguments, twice, at the wrong time?”</text>
+  <text x="28" y="434" class="tiny">A prompt instruction is not a control. The orchestrator must enforce permissions, limits, confirmation, and idempotency outside the model.</text>
+  <text x="28" y="458" class="tiny">Read tools still need scoping. A read that returns another customer’s order is already a data breach.</text>
+</svg>
