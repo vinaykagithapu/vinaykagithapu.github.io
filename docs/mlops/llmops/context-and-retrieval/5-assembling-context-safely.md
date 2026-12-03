@@ -188,4 +188,4 @@ Logging the final prompt alone is not enough. The decisions before it are the ex
 - [ ] A no-answer and escalation path exists.
 - [ ] Traces record retrieved, dropped, and selected passage IDs.
 
-Next module: **Evals as CI** — turning the golden set into a release gate that catches regressions before users do.
+Next: [Module 3 — Evals as CI](/docs/mlops/llmops/evals-as-ci/why-evals-are-ci) turns the golden set into a release gate that catches regressions before users do.

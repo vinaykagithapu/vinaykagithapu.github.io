@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="gateTitle gateDesc">
+  <title id="gateTitle">An eval gate turns evidence into a release decision</title>
+  <desc id="gateDesc">A candidate change is replayed against the same eval set, compared with the current baseline, and checked against four rules: an absolute quality floor, no meaningful regression, zero critical safety failures, and latency and cost budgets. Passing releases to canary; failing blocks with a per-case report.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 14px; fill: #94a3b8; }
+      .box { font-size: 13px; font-weight: 750; fill: #f1f5f9; }
+      .tiny { font-size: 10px; fill: #94a3b8; }
+      .row { font-size: 11.5px; fill: #cbd5e1; }
+      .good { font-size: 12px; font-weight: 750; fill: #6ee7b7; }
+      .bad { font-size: 12px; font-weight: 750; fill: #fda4af; }
+      .flow { stroke-dasharray: 5 7; animation: gateFlow 1.5s linear infinite; }
+      @keyframes gateFlow { to { stroke-dashoffset: -24; } }
+      .pulse { animation: gatePulse 2.8s ease-in-out infinite; }
+      @keyframes gatePulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="gateArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="gateArrowDim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="42" class="title">A gate turns evidence into a decision</text>
+  <text x="28" y="66" class="sub">Every candidate change faces the same cases, the same graders, and explicit rules.</text>
+
+  <!-- flow -->
+  <rect x="28" y="96" width="156" height="76" rx="9" fill="#101728" stroke="#334155"/>
+  <text x="44" y="122" class="box">Candidate change</text>
+  <text x="44" y="142" class="tiny">prompt · model · retrieval</text>
+  <text x="44" y="157" class="tiny">tool policy</text>
+
+  <line x1="188" y1="134" x2="218" y2="134" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#gateArrow)"/>
+
+  <rect x="222" y="96" width="156" height="76" rx="9" fill="#101728" stroke="#334155"/>
+  <text x="238" y="122" class="box">Replay eval set</text>
+  <text x="238" y="142" class="tiny">same cases</text>
+  <text x="238" y="157" class="tiny">same graders</text>
+
+  <line x1="382" y1="134" x2="412" y2="134" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#gateArrow)"/>
+
+  <rect x="416" y="96" width="156" height="76" rx="9" fill="#101728" stroke="#334155"/>
+  <text x="432" y="122" class="box">Compare baseline</text>
+  <text x="432" y="142" class="tiny">paired, per case</text>
+  <text x="432" y="157" class="tiny">not just the average</text>
+
+  <line x1="576" y1="134" x2="606" y2="134" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#gateArrow)"/>
+
+  <rect x="610" y="96" width="162" height="76" rx="9" fill="#0f1b2e" stroke="#22d3ee" class="pulse"/>
+  <text x="626" y="122" class="box">Gate</text>
+  <text x="626" y="142" class="tiny">absolute floor</text>
+  <text x="626" y="157" class="tiny">no regression · safety · budget</text>
+
+  <!-- outcomes -->
+  <path d="M 691 176 L 691 208" fill="none" stroke="#22d3ee" stroke-width="1.7" class="flow" marker-end="url(#gateArrow)"/>
+
+  <rect x="610" y="212" width="162" height="146" rx="9" fill="#101728" stroke="#334155"/>
+  <text x="626" y="236" class="good">PASS</text>
+  <text x="626" y="253" class="tiny">merge · canary · monitor</text>
+  <line x1="626" y1="270" x2="756" y2="270" stroke="#1e293b"/>
+  <text x="626" y="292" class="bad">BLOCK</text>
+  <text x="626" y="309" class="tiny">per-case report</text>
+  <text x="626" y="324" class="tiny">owner · waiver</text>
+  <text x="626" y="344" class="tiny" style="fill:#64748b">one outcome per run</text>
+
+  <!-- rules -->
+  <rect x="28" y="212" width="548" height="188" rx="11" fill="#101728" stroke="#334155"/>
+  <text x="48" y="240" class="head" style="font-size:11px; font-weight:750; letter-spacing:.08em; fill:#67e8f9">FOUR RULES A GATE CAN ENFORCE</text>
+
+  <text x="48" y="270" class="row" style="fill:#f8fafc; font-weight:700">Absolute floor</text>
+  <text x="190" y="270" class="row">every core metric must clear its minimum</text>
+
+  <text x="48" y="300" class="row" style="fill:#f8fafc; font-weight:700">No regression</text>
+  <text x="190" y="300" class="row">candidate must not fall behind baseline beyond noise</text>
+
+  <text x="48" y="330" class="row" style="fill:#f8fafc; font-weight:700">Zero tolerance</text>
+  <text x="190" y="330" class="row">one critical safety failure blocks the release</text>
+
+  <text x="48" y="360" class="row" style="fill:#f8fafc; font-weight:700">Budget</text>
+  <text x="190" y="360" class="row">p95 latency and cost per conversation are release criteria</text>
+
+  <line x1="48" y1="378" x2="556" y2="378" stroke="#1e293b"/>
+  <text x="48" y="398" class="tiny" style="fill:#67e8f9">Smoke: ~20 cases on every pull request. Full suite: nightly and before release. Critical cases: always.</text>
+
+  <text x="28" y="438" class="tiny">A gate without a report is a red X. Show the failing case IDs, the score delta, the trace, and the judge’s reason.</text>
+  <text x="28" y="460" class="tiny">Waivers need an owner and an expiry date. Otherwise the gate quietly becomes advisory.</text>
+</svg>
