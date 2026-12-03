@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="ctxTitle ctxDesc">
+  <title id="ctxTitle">Context is assembled, not dumped</title>
+  <desc id="ctxDesc">Many candidate passages enter a filter chain: permission, freshness, deduplication, relevance ranking, and a token budget. Only a few cited passages reach the final context and the model.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 14px; fill: #94a3b8; }
+      .head { font-size: 11px; font-weight: 750; letter-spacing: .08em; }
+      .card { font-size: 11.5px; font-weight: 650; fill: #e2e8f0; }
+      .tiny { font-size: 10px; fill: #94a3b8; }
+      .flow { stroke-dasharray: 6 7; animation: ctxFlow 1.5s linear infinite; }
+      @keyframes ctxFlow { to { stroke-dashoffset: -26; } }
+      .glow { animation: ctxGlow 3s ease-in-out infinite; }
+      @keyframes ctxGlow { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="ctxArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="42" class="title">Context is assembled, not dumped</text>
+  <text x="28" y="66" class="sub">Every passage competes for a finite budget. Filters decide what the model is allowed to see.</text>
+
+  <!-- candidates -->
+  <text x="28" y="104" class="head" style="fill:#94a3b8">CANDIDATES</text>
+  <g>
+    <rect x="28" y="116" width="184" height="38" rx="7" fill="#101728" stroke="#334155"/>
+    <text x="42" y="133" class="card">Refund policy §3</text>
+    <text x="42" y="147" class="tiny">current · permitted</text>
+
+    <rect x="28" y="162" width="184" height="38" rx="7" fill="#101728" stroke="#334155"/>
+    <text x="42" y="179" class="card">Return policy §1</text>
+    <text x="42" y="193" class="tiny">current · permitted</text>
+
+    <rect x="28" y="208" width="184" height="38" rx="7" fill="#101728" stroke="#334155"/>
+    <text x="42" y="225" class="card">Order #1042</text>
+    <text x="42" y="239" class="tiny">current · permitted</text>
+
+    <rect x="28" y="254" width="184" height="38" rx="7" fill="#101728" stroke="#334155" opacity=".55"/>
+    <text x="42" y="271" class="card">Refund policy v1</text>
+    <text x="42" y="285" class="tiny">stale · dropped</text>
+
+    <rect x="28" y="300" width="184" height="38" rx="7" fill="#101728" stroke="#334155" opacity=".55"/>
+    <text x="42" y="317" class="card">Other customer order</text>
+    <text x="42" y="331" class="tiny">not permitted · dropped</text>
+
+    <rect x="28" y="346" width="184" height="38" rx="7" fill="#101728" stroke="#334155" opacity=".55"/>
+    <text x="42" y="363" class="card">Duplicate §3 copy</text>
+    <text x="42" y="377" class="tiny">duplicate · dropped</text>
+  </g>
+
+  <!-- filters -->
+  <text x="280" y="104" class="head" style="fill:#fbbf24">FILTER AND RANK</text>
+  <g>
+    <rect x="280" y="116" width="190" height="34" rx="17" fill="#101728" stroke="#475569"/>
+    <text x="375" y="137" text-anchor="middle" class="card">1 · permission</text>
+
+    <rect x="280" y="160" width="190" height="34" rx="17" fill="#101728" stroke="#475569"/>
+    <text x="375" y="181" text-anchor="middle" class="card">2 · freshness</text>
+
+    <rect x="280" y="204" width="190" height="34" rx="17" fill="#101728" stroke="#475569"/>
+    <text x="375" y="225" text-anchor="middle" class="card">3 · deduplicate</text>
+
+    <rect x="280" y="248" width="190" height="34" rx="17" fill="#101728" stroke="#475569"/>
+    <text x="375" y="269" text-anchor="middle" class="card">4 · relevance rank</text>
+
+    <rect x="280" y="292" width="190" height="34" rx="17" fill="#101728" stroke="#475569"/>
+    <text x="375" y="313" text-anchor="middle" class="card">5 · fit the budget</text>
+  </g>
+
+  <line x1="212" y1="200" x2="274" y2="200" stroke="#22d3ee" stroke-width="1.7" class="flow" marker-end="url(#ctxArrow)"/>
+  <line x1="470" y1="200" x2="532" y2="200" stroke="#22d3ee" stroke-width="1.7" class="flow" marker-end="url(#ctxArrow)"/>
+
+  <!-- final context -->
+  <text x="534" y="104" class="head" style="fill:#67e8f9">FINAL CONTEXT</text>
+  <rect x="534" y="116" width="238" height="228" rx="10" fill="#0f1b2e" stroke="#22d3ee" class="glow"/>
+  <text x="550" y="140" class="tiny" style="fill:#67e8f9">2 cited passages + order facts</text>
+
+  <rect x="550" y="154" width="206" height="42" rx="6" fill="#101728" stroke="#334155"/>
+  <text x="562" y="172" class="card">Refund policy §3</text>
+  <text x="562" y="186" class="tiny">source: policy · updated today</text>
+
+  <rect x="550" y="204" width="206" height="42" rx="6" fill="#101728" stroke="#334155"/>
+  <text x="562" y="222" class="card">Return policy §1</text>
+  <text x="562" y="236" class="tiny">source: policy · updated today</text>
+
+  <rect x="550" y="254" width="206" height="42" rx="6" fill="#101728" stroke="#334155"/>
+  <text x="562" y="272" class="card">Order #1042</text>
+  <text x="562" y="286" class="tiny">source: orders · customer-scoped</text>
+
+  <rect x="550" y="306" width="206" height="26" rx="6" fill="#0b1020" stroke="#334155"/>
+  <text x="562" y="323" class="tiny">budget used: 62% · 4.1k tokens</text>
+
+  <!-- model -->
+  <rect x="534" y="362" width="238" height="48" rx="8" fill="#101728" stroke="#818cf8"/>
+  <text x="550" y="383" class="card">Model</text>
+  <text x="550" y="398" class="tiny">answers only from this context</text>
+
+  <text x="28" y="430" class="tiny" style="fill:#67e8f9">Filtering is where safety, freshness, and relevance become real. Retrieval without permissions is a data leak.</text>
+  <text x="28" y="452" class="tiny">If the context cannot answer the question, the right output is a clear “I don’t know” or an escalation.</text>
+</svg>
