@@ -1,0 +1,8 @@
+{
+  "label": "Tools, Actions, and Guardrails",
+  "position": 8,
+  "link": {
+    "type": "doc",
+    "id": "mlops/llmops/tools-actions-and-guardrails/why-tools-change-the-risk"
+  }
+}
