@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="ladderTitle ladderDesc">
+  <title id="ladderTitle">The authority ladder: observe, suggest, confirm, act within limits</title>
+  <desc id="ladderDesc">Agent authority rises in steps. Observe is read-only. Suggest drafts an action without executing it. Confirm requires a human to approve the exact action, amount, and recipient. Act within limits allows autonomous execution only under explicit conditions. Some actions are never allowed: changing bank details, deleting accounts, bypassing identity, or acting outside policy.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 14px; fill: #94a3b8; }
+      .head { font-size: 11px; font-weight: 750; letter-spacing: .08em; }
+      .name { font-size: 14px; font-weight: 800; fill: #f8fafc; }
+      .tiny { font-size: 10.5px; fill: #94a3b8; }
+      .item { font-size: 11px; fill: #cbd5e1; }
+      .flow { stroke-dasharray: 6 7; animation: ladderFlow 1.8s linear infinite; }
+      @keyframes ladderFlow { to { stroke-dashoffset: -26; } }
+      .pulse { animation: ladderPulse 3s ease-in-out infinite; }
+      @keyframes ladderPulse { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="ladderArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="42" class="title">Authority is a ladder, not a switch</text>
+  <text x="28" y="66" class="sub">Give the agent the least authority that still solves the job.</text>
+
+  <text x="28" y="94" class="tiny" style="fill:#6ee7b7">more autonomy →</text>
+  <line x1="28" y1="106" x2="698" y2="106" stroke="#475569" stroke-width="1.8" class="flow" marker-end="url(#ladderArrow)"/>
+
+  <!-- step 1 -->
+  <rect x="28" y="280" width="160" height="100" rx="9" fill="#101728" stroke="#164e63"/>
+  <text x="44" y="304" class="head" style="fill:#67e8f9">1 · OBSERVE</text>
+  <text x="44" y="326" class="name">Read only</text>
+  <text x="44" y="346" class="item">search_policy</text>
+  <text x="44" y="362" class="item">lookup_order</text>
+  <text x="44" y="378" class="tiny">No side effects.</text>
+
+  <!-- step 2 -->
+  <rect x="198" y="230" width="160" height="150" rx="9" fill="#101728" stroke="#4c1d95"/>
+  <text x="214" y="254" class="head" style="fill:#c4b5fd">2 · SUGGEST</text>
+  <text x="214" y="276" class="name">Draft an action</text>
+  <text x="214" y="296" class="item">draft_refund</text>
+  <text x="214" y="312" class="item">suggest_credit</text>
+  <text x="214" y="328" class="tiny">No mutation yet.</text>
+  <text x="214" y="344" class="tiny">Show exact terms.</text>
+  <text x="214" y="360" class="tiny">A human decides.</text>
+
+  <!-- step 3 -->
+  <rect x="368" y="180" width="160" height="200" rx="9" fill="#101728" stroke="#78350f"/>
+  <text x="384" y="204" class="head" style="fill:#fbbf24">3 · CONFIRM</text>
+  <text x="384" y="226" class="name">Ask before acting</text>
+  <text x="384" y="246" class="item">issue_refund &gt; $50</text>
+  <text x="384" y="262" class="item">change shipping address</text>
+  <text x="384" y="278" class="tiny">Show exact amount.</text>
+  <text x="384" y="294" class="tiny">Bind approval to values.</text>
+  <text x="384" y="310" class="tiny">Expire unused approvals.</text>
+
+  <!-- step 4 -->
+  <rect x="538" y="130" width="160" height="250" rx="9" fill="#0f1b2e" stroke="#34d399" class="pulse"/>
+  <text x="554" y="154" class="head" style="fill:#6ee7b7">4 · ACT WITHIN LIMITS</text>
+  <text x="554" y="176" class="name">Autonomous, bounded</text>
+  <text x="554" y="196" class="item">issue_refund ≤ $50</text>
+  <text x="554" y="212" class="item">verified · eligible · paid</text>
+  <text x="554" y="228" class="tiny">Hard limits in code.</text>
+  <text x="554" y="244" class="tiny">Idempotency per order.</text>
+  <text x="554" y="260" class="tiny">Log every action.</text>
+  <text x="554" y="276" class="tiny">Escalate outside scope.</text>
+  <text x="554" y="300" class="tiny" style="fill:#6ee7b7">The only level that needs</text>
+  <text x="554" y="316" class="tiny" style="fill:#6ee7b7">a full audit trail.</text>
+
+  <!-- never -->
+  <rect x="28" y="398" width="670" height="54" rx="9" fill="#2b0b12" stroke="#fb7185"/>
+  <text x="46" y="420" class="head" style="fill:#fda4af">NEVER · NOT A LEVEL OF AUTONOMY</text>
+  <text x="46" y="440" class="tiny" style="fill:#fecdd3">Change bank details · delete an account · bypass identity · act outside policy · move money without a limit</text>
+
+  <text x="28" y="472" class="tiny" style="fill:#67e8f9">Confirmation is not “are you sure?” It is the exact action, amount, recipient, and consequence, approved before execution.</text>
+</svg>
