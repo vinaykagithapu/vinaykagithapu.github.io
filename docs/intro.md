@@ -12,10 +12,11 @@ hide_title: true
 
 <h1 className="site-hero-title">Welcome to My <span className="site-gradient-text">Tutorials</span></h1>
 
-<p className="site-hero-lead">Tutorials and guides on <strong>MLOps</strong>, <strong>DevOps</strong>, <strong>DevSecOps</strong>, and <strong>Security</strong> — based on hands-on experience building and managing cloud-native platforms.</p>
+<p className="site-hero-lead">Tutorials and guides on <strong>MLOps</strong>, <strong>LLMOps</strong>, <strong>DevOps</strong>, <strong>DevSecOps</strong>, and <strong>Security</strong> — based on hands-on experience building and managing cloud-native platforms.</p>
 
 <div className="site-hero-chips" aria-label="Tracks">
   <span className="site-hero-chip">MLOps</span>
+  <span className="site-hero-chip">LLMOps</span>
   <span className="site-hero-chip">DevOps</span>
   <span className="site-hero-chip">DevSecOps</span>
   <span className="site-hero-chip">Security</span>
@@ -43,7 +44,7 @@ New here? Start with the **[OpenCode Guide](/docs/ai-tools/opencode/what-is-open
       </svg>
     </span>
     <span className="track-title">MLOps</span>
-    <span className="track-text">Build and deploy machine learning pipelines, manage model lifecycles, and stand up LLM inference platforms with vLLM, TensorRT-LLM, and SGLang.</span>
+    <span className="track-text">Build and deploy machine learning pipelines, manage model lifecycles, stand up LLM inference platforms, and operate LLM and agent applications in production.</span>
     <span className="track-more">Explore MLOps →</span>
   </a>
 

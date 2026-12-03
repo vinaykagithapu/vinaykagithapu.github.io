@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="loopTitle loopDesc">
+  <title id="loopTitle">The LLMOps operating loop</title>
+  <desc id="loopDesc">Four stages run continuously: measure what production actually does, evaluate it against examples and user signals, improve one part of the system, then release behind a gate and watch again. Production traffic feeds measure and user feedback feeds evaluate.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 14px; fill: #94a3b8; }
+      .stage { font-size: 15px; font-weight: 750; fill: #f1f5f9; }
+      .tiny { font-size: 11px; fill: #94a3b8; }
+      .center { font-size: 17px; font-weight: 750; fill: #67e8f9; }
+      .pulse { animation: loopPulse 3s ease-in-out infinite; }
+      @keyframes loopPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+      .flow { stroke-dasharray: 6 7; animation: loopFlow 1.5s linear infinite; }
+      @keyframes loopFlow { to { stroke-dashoffset: -26; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="loopArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="loopArrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="loopArrowViolet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="42" class="title">Operating is a loop, not a launch</text>
+  <text x="28" y="66" class="sub">Each turn replaces an assumption with evidence. The loop never finishes.</text>
+
+  <!-- center -->
+  <circle cx="400" cy="263" r="56" fill="#0f1b2e" stroke="#22d3ee" class="pulse"/>
+  <text x="400" y="257" text-anchor="middle" class="center">LLMOps</text>
+  <text x="400" y="277" text-anchor="middle" class="tiny">one turn at a time</text>
+
+  <!-- stage 1 measure (top) -->
+  <rect x="322" y="104" width="156" height="62" rx="10" fill="#101728" stroke="#334155"/>
+  <text x="400" y="130" text-anchor="middle" class="stage">1 · Measure</text>
+  <text x="400" y="148" text-anchor="middle" class="tiny">traces · feedback · cost</text>
+
+  <!-- stage 2 evaluate (right) -->
+  <rect x="596" y="232" width="156" height="62" rx="10" fill="#101728" stroke="#334155"/>
+  <text x="674" y="258" text-anchor="middle" class="stage">2 · Evaluate</text>
+  <text x="674" y="276" text-anchor="middle" class="tiny">offline · online · judges</text>
+
+  <!-- stage 3 improve (bottom) -->
+  <rect x="322" y="360" width="156" height="62" rx="10" fill="#101728" stroke="#334155"/>
+  <text x="400" y="386" text-anchor="middle" class="stage">3 · Improve</text>
+  <text x="400" y="404" text-anchor="middle" class="tiny">prompt · context · tools</text>
+
+  <!-- stage 4 release (left) -->
+  <rect x="48" y="232" width="156" height="62" rx="10" fill="#101728" stroke="#334155"/>
+  <text x="126" y="258" text-anchor="middle" class="stage">4 · Release</text>
+  <text x="126" y="276" text-anchor="middle" class="tiny">gate · canary · watch</text>
+
+  <!-- arrows between stages -->
+  <path d="M 478 135 C 560 135, 596 172, 596 232" fill="none" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#loopArrow)"/>
+  <path d="M 596 294 C 596 352, 560 391, 478 391" fill="none" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#loopArrow)"/>
+  <path d="M 322 391 C 240 391, 204 352, 204 294" fill="none" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#loopArrow)"/>
+  <path d="M 204 232 C 204 198, 260 166, 360 166" fill="none" stroke="#22d3ee" stroke-width="1.8" class="flow" marker-end="url(#loopArrow)"/>
+
+  <!-- production feed -->
+  <rect x="28" y="100" width="150" height="58" rx="10" fill="#0b1020" stroke="#475569"/>
+  <text x="103" y="124" text-anchor="middle" class="tiny" style="fill:#fbbf24">PRODUCTION</text>
+  <text x="103" y="142" text-anchor="middle" class="tiny">real users, real inputs</text>
+  <line x1="178" y1="129" x2="316" y2="129" stroke="#fbbf24" stroke-width="1.6" class="flow" marker-end="url(#loopArrowAmber)"/>
+
+  <!-- feedback feed -->
+  <rect x="622" y="378" width="150" height="58" rx="10" fill="#0b1020" stroke="#475569"/>
+  <text x="697" y="402" text-anchor="middle" class="tiny" style="fill:#a78bfa">FEEDBACK</text>
+  <text x="697" y="420" text-anchor="middle" class="tiny">thumbs · edits · tickets</text>
+  <line x1="697" y1="378" x2="697" y2="300" stroke="#a78bfa" stroke-width="1.6" class="flow" marker-end="url(#loopArrowViolet)"/>
+
+  <text x="28" y="452" class="tiny" style="fill:#67e8f9">A release is not the end of the work. It is the next measurement.</text>
+</svg>
