@@ -1,0 +1,8 @@
+{
+  "label": "Evals as CI",
+  "position": 7,
+  "link": {
+    "type": "doc",
+    "id": "mlops/llmops/evals-as-ci/why-evals-are-ci"
+  }
+}
