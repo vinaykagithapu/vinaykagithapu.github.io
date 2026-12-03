@@ -161,4 +161,4 @@ Keep it short enough that a new engineer can read it in five minutes. That docum
 - [ ] Labs use synthetic data and sandboxed side effects.
 - [ ] The system has a named owner.
 
-Next module: **Context and Retrieval** — making policy answers grounded, current, and permission-aware.
+Next: [Module 2 — Context and Retrieval](/docs/mlops/llmops/context-and-retrieval/why-context-is-the-product) makes policy answers grounded, current, and permission-aware.

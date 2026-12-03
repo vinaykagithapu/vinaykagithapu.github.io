@@ -1,0 +1,8 @@
+{
+  "label": "Context and Retrieval",
+  "position": 6,
+  "link": {
+    "type": "doc",
+    "id": "mlops/llmops/context-and-retrieval/why-context-is-the-product"
+  }
+}
