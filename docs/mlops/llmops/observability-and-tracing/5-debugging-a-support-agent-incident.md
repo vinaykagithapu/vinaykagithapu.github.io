@@ -209,4 +209,4 @@ Steps 1 and 5 are impossible without a stable action ID and an audit trail. The 
 - [ ] The runbook is executable by on-call without the author.
 - [ ] Writes stay disabled until the regression test passes.
 
-Next module: **Cost, Latency, and Reliability** — designing an agent that stays fast, affordable, and available as real traffic arrives.
+Next: [Module 6 — Cost, Latency, and Reliability](/docs/mlops/llmops/cost-latency-and-reliability/where-the-cost-comes-from) covers what a turn really costs, how to spend a latency budget, and how to keep the agent useful when a dependency fails.
