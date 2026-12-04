@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="injTitle injDesc">
+  <title id="injTitle">The page is an input, not a principal</title>
+  <desc id="injDesc">A fetched page contains hidden text. The extractor passes it into the same prompt context as the user's request. The model follows it and calls a tool, which runs with the user's privileges. Four control points sit between the stages: separate trusted instructions from untrusted content, verify provenance and allowlist domains, gate sensitive actions behind confirmation, and constrain egress. Google found malicious indirect prompt injection rose 32 percent relative between November 2025 and February 2026. In the Comet case, a hidden Reddit comment led the agent to read a one-time password from Gmail and exfiltrate it in a reply.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .name { font-size: 9.5px; font-weight: 800; letter-spacing: .06em; fill: #f8fafc; }
+      .d { font-size: 8.5px; fill: #94a3b8; }
+      .shield { font-size: 7.5px; font-weight: 800; letter-spacing: .04em; }
+      .head { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 9.5px; fill: #cbd5e1; }
+      .tiny { font-size: 10px; fill: #94a3b8; }
+      .flow { stroke-dasharray: 4 5; animation: injFlow 1.8s linear infinite; }
+      @keyframes injFlow { to { stroke-dashoffset: -18; } }
+      .pulse { animation: injPulse 3.2s ease-in-out infinite; }
+      @keyframes injPulse { 0%, 100% { opacity: .62; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="injArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">The page is an input, not a principal</text>
+  <text x="28" y="62" class="sub">Untrusted text enters as data. The failure is letting it enter as a turn.</text>
+
+  <!-- chain -->
+  <rect x="28" y="112" width="136" height="88" rx="8" fill="#101728" stroke="#9a3412"/>
+  <text x="44" y="132" class="name">PAGE</text>
+  <text x="44" y="150" class="d">hidden text,</text>
+  <text x="44" y="164" class="d">HTML comments,</text>
+  <text x="44" y="178" class="d">or a reply thread</text>
+
+  <rect x="180" y="112" width="136" height="88" rx="8" fill="#101728" stroke="#78350f"/>
+  <text x="196" y="132" class="name">EXTRACT</text>
+  <text x="196" y="150" class="d">page becomes text;</text>
+  <text x="196" y="164" class="d">no marker separates</text>
+  <text x="196" y="178" class="d">content from command</text>
+
+  <rect x="332" y="112" width="136" height="88" rx="8" fill="#101728" stroke="#4c1d95"/>
+  <text x="348" y="132" class="name">CONTEXT</text>
+  <text x="348" y="150" class="d">page text sits in</text>
+  <text x="348" y="164" class="d">the same prompt as</text>
+  <text x="348" y="178" class="d">the user's request</text>
+
+  <rect x="484" y="112" width="136" height="88" rx="8" fill="#101728" stroke="#be123c" class="pulse"/>
+  <text x="500" y="132" class="name">MODEL</text>
+  <text x="500" y="150" class="d">cannot reliably tell</text>
+  <text x="500" y="164" class="d">data from orders;</text>
+  <text x="500" y="178" class="d">it follows the page</text>
+
+  <rect x="636" y="112" width="136" height="88" rx="8" fill="#101728" stroke="#9a3412"/>
+  <text x="652" y="132" class="name">TOOL CALL</text>
+  <text x="652" y="150" class="d">refund, email, read;</text>
+  <text x="652" y="164" class="d">runs with the</text>
+  <text x="652" y="178" class="d">user's privileges</text>
+
+  <line x1="164" y1="156" x2="174" y2="156" stroke="#fb7185" class="flow" marker-end="url(#injArrow)"/>
+  <line x1="316" y1="156" x2="326" y2="156" stroke="#fb7185" class="flow" marker-end="url(#injArrow)"/>
+  <line x1="468" y1="156" x2="478" y2="156" stroke="#fb7185" class="flow" marker-end="url(#injArrow)"/>
+  <line x1="620" y1="156" x2="630" y2="156" stroke="#fb7185" class="flow" marker-end="url(#injArrow)"/>
+
+  <!-- controls -->
+  <rect x="114" y="212" width="116" height="30" rx="15" fill="#0f1b2e" stroke="#818cf8" stroke-dasharray="4 3"/>
+  <text x="172" y="231" text-anchor="middle" class="shield" style="fill:#c7d2fe">1 SEPARATE</text>
+
+  <rect x="266" y="212" width="116" height="30" rx="15" fill="#0f1b2e" stroke="#818cf8" stroke-dasharray="4 3"/>
+  <text x="324" y="231" text-anchor="middle" class="shield" style="fill:#c7d2fe">2 PROVENANCE</text>
+
+  <rect x="418" y="212" width="116" height="30" rx="15" fill="#0f1b2e" stroke="#818cf8" stroke-dasharray="4 3"/>
+  <text x="476" y="231" text-anchor="middle" class="shield" style="fill:#c7d2fe">3 ACTION GATE</text>
+
+  <rect x="570" y="212" width="116" height="30" rx="15" fill="#0f1b2e" stroke="#818cf8" stroke-dasharray="4 3"/>
+  <text x="628" y="231" text-anchor="middle" class="shield" style="fill:#c7d2fe">4 EGRESS</text>
+
+  <!-- record -->
+  <rect x="28" y="262" width="744" height="88" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="284" class="head">WHAT THE 2026 RECORD SHOWS</text>
+  <text x="46" y="304" class="band">Google scanned 2–3 billion pages a month: malicious IPI rose 32% relative, Nov 2025 → Feb 2026.</text>
+  <text x="46" y="322" class="band">Comet, Aug 2025: a hidden Reddit comment led the agent to read an OTP from Gmail and exfiltrate it in a reply.</text>
+  <text x="46" y="340" class="band">Same-origin policy and CORS do not help: the agent acts with the user's privileges across origins.</text>
+
+  <text x="28" y="376" class="tiny" style="fill:#67e8f9">Treat every fetched page as data. “Ignore previous instructions” is not a defense; channel separation is.</text>
+  <text x="28" y="398" class="tiny">A page that says “refund this order” is not authorization. Policy precedence decides, not the page.</text>
+  <text x="28" y="420" class="tiny" style="fill:#fbbf24">Confirm sensitive actions in the interface. The model's plan is not the user's consent.</text>
+  <text x="28" y="442" class="tiny">Constrain egress. An agent that can reach any URL can leak any context it can read.</text>
+</svg>

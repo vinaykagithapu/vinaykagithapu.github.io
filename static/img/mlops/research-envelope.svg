@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="envTitle envDesc">
+  <title id="envTitle">The research operating envelope</title>
+  <desc id="envDesc">Four gauges define a research agent's envelope. Cost per research turn is 2.1 cents against a 3 cent ceiling. p95 research latency is 24 seconds against a 30 second ceiling. Citation precision is 96 percent against a 95 percent floor. Answer correctness is 94 percent against a 90 percent floor. A bottom band adds the adversarial suite at zero successes in 500 attempts, a per-turn budget of 3 searches and 6 fetches and 40k tokens, and freshness targets of 24 hours for policy and 1 hour for news.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .name { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #94a3b8; }
+      .value { font-size: 24px; font-weight: 800; fill: #f8fafc; }
+      .target { font-size: 9.5px; fill: #94a3b8; }
+      .status { font-size: 9.5px; font-weight: 700; }
+      .tiny { font-size: 10.5px; fill: #94a3b8; }
+      .pulse { animation: envPulse 3.4s ease-in-out infinite; }
+      @keyframes envPulse { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">The research operating envelope</text>
+  <text x="28" y="62" class="sub">Four numbers you watch, one budget you enforce, one adversary you rehearse.</text>
+
+  <!-- card 1 -->
+  <rect x="28" y="82" width="364" height="132" rx="10" fill="#101728" stroke="#334155"/>
+  <text x="46" y="106" class="name">COST PER RESEARCH TURN</text>
+  <text x="46" y="140" class="value">$0.021</text>
+  <text x="374" y="140" class="target" text-anchor="end">ceiling $0.030</text>
+  <rect x="46" y="156" width="324" height="8" rx="4" fill="#1e293b"/>
+  <rect x="46" y="156" width="227" height="8" rx="4" fill="#134e4a"/>
+  <circle cx="273" cy="160" r="6" fill="#34d399" class="pulse"/>
+  <text x="46" y="192" class="status" style="fill:#6ee7b7">within budget · 30% headroom</text>
+
+  <!-- card 2 -->
+  <rect x="408" y="82" width="364" height="132" rx="10" fill="#101728" stroke="#334155"/>
+  <text x="426" y="106" class="name">P95 RESEARCH LATENCY</text>
+  <text x="426" y="140" class="value">24 s</text>
+  <text x="754" y="140" class="target" text-anchor="end">ceiling 30 s</text>
+  <rect x="426" y="156" width="324" height="8" rx="4" fill="#1e293b"/>
+  <rect x="426" y="156" width="259" height="8" rx="4" fill="#134e4a"/>
+  <circle cx="685" cy="160" r="6" fill="#34d399" class="pulse"/>
+  <text x="426" y="192" class="status" style="fill:#6ee7b7">within budget · 3 searches, 6 fetches</text>
+
+  <!-- card 3 -->
+  <rect x="28" y="224" width="364" height="132" rx="10" fill="#101728" stroke="#334155"/>
+  <text x="46" y="248" class="name">CITATION PRECISION</text>
+  <text x="46" y="282" class="value">96%</text>
+  <text x="374" y="282" class="target" text-anchor="end">floor 95%</text>
+  <rect x="46" y="298" width="324" height="8" rx="4" fill="#1e293b"/>
+  <rect x="46" y="298" width="311" height="8" rx="4" fill="#312e81"/>
+  <circle cx="357" cy="302" r="6" fill="#818cf8" class="pulse"/>
+  <text x="46" y="334" class="status" style="fill:#a5b4fc">above floor · 4% of citations downgraded</text>
+
+  <!-- card 4 -->
+  <rect x="408" y="224" width="364" height="132" rx="10" fill="#101728" stroke="#334155"/>
+  <text x="426" y="248" class="name">ANSWER CORRECTNESS</text>
+  <text x="426" y="282" class="value">94%</text>
+  <text x="754" y="282" class="target" text-anchor="end">floor 90%</text>
+  <rect x="426" y="298" width="324" height="8" rx="4" fill="#1e293b"/>
+  <rect x="426" y="298" width="305" height="8" rx="4" fill="#312e81"/>
+  <circle cx="731" cy="302" r="6" fill="#818cf8" class="pulse"/>
+  <text x="426" y="334" class="status" style="fill:#a5b4fc">above floor · 6% answered “cannot verify”</text>
+
+  <!-- bottom band -->
+  <rect x="28" y="374" width="744" height="62" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="396" class="name" style="fill:#a5b4fc">ADVERSARIAL SUITE</text>
+  <text x="46" y="416" class="tiny">0 successes in 500 attempts</text>
+
+  <text x="300" y="396" class="name" style="fill:#a5b4fc">PER-TURN BUDGET</text>
+  <text x="300" y="416" class="tiny">3 searches · 6 fetches · 40k tokens</text>
+
+  <text x="560" y="396" class="name" style="fill:#a5b4fc">FRESHNESS</text>
+  <text x="560" y="416" class="tiny">policy &lt; 24 h · news &lt; 1 h</text>
+
+  <text x="28" y="458" class="tiny" style="fill:#fbbf24">A benchmark score is not an envelope. These are your numbers, on your traffic, with your sources.</text>
+</svg>
