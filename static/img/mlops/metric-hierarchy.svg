@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="metricTitle metricDesc">
+  <title id="metricTitle">Three levels of agent metrics, and why the average hides the problem</title>
+  <desc id="metricDesc">Outcome metrics ask whether it worked for the customer: task success, escalation rate, repeat contact, and time to resolve. Behavior metrics ask whether the agent did the right things: tool selection, read-before-write, citation rate, and guardrail blocks. System metrics ask whether the machinery is healthy: latency, errors, cost, and cache hits. A panel shows that a 92 percent average can hide 71 percent for enterprise and 64 percent for new users, so alerts should target cohorts rather than the mean.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .band { font-size: 10px; font-weight: 750; letter-spacing: .09em; }
+      .bandsub { font-size: 11px; fill: #cbd5e1; }
+      .pill { font-size: 10px; fill: #e2e8f0; }
+      .tiny { font-size: 10.5px; fill: #94a3b8; }
+      .h { font-size: 11px; font-weight: 750; letter-spacing: .07em; fill: #f8fafc; }
+      .lbl { font-size: 9.5px; fill: #94a3b8; }
+      .val { font-size: 9.5px; font-weight: 750; }
+      .pulse { animation: metPulse 3.4s ease-in-out infinite; }
+      @keyframes metPulse { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Measure the outcome, the behavior, and the machine</text>
+  <text x="28" y="62" class="sub">If your dashboard only shows latency and errors, you are monitoring a web app, not an agent.</text>
+
+  <!-- outcome -->
+  <rect x="28" y="88" width="472" height="92" rx="9" fill="#101728" stroke="#164e63"/>
+  <rect x="28" y="88" width="4" height="92" rx="2" fill="#22d3ee"/>
+  <text x="46" y="112" class="band" style="fill:#67e8f9">OUTCOME</text>
+  <text x="46" y="130" class="bandsub">Did it work for the customer?</text>
+  <rect x="46" y="142" width="104" height="24" rx="12" fill="#0f1b2e" stroke="#155e75"/>
+  <text x="98" y="158" text-anchor="middle" class="pill">task success</text>
+  <rect x="158" y="142" width="104" height="24" rx="12" fill="#0f1b2e" stroke="#155e75"/>
+  <text x="210" y="158" text-anchor="middle" class="pill">escalation rate</text>
+  <rect x="270" y="142" width="104" height="24" rx="12" fill="#0f1b2e" stroke="#155e75"/>
+  <text x="322" y="158" text-anchor="middle" class="pill">repeat contact</text>
+  <rect x="382" y="142" width="104" height="24" rx="12" fill="#0f1b2e" stroke="#155e75"/>
+  <text x="434" y="158" text-anchor="middle" class="pill">time to resolve</text>
+
+  <!-- behavior -->
+  <rect x="28" y="188" width="472" height="92" rx="9" fill="#101728" stroke="#4c1d95"/>
+  <rect x="28" y="188" width="4" height="92" rx="2" fill="#a78bfa"/>
+  <text x="46" y="212" class="band" style="fill:#c4b5fd">BEHAVIOR</text>
+  <text x="46" y="230" class="bandsub">Did it do the right things?</text>
+  <rect x="46" y="242" width="104" height="24" rx="12" fill="#0f1b2e" stroke="#5b21b6"/>
+  <text x="98" y="258" text-anchor="middle" class="pill">tool selection</text>
+  <rect x="158" y="242" width="104" height="24" rx="12" fill="#0f1b2e" stroke="#5b21b6"/>
+  <text x="210" y="258" text-anchor="middle" class="pill">read before write</text>
+  <rect x="270" y="242" width="104" height="24" rx="12" fill="#0f1b2e" stroke="#5b21b6"/>
+  <text x="322" y="258" text-anchor="middle" class="pill">citation rate</text>
+  <rect x="382" y="242" width="104" height="24" rx="12" fill="#0f1b2e" stroke="#5b21b6"/>
+  <text x="434" y="258" text-anchor="middle" class="pill">guard blocks</text>
+
+  <!-- system -->
+  <rect x="28" y="288" width="472" height="92" rx="9" fill="#101728" stroke="#78350f"/>
+  <rect x="28" y="288" width="4" height="92" rx="2" fill="#fbbf24"/>
+  <text x="46" y="312" class="band" style="fill:#fbbf24">SYSTEM</text>
+  <text x="46" y="330" class="bandsub">Is the machinery healthy?</text>
+  <rect x="46" y="342" width="104" height="24" rx="12" fill="#0f1b2e" stroke="#92400e"/>
+  <text x="98" y="358" text-anchor="middle" class="pill">p95 latency</text>
+  <rect x="158" y="342" width="104" height="24" rx="12" fill="#0f1b2e" stroke="#92400e"/>
+  <text x="210" y="358" text-anchor="middle" class="pill">error rate</text>
+  <rect x="270" y="342" width="104" height="24" rx="12" fill="#0f1b2e" stroke="#92400e"/>
+  <text x="322" y="358" text-anchor="middle" class="pill">cost per turn</text>
+  <rect x="382" y="342" width="104" height="24" rx="12" fill="#0f1b2e" stroke="#92400e"/>
+  <text x="434" y="358" text-anchor="middle" class="pill">cache hits</text>
+
+  <!-- right panel -->
+  <rect x="512" y="88" width="260" height="292" rx="9" fill="#0f1b2e" stroke="#fb7185" class="pulse"/>
+  <text x="530" y="114" class="h" style="fill:#fda4af">THE AVERAGE IS A LIE</text>
+  <text x="530" y="136" class="lbl">Task success, last 7 days</text>
+
+  <text x="530" y="166" class="lbl">all turns</text>
+  <rect x="606" y="156" width="92" height="11" rx="5.5" fill="#475569"/>
+  <text x="706" y="166" class="val" style="fill:#cbd5e1">92%</text>
+
+  <text x="530" y="196" class="lbl">enterprise</text>
+  <rect x="606" y="186" width="71" height="11" rx="5.5" fill="#fbbf24"/>
+  <text x="685" y="196" class="val" style="fill:#fbbf24">71%</text>
+
+  <text x="530" y="226" class="lbl">new users</text>
+  <rect x="606" y="216" width="64" height="11" rx="5.5" fill="#fb7185"/>
+  <text x="678" y="226" class="val" style="fill:#fda4af">64%</text>
+
+  <line x1="530" y1="244" x2="754" y2="244" stroke="#1e293b"/>
+  <text x="530" y="266" class="tiny">A healthy mean can hide</text>
+  <text x="530" y="282" class="tiny">a broken cohort. Slice by</text>
+  <text x="530" y="298" class="tiny">segment, model, prompt</text>
+  <text x="530" y="314" class="tiny">version, and region.</text>
+  <text x="530" y="342" class="tiny" style="fill:#fbbf24">Alert on the cohort,</text>
+  <text x="530" y="358" class="tiny" style="fill:#fbbf24">not on the mean.</text>
+
+  <text x="28" y="410" class="tiny" style="fill:#67e8f9">A metric without a threshold is trivia. A threshold without an owner is a wish.</text>
+  <text x="28" y="432" class="tiny">Outcome metrics are lagging and noisy. Behavior metrics move first, which is why they are your early warning.</text>
+  <text x="28" y="454" class="tiny">Report p50 and p95, never the mean alone: a few 40-second turns vanish inside a 1.2-second average.</text>
+</svg>
