@@ -250,4 +250,4 @@ The model did not "hallucinate a refund". The system retried a non-idempotent wr
 - [ ] Duplicate writes alert.
 - [ ] The tool map is reviewed when a new tool is added.
 
-Next module: **Observability and Tracing** — making every model call, retrieval step, tool action, and policy decision reconstructable after the fact.
+Next: [Module 5 — Observability and Tracing](/docs/mlops/llmops/observability-and-tracing/why-agents-are-hard-to-observe) makes every model call, retrieval step, tool action, and policy decision reconstructable after the fact.

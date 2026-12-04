@@ -1,0 +1,8 @@
+{
+  "label": "Observability and Tracing",
+  "position": 9,
+  "link": {
+    "type": "doc",
+    "id": "mlops/llmops/observability-and-tracing/why-agents-are-hard-to-observe"
+  }
+}
