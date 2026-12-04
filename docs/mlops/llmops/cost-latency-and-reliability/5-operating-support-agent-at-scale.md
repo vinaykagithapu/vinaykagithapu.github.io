@@ -214,4 +214,4 @@ Scale after you have removed the waste. Doubling spend on a leaky pipeline doubl
 - [ ] A monthly review produces decisions.
 - [ ] Scaling happens after waste removal.
 
-Next module: **Rollout and Continuous Improvement** — canaries, shadow traffic, and the loop that ships changes without breaking what already works.
+Next: [Module 7 — Rollout and Continuous Improvement](/docs/mlops/llmops/rollout-and-continuous-improvement/shipping-agent-changes) covers versioned release bundles, shadow traffic, canaries, rollback, and the loop that turns every incident into a permanent test.
