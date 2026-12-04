@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="citeTitle citeDesc">
   <title id="citeTitle">A citation is a claim with a receipt</title>
-  <desc id="citeDesc">Three claims map to three sources. The first claim, that refunds are accepted within thirty days, is supported by the versioned refund policy. The second, that marketplace items follow the same window, is only partially supported by a help page. The third, that the window changed to sixty days in 2026, is unsupported and comes from a third-party forum. Citation recall asks whether every claim has a supporting citation; citation precision asks whether every citation supports its claim. ALCE found frontier models leave roughly half of claims unsupported on open-ended questions.</desc>
+  <desc id="citeDesc">Three claims map to three sources. The first claim, that refunds are accepted within thirty days, is supported by the versioned refund policy. The second, that marketplace items follow the same window, is only partially supported by a help page. The third, that the window changed to sixty days in 2026, is unsupported and comes from a third-party forum. Citation recall asks whether every claim has a supporting citation; citation precision asks whether every citation supports its claim. ALCE found that even the best models lack complete citation support about half the time on open-ended questions.</desc>
   <defs>
     <style>
       text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
@@ -82,7 +82,7 @@
   <text x="46" y="370" class="head">TWO METRICS, NOT ONE</text>
   <text x="46" y="388" class="band">recall: every claim has a supporting citation · precision: every citation actually supports its claim</text>
 
-  <text x="28" y="420" class="tiny" style="fill:#fbbf24">ALCE: frontier models leave roughly 50% of claims unsupported by their cited passages on open-ended questions.</text>
+  <text x="28" y="420" class="tiny" style="fill:#fbbf24">ALCE: even the best models lack complete citation support about half the time on open-ended questions.</text>
   <text x="28" y="440" class="tiny">No source, no claim. If the span does not contain the claim, the citation is decoration.</text>
   <text x="28" y="460" class="tiny">A link to a search-results page is not a citation. Cite the page that states the fact.</text>
 </svg>

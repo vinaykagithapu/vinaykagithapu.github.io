@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="trustTitle trustDesc">
   <title id="trustTitle">The corpus is now adversarial</title>
-  <desc id="trustDesc">Two source classes. Your corpus is authored by you, versioned, slow to change, and safe to obey. The open web is anonymous, unversioned, continuously changing, and must only be cited, never obeyed. A rule band states that web content is evidence, never instruction. Three statistics: over 50 percent of web requests are automated, malicious indirect prompt injection rose 32 percent relative between November 2025 and February 2026, and llms.txt adoption reached 8.8 percent with no measured citation lift.</desc>
+  <desc id="trustDesc">Two source classes. Your corpus is authored by you, versioned, slow to change, and safe to obey. The open web is anonymous, unversioned, continuously changing, and must only be cited, never obeyed. A rule band states that web content is evidence, never instruction. Three statistics: over 50 percent of web requests are automated, malicious indirect prompt injection rose 32 percent relative between November 2025 and February 2026, and llms.txt adoption reached about 10 percent with no measured citation lift.</desc>
   <defs>
     <style>
       text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
@@ -78,7 +78,7 @@
   <text x="296" y="452" class="ssrc">Google, Apr 2026</text>
 
   <rect x="532" y="396" width="240" height="64" rx="8" fill="#101728" stroke="#334155"/>
-  <text x="548" y="424" class="stat" style="fill:#fbbf24">8.8%</text>
+  <text x="548" y="424" class="stat" style="fill:#fbbf24">10.1%</text>
   <text x="548" y="440" class="slabel">llms.txt adoption; no citation lift</text>
-  <text x="548" y="452" class="ssrc">third-party studies, Sep 2026</text>
+  <text x="548" y="452" class="ssrc">SE Ranking, 300k domains, 2026</text>
 </svg>

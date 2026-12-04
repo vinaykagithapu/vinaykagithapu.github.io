@@ -11,7 +11,7 @@ A search box returns links. A research agent returns evidence.
 
 The difference is everything that happens between the question and the citation: planning the query, choosing which results to trust, fetching the page, removing the parts that are not content, and deciding when it has read enough.
 
-![Seven stages, each with a latency budget and a characteristic failure: plan, search, select, fetch, extract, verify, cite. A benchmark note shows the same model with different search APIs scoring 33 to 80 on the Search Index, at 34.55 to 129.53 dollars per 1,000 tasks.](/img/mlops/research-pipeline.svg)
+![Seven stages, each with a latency budget and a characteristic failure: plan, search, select, fetch, extract, verify, cite. A benchmark note shows the same model with different search APIs scoring 33 to 75 on the Search Index, at 60 to 193 dollars per 1,000 tasks.](/img/mlops/research-pipeline.svg)
 
 ## The loop is the unit
 
@@ -33,19 +33,19 @@ Every iteration adds a search, one or more fetches, and the tokens of every page
 
 ## What the 2026 benchmark shows
 
-Artificial Analysis ran 12 search configurations inside the same agent harness and the same model, changing only the search provider. The harness allowed 25 agent turns, up to 10 results per search, and two tools: `web_search` and `web_fetch`.
+Artificial Analysis's launch run (August 2026) covered 11 search provider configurations across 7 providers, inside the same agent harness and the same model, changing only the search provider. The harness allowed 25 agent turns, up to 10 results per search, and two tools: `web_search` and `web_fetch`.
 
 | Result | Range |
 |---|---|
-| Search Index (quality composite) | 33 without search → 80 best |
-| Completed-task cost | $34.55 → $129.53 per 1,000 tasks |
-| Completed-task latency | 16.1 s → 61.7 s |
+| Search Index (quality composite) | 33 without search → 75 best |
+| Completed-task cost | $60 → $193 per 1,000 tasks |
+| Completed-task latency | 15.1 s → 55.0 s |
 
 Three lessons follow.
 
-1. **Search is a capability multiplier.** The same model scored 33 with no search and up to 80 with it. The provider is not a commodity detail.
+1. **Search is a capability multiplier.** The same model scored 33 with no search and up to 75 with it. The provider is not a commodity detail.
 2. **Per-query price is not task cost.** A provider that returns dense, useful evidence ends the loop sooner. A cheaper provider that returns thin snippets causes more searches, more fetches, and more tokens.
-3. **The tail is real.** A 60-second research turn is fine for an asynchronous report and unacceptable in a live chat.
+3. **The tail is real.** A minute-long research turn is fine for an asynchronous report and unacceptable in a live chat.
 
 Do not copy the ranking. Copy the method: hold the model and harness fixed, swap the provider, and measure completed-task quality, cost, and latency on your own questions.
 

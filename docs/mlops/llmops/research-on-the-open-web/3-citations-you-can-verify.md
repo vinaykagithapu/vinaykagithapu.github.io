@@ -11,7 +11,7 @@ A citation is not a link at the bottom of an answer. It is a claim with a receip
 
 If a reader cannot open the source, find the sentence, and see that it says what the answer says, the citation is decoration. Most agent citations fail that test, and the research is unambiguous about it.
 
-![Three claims mapped to three sources. The first is supported by the versioned policy, the second is only partially supported by a help page, and the third is unsupported and comes from a forum. Citation recall and precision are defined, with ALCE finding roughly half of claims unsupported on open-ended questions.](/img/mlops/citation-graph.svg)
+![Three claims mapped to three sources. The first is supported by the versioned policy, the second is only partially supported by a help page, and the third is unsupported and comes from a forum. Citation recall and precision are defined, with ALCE finding that even the best models lack complete citation support about half the time on open-ended questions.](/img/mlops/citation-graph.svg)
 
 ## Claim-level, not document-level
 
@@ -39,7 +39,7 @@ They fail differently:
 - High precision, low recall: the few citations are correct, but most claims float free.
 - Low both: the answer reads confidently and cannot be checked at all.
 
-ALCE's finding is worth sitting with: on open-ended questions, frontier models left roughly **half of their claims unsupported by the passages they cited**. A polished citation style is not evidence of groundedness.
+ALCE's finding is worth sitting with: on open-ended questions, even the best models lacked complete citation support about **half the time**. A polished citation style is not evidence of groundedness.
 
 ## Anatomy of a citation
 

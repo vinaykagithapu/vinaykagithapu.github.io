@@ -167,7 +167,7 @@ A research agent that ignores rate limits gets blocked, and a blocked agent prod
 | Mechanism | Status in late 2026 | What to do |
 |---|---|---|
 | `robots.txt` | Standard, RFC 9309 | Honor it |
-| `llms.txt` | ~8.8% adoption, no measured citation effect | Do not depend on it |
+| `llms.txt` | ~10% adoption, no measured citation effect | Do not depend on it |
 | Content Signals | Emerging, Cloudflare-backed | Respect declared preferences |
 | Pay per crawl / pay per use | Operating with partners | Budget for licensed access |
 | Terms of service | Site-specific | Review before scale |
@@ -269,10 +269,11 @@ The last module is the stress test of the first seven. Retrieval without provena
 
 - OpenAI, "BrowseComp: a benchmark for browsing agents," April 2025.
 - Gao et al., "Enabling Large Language Models to Generate Text with Citations" (ALCE), 2023.
-- Artificial Analysis, Search API benchmark, September 2026.
+- Artificial Analysis, "Announcing the Artificial Analysis Search Index: Same Agent, Different Search," August 2026.
 - Google Security Blog, "AI threats in the wild," April 2026.
 - Brave, "Agentic Browser Security: Indirect Prompt Injection in Perplexity Comet," August 2025.
 - Cloudflare, "Your Content, Your Rules," July 2026.
+- SE Ranking, `llms.txt` adoption study of 300,000 domains, 2026.
 - RFC 9309, Robots Exclusion Protocol.
 - OWASP, LLM01: Prompt Injection.
 

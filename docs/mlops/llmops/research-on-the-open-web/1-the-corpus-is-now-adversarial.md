@@ -34,7 +34,7 @@ Three data points set the operating context.
 
 **Prompt injection is operational, not theoretical.** Google's threat intelligence team scanned 2–3 billion pages a month from Common Crawl and found indirect prompt injection attempts across the public web. Sophistication was low, but malicious content rose **32% relative between November 2025 and February 2026**. The categories were pranks, helpful guidance, SEO manipulation, attempts to deter agents, data exfiltration, and destructive instructions.
 
-**Publishing conventions are still immature.** Third-party crawler studies in September 2026 put `llms.txt` adoption at 8.8% and found no measurable effect on citations. Cloudflare's Content Signals work and pay-per-use crawling are attempts to give publishers a machine-readable say, but they are not yet a stable contract you can rely on.
+**Publishing conventions are still immature.** A SE Ranking study of 300,000 domains put `llms.txt` adoption at about 10% and found no measurable link to AI citation frequency. Cloudflare's Content Signals work and pay-per-use crawling are attempts to give publishers a machine-readable say, but they are not yet a stable contract you can rely on.
 
 The practical conclusion: the web is not a knowledge base with a search box. It is a live, contested surface that happens to contain facts.
 
@@ -177,7 +177,7 @@ The timestamp on the page is not the same as the time you fetched it. Keep both.
 
 - Cloudflare, "Cloudflare Allows the Agentic Internet to Flourish," 1 July 2026.
 - Google Security Blog, "AI threats in the wild: The current state of prompt injections on the web," 23 April 2026.
-- Third-party crawler studies on `llms.txt` adoption, September 2026.
+- SE Ranking, `llms.txt` adoption study of 300,000 domains, 2026.
 - Brave, "Agentic Browser Security: Indirect Prompt Injection in Perplexity Comet," 20 August 2025.
 
 Next: [turn a question into queries, pages, and evidence](/docs/mlops/llmops/research-on-the-open-web/search-fetch-extract).

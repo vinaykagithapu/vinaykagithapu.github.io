@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="pipeTitle pipeDesc">
   <title id="pipeTitle">Seven stages, seven failure modes</title>
-  <desc id="pipeDesc">A research turn has seven stages: plan, search, select, fetch, extract, verify, and cite. Each stage has a latency budget and a characteristic failure, from wrong sub-questions to a link to a search-results page. A side panel lists three stopping conditions: two independent sources agree, two searches add no new claims, and the hard caps are reached. A benchmark note shows that holding the model constant and swapping the search API moved the Search Index from 33 to 80, task cost from 34.55 to 129.53 dollars per thousand tasks, and task time from 16 to 62 seconds.</desc>
+  <desc id="pipeDesc">A research turn has seven stages: plan, search, select, fetch, extract, verify, and cite. Each stage has a latency budget and a characteristic failure, from wrong sub-questions to a link to a search-results page. A side panel lists three stopping conditions: two independent sources agree, two searches add no new claims, and the hard caps are reached. A benchmark note shows that holding the model constant and swapping the search API moved the Search Index from 33 to 75, task cost from 60 to 193 dollars per thousand tasks, and task time from 15 to 55 seconds.</desc>
   <defs>
     <style>
       text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
@@ -117,6 +117,6 @@
 
   <!-- benchmark band -->
   <rect x="28" y="414" width="744" height="52" rx="9" fill="#0f1b2e" stroke="#818cf8" class="pulse"/>
-  <text x="46" y="434" class="head">SAME MODEL, DIFFERENT SEARCH API — ARTIFICIAL ANALYSIS, SEP 2026</text>
-  <text x="46" y="452" class="band">Search Index 33 → 80 · $34.55–$129.53 per 1,000 tasks · 16–62 s per task. The provider changes the loop, not just the result list.</text>
+  <text x="46" y="434" class="head">SAME MODEL, DIFFERENT SEARCH API — ARTIFICIAL ANALYSIS, AUG 2026</text>
+  <text x="46" y="452" class="band">Search Index 33 → 75 · $60–$193 per 1,000 tasks · 15–55 s per task. The provider changes the loop, not just the result list.</text>
 </svg>
