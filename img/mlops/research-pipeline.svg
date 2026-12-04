@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="pipeTitle pipeDesc">
+  <title id="pipeTitle">Seven stages, seven failure modes</title>
+  <desc id="pipeDesc">A research turn has seven stages: plan, search, select, fetch, extract, verify, and cite. Each stage has a latency budget and a characteristic failure, from wrong sub-questions to a link to a search-results page. A side panel lists three stopping conditions: two independent sources agree, two searches add no new claims, and the hard caps are reached. A benchmark note shows that holding the model constant and swapping the search API moved the Search Index from 33 to 75, task cost from 60 to 193 dollars per thousand tasks, and task time from 15 to 55 seconds.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .name { font-size: 10px; font-weight: 800; letter-spacing: .06em; fill: #f8fafc; }
+      .num { font-size: 9px; font-weight: 750; fill: #64748b; }
+      .detail { font-size: 9px; fill: #94a3b8; }
+      .budget { font-size: 9px; fill: #cbd5e1; }
+      .head { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 10px; fill: #cbd5e1; }
+      .stop { font-size: 9.5px; fill: #e2e8f0; }
+      .check { font-size: 10px; font-weight: 800; fill: #6ee7b7; }
+      .pulse { animation: pipePulse 3.4s ease-in-out infinite; }
+      @keyframes pipePulse { 0%, 100% { opacity: .62; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Seven stages, seven failure modes</text>
+  <text x="28" y="62" class="sub">Every stage can fail quietly. Budget it, name the failure, and instrument it.</text>
+
+  <!-- 1 -->
+  <rect x="28" y="84" width="190" height="40" rx="7" fill="#101728" stroke="#164e63"/>
+  <rect x="28" y="84" width="3" height="40" rx="1.5" fill="#22d3ee"/>
+  <text x="44" y="101" class="name">PLAN</text>
+  <text x="44" y="116" class="detail">decompose the question</text>
+  <text x="206" y="109" class="num" text-anchor="end">01</text>
+  <text x="232" y="101" class="budget">budget 0.5 s · failure: wrong sub-questions</text>
+  <text x="232" y="116" class="detail">the agent searches the wrong thing confidently</text>
+
+  <!-- 2 -->
+  <rect x="28" y="130" width="190" height="40" rx="7" fill="#101728" stroke="#4c1d95"/>
+  <rect x="28" y="130" width="3" height="40" rx="1.5" fill="#818cf8"/>
+  <text x="44" y="147" class="name">SEARCH</text>
+  <text x="44" y="162" class="detail">query the index</text>
+  <text x="206" y="155" class="num" text-anchor="end">02</text>
+  <text x="232" y="147" class="budget">budget 1.2 s · failure: stale or poisoned results</text>
+  <text x="232" y="162" class="detail">ranked, not verified; snippets are not sources</text>
+
+  <!-- 3 -->
+  <rect x="28" y="176" width="190" height="40" rx="7" fill="#101728" stroke="#78350f"/>
+  <rect x="28" y="176" width="3" height="40" rx="1.5" fill="#fbbf24"/>
+  <text x="44" y="193" class="name">SELECT</text>
+  <text x="44" y="208" class="detail">choose what to read</text>
+  <text x="206" y="201" class="num" text-anchor="end">03</text>
+  <text x="232" y="193" class="budget">budget 0.2 s · failure: one domain dominates</text>
+  <text x="232" y="208" class="detail">ten copies of one press release look like consensus</text>
+
+  <!-- 4 -->
+  <rect x="28" y="222" width="190" height="40" rx="7" fill="#101728" stroke="#155e75"/>
+  <rect x="28" y="222" width="3" height="40" rx="1.5" fill="#67e8f9"/>
+  <text x="44" y="239" class="name">FETCH</text>
+  <text x="44" y="254" class="detail">retrieve the page</text>
+  <text x="206" y="247" class="num" text-anchor="end">04</text>
+  <text x="232" y="239" class="budget">budget 2.5 s · failure: JS page, paywall, block</text>
+  <text x="232" y="254" class="detail">a 200 response can still be a login screen</text>
+
+  <!-- 5 -->
+  <rect x="28" y="268" width="190" height="40" rx="7" fill="#101728" stroke="#14532d"/>
+  <rect x="28" y="268" width="3" height="40" rx="1.5" fill="#34d399"/>
+  <text x="44" y="285" class="name">EXTRACT</text>
+  <text x="44" y="300" class="detail">page to readable text</text>
+  <text x="206" y="293" class="num" text-anchor="end">05</text>
+  <text x="232" y="285" class="budget">budget 0.8 s · failure: nav text drowns the answer</text>
+  <text x="232" y="300" class="detail">cookie banners and menus become context</text>
+
+  <!-- 6 -->
+  <rect x="28" y="314" width="190" height="40" rx="7" fill="#101728" stroke="#9a3412"/>
+  <rect x="28" y="314" width="3" height="40" rx="1.5" fill="#fb923c"/>
+  <text x="44" y="331" class="name">VERIFY</text>
+  <text x="44" y="346" class="detail">claim against span</text>
+  <text x="206" y="339" class="num" text-anchor="end">06</text>
+  <text x="232" y="331" class="budget">budget 1.5 s · failure: plausible claim, no span</text>
+  <text x="232" y="346" class="detail">the model paraphrases something the page never said</text>
+
+  <!-- 7 -->
+  <rect x="28" y="360" width="190" height="40" rx="7" fill="#101728" stroke="#be123c"/>
+  <rect x="28" y="360" width="3" height="40" rx="1.5" fill="#fb7185"/>
+  <text x="44" y="377" class="name">CITE</text>
+  <text x="44" y="392" class="detail">attach the receipt</text>
+  <text x="206" y="385" class="num" text-anchor="end">07</text>
+  <text x="232" y="377" class="budget">budget 0.1 s · failure: link to a search page</text>
+  <text x="232" y="392" class="detail">the reader cannot check what the agent read</text>
+
+  <!-- stopping panel -->
+  <rect x="548" y="84" width="224" height="316" rx="10" fill="#101728" stroke="#334155"/>
+  <text x="566" y="108" class="head">WHEN TO STOP</text>
+  <line x1="566" y1="118" x2="754" y2="118" stroke="#1e293b"/>
+
+  <text x="566" y="144" class="check">✓</text>
+  <text x="582" y="144" class="stop">Two independent sources</text>
+  <text x="582" y="158" class="detail">agree on the claim</text>
+
+  <text x="566" y="188" class="check">✓</text>
+  <text x="582" y="188" class="stop">Two searches add</text>
+  <text x="582" y="202" class="detail">no new claims</text>
+
+  <text x="566" y="232" class="check">✓</text>
+  <text x="582" y="232" class="stop">A hard cap is hit:</text>
+  <text x="582" y="246" class="detail">3 searches, 6 fetches</text>
+
+  <text x="566" y="276" class="check" style="fill:#fda4af">✕</text>
+  <text x="582" y="276" class="stop">Never stop because</text>
+  <text x="582" y="290" class="detail">“one page said so”</text>
+
+  <rect x="566" y="310" width="188" height="1" fill="#1e293b"/>
+  <text x="566" y="334" class="detail" style="fill:#cbd5e1">A turn that never stops is</text>
+  <text x="566" y="348" class="detail" style="fill:#cbd5e1">an infinite loop with a bill.</text>
+
+  <text x="566" y="374" class="detail" style="fill:#67e8f9">“I could not confirm this”</text>
+  <text x="566" y="388" class="detail" style="fill:#67e8f9">is a valid research result.</text>
+
+  <!-- benchmark band -->
+  <rect x="28" y="414" width="744" height="52" rx="9" fill="#0f1b2e" stroke="#818cf8" class="pulse"/>
+  <text x="46" y="434" class="head">SAME MODEL, DIFFERENT SEARCH API — ARTIFICIAL ANALYSIS, AUG 2026</text>
+  <text x="46" y="452" class="band">Search Index 33 → 75 · $60–$193 per 1,000 tasks · 15–55 s per task. The provider changes the loop, not just the result list.</text>
+</svg>
