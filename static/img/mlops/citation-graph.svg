@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="citeTitle citeDesc">
+  <title id="citeTitle">A citation is a claim with a receipt</title>
+  <desc id="citeDesc">Three claims map to three sources. The first claim, that refunds are accepted within thirty days, is supported by the versioned refund policy. The second, that marketplace items follow the same window, is only partially supported by a help page. The third, that the window changed to sixty days in 2026, is unsupported and comes from a third-party forum. Citation recall asks whether every claim has a supporting citation; citation precision asks whether every citation supports its claim. ALCE found that even the best models lack complete citation support about half the time on open-ended questions.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .label { font-size: 8.5px; font-weight: 750; letter-spacing: .07em; fill: #64748b; }
+      .claim { font-size: 10px; fill: #e2e8f0; }
+      .meta { font-size: 8.5px; fill: #94a3b8; }
+      .hash { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8px; fill: #67e8f9; }
+      .chip { font-size: 7.5px; font-weight: 800; letter-spacing: .05em; }
+      .head { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 9.5px; fill: #cbd5e1; }
+      .tiny { font-size: 10px; fill: #94a3b8; }
+      .pulse { animation: citePulse 3.2s ease-in-out infinite; }
+      @keyframes citePulse { 0%, 100% { opacity: .62; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="citeArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">A citation is a claim with a receipt</text>
+  <text x="28" y="62" class="sub">Link the sentence to the span, not the document to the answer.</text>
+
+  <!-- claim 1 -->
+  <rect x="28" y="92" width="320" height="72" rx="8" fill="#101728" stroke="#14532d"/>
+  <rect x="28" y="92" width="3" height="72" rx="1.5" fill="#34d399"/>
+  <text x="44" y="112" class="label">CLAIM 1</text>
+  <text x="44" y="132" class="claim">Refunds are accepted within 30 days.</text>
+  <text x="44" y="148" class="meta">stated in the versioned policy</text>
+  <rect x="272" y="102" width="60" height="17" rx="8.5" fill="#052e2b" stroke="#34d399"/>
+  <text x="302" y="114" text-anchor="middle" class="chip" style="fill:#6ee7b7">SUPPORTED</text>
+
+  <!-- claim 2 -->
+  <rect x="28" y="176" width="320" height="72" rx="8" fill="#101728" stroke="#78350f"/>
+  <rect x="28" y="176" width="3" height="72" rx="1.5" fill="#fbbf24"/>
+  <text x="44" y="196" class="label">CLAIM 2</text>
+  <text x="44" y="216" class="claim">Marketplace items follow the same window.</text>
+  <text x="44" y="232" class="meta">the help page says “varies by seller”</text>
+  <rect x="278" y="186" width="54" height="17" rx="8.5" fill="#451a03" stroke="#fbbf24"/>
+  <text x="305" y="198" text-anchor="middle" class="chip" style="fill:#fbbf24">PARTIAL</text>
+
+  <!-- claim 3 -->
+  <rect x="28" y="260" width="320" height="72" rx="8" fill="#101728" stroke="#be123c"/>
+  <rect x="28" y="260" width="3" height="72" rx="1.5" fill="#fb7185"/>
+  <text x="44" y="280" class="label">CLAIM 3</text>
+  <text x="44" y="300" class="claim">The window changed to 60 days in 2026.</text>
+  <text x="44" y="316" class="meta">one forum post, no primary source</text>
+  <rect x="266" y="270" width="66" height="17" rx="8.5" fill="#450a16" stroke="#fb7185"/>
+  <text x="299" y="282" text-anchor="middle" class="chip" style="fill:#fda4af">UNSUPPORTED</text>
+
+  <!-- connectors -->
+  <line x1="348" y1="128" x2="444" y2="128" stroke="#34d399" marker-end="url(#citeArrow)"/>
+  <line x1="348" y1="212" x2="444" y2="212" stroke="#fbbf24" stroke-dasharray="4 4" marker-end="url(#citeArrow)"/>
+  <line x1="348" y1="296" x2="444" y2="296" stroke="#fb7185" stroke-dasharray="4 4" marker-end="url(#citeArrow)"/>
+
+  <!-- source 1 -->
+  <rect x="452" y="92" width="320" height="72" rx="8" fill="#101728" stroke="#334155"/>
+  <text x="468" y="112" class="label">SOURCE 1 · PRIMARY</text>
+  <text x="468" y="132" class="meta">refund-policy · version 7 · your domain</text>
+  <text x="468" y="148" class="hash">fetched 2026-12-04 · hash 4a1e</text>
+
+  <!-- source 2 -->
+  <rect x="452" y="176" width="320" height="72" rx="8" fill="#101728" stroke="#334155"/>
+  <text x="468" y="196" class="label">SOURCE 2 · PRIMARY</text>
+  <text x="468" y="216" class="meta">help/marketplace · your domain</text>
+  <text x="468" y="232" class="hash">fetched 2026-12-04 · hash 9c02</text>
+
+  <!-- source 3 -->
+  <rect x="452" y="260" width="320" height="72" rx="8" fill="#101728" stroke="#334155"/>
+  <text x="468" y="280" class="label">SOURCE 3 · THIRD PARTY</text>
+  <text x="468" y="300" class="meta">forum thread · anonymous author</text>
+  <text x="468" y="316" class="hash">fetched 2026-12-04 · hash 77bd</text>
+
+  <!-- metrics band -->
+  <rect x="28" y="350" width="744" height="48" rx="9" fill="#0f1b2e" stroke="#818cf8" class="pulse"/>
+  <text x="46" y="370" class="head">TWO METRICS, NOT ONE</text>
+  <text x="46" y="388" class="band">recall: every claim has a supporting citation · precision: every citation actually supports its claim</text>
+
+  <text x="28" y="420" class="tiny" style="fill:#fbbf24">ALCE: even the best models lack complete citation support about half the time on open-ended questions.</text>
+  <text x="28" y="440" class="tiny">No source, no claim. If the span does not contain the claim, the citation is decoration.</text>
+  <text x="28" y="460" class="tiny">A link to a search-results page is not a citation. Cite the page that states the fact.</text>
+</svg>

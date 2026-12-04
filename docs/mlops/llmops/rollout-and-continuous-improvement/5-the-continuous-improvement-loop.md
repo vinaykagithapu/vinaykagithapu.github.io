@@ -185,7 +185,7 @@ One person owns the loop. Shared ownership of a process is how it stops happenin
 | Metrics without decisions | Reports, no change | One decision per review |
 | Hero culture | One person fixes everything | Documented runbooks |
 
-## Closing the track
+## The track so far
 
 The six modules describe one system, not six topics.
 
@@ -198,6 +198,7 @@ The six modules describe one system, not six topics.
 | 5. Observability and Tracing | What actually happened? |
 | 6. Cost, Latency, and Reliability | Can it run, and can it keep running? |
 | 7. Rollout and Continuous Improvement | How does it get better every week? |
+| 8. Research on the Open Web | What happens when the corpus fights back? |
 
 The loop is the answer to the last question, and it depends on every earlier one. Traces without evals produce opinions. Evals without traces test fiction. Guardrails without observability hide failures. Cost control without reliability buys cheap outages.
 
@@ -240,4 +241,4 @@ The loop is the answer to the last question, and it depends on every earlier one
 - [ ] The release gate can block a merge.
 - [ ] Each review ends with a decision.
 
-You have reached the end of the LLMOps track. The next step is not another module; it is running the loop on your own agent for four weeks and comparing the floor you started from.
+Next: [Module 8 — Research on the Open Web](/docs/mlops/llmops/research-on-the-open-web/the-corpus-is-now-adversarial) takes the loop outside your corpus, where the sources are anonymous, the pages change, and some of them are written to hijack the agent.
