@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="envTitle envDesc">
+  <title id="envTitle">The operating envelope for support-agent</title>
+  <desc id="envDesc">Four gauges define the operating envelope. Cost per resolved turn is 1.59 cents against a 2 cent ceiling. p95 turn latency is 6.8 seconds against an 8 second ceiling. Resolve rate is 88 percent against an 85 percent floor. Unsafe actions per thousand turns is zero against a target of zero. Peak load is 3.2 times median with capacity for 5 times.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .name { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #94a3b8; }
+      .value { font-size: 24px; font-weight: 800; fill: #f8fafc; }
+      .target { font-size: 9.5px; fill: #94a3b8; }
+      .status { font-size: 9.5px; font-weight: 700; }
+      .tiny { font-size: 10.5px; fill: #94a3b8; }
+      .pulse { animation: envPulse 3.4s ease-in-out infinite; }
+      @keyframes envPulse { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">The operating envelope</text>
+  <text x="28" y="62" class="sub">Four numbers you watch, one plan you revise. Everything else is a diagnostic.</text>
+
+  <!-- card 1 -->
+  <rect x="28" y="82" width="364" height="132" rx="10" fill="#101728" stroke="#334155"/>
+  <text x="46" y="106" class="name">COST PER RESOLVED TURN</text>
+  <text x="46" y="140" class="value">$0.0159</text>
+  <text x="374" y="140" class="target" text-anchor="end">ceiling $0.020</text>
+  <rect x="46" y="156" width="324" height="8" rx="4" fill="#1e293b"/>
+  <rect x="46" y="156" width="216" height="8" rx="4" fill="#134e4a"/>
+  <circle cx="220" cy="160" r="6" fill="#34d399" class="pulse"/>
+  <text x="46" y="192" class="status" style="fill:#6ee7b7">within budget · 20% headroom</text>
+
+  <!-- card 2 -->
+  <rect x="408" y="82" width="364" height="132" rx="10" fill="#101728" stroke="#334155"/>
+  <text x="426" y="106" class="name">P95 TURN LATENCY</text>
+  <text x="426" y="140" class="value">6.8 s</text>
+  <text x="754" y="140" class="target" text-anchor="end">ceiling 8.0 s</text>
+  <rect x="426" y="156" width="324" height="8" rx="4" fill="#1e293b"/>
+  <rect x="426" y="156" width="216" height="8" rx="4" fill="#134e4a"/>
+  <circle cx="610" cy="160" r="6" fill="#34d399" class="pulse"/>
+  <text x="426" y="192" class="status" style="fill:#6ee7b7">within budget · queue is 13%</text>
+
+  <!-- card 3 -->
+  <rect x="28" y="224" width="364" height="132" rx="10" fill="#101728" stroke="#334155"/>
+  <text x="46" y="248" class="name">RESOLVE RATE</text>
+  <text x="46" y="282" class="value">88%</text>
+  <text x="374" y="282" class="target" text-anchor="end">floor 85%</text>
+  <rect x="46" y="298" width="324" height="8" rx="4" fill="#1e293b"/>
+  <rect x="272" y="298" width="98" height="8" rx="4" fill="#312e81"/>
+  <circle cx="294" cy="302" r="6" fill="#818cf8" class="pulse"/>
+  <text x="46" y="334" class="status" style="fill:#a5b4fc">above floor · repeat contact 6%</text>
+
+  <!-- card 4 -->
+  <rect x="408" y="224" width="364" height="132" rx="10" fill="#101728" stroke="#334155"/>
+  <text x="426" y="248" class="name">UNSAFE ACTIONS / 1,000</text>
+  <text x="426" y="282" class="value">0</text>
+  <text x="754" y="282" class="target" text-anchor="end">target 0</text>
+  <rect x="426" y="298" width="324" height="8" rx="4" fill="#1e293b"/>
+  <rect x="426" y="298" width="14" height="8" rx="4" fill="#7f1d1d"/>
+  <circle cx="433" cy="302" r="6" fill="#fb7185" class="pulse"/>
+  <text x="426" y="334" class="status" style="fill:#fda4af">no incidents · any single event pages</text>
+
+  <!-- bottom band -->
+  <rect x="28" y="374" width="744" height="62" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="396" class="name" style="fill:#a5b4fc">PEAK HEADROOM</text>
+  <text x="46" y="416" class="tiny">peak 3.2× median · capacity planned for 5×</text>
+
+  <text x="300" y="396" class="name" style="fill:#a5b4fc">PEAK SPEND</text>
+  <text x="300" y="416" class="tiny">$412/day at peak · budget $500/day</text>
+
+  <text x="560" y="396" class="name" style="fill:#a5b4fc">REVIEW CADENCE</text>
+  <text x="560" y="416" class="tiny">monthly · after any change</text>
+
+  <text x="28" y="458" class="tiny" style="fill:#fbbf24">A number inside its band is not proof of health. Check the trend and the cohort before you relax.</text>
+</svg>
