@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="pinTitle pinDesc">
+  <title id="pinTitle">Pin the whole release bundle, not just the prompt</title>
+  <desc id="pinDesc">A release bundle pins the prompt version, model, sampling parameters, tool set and schema hash, retrieval index and chunker, guardrail policy, and orchestrator code. Every trace and eval run records the tuple, so a bad turn can be reproduced, two releases can be compared fairly, and a rollback can return to a known state.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .h { font-size: 10px; font-weight: 750; letter-spacing: .08em; fill: #94a3b8; }
+      .comp { font-size: 10px; font-weight: 750; letter-spacing: .05em; fill: #cbd5e1; }
+      .val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #67e8f9; }
+      .note { font-size: 9.5px; fill: #94a3b8; }
+      .item { font-size: 10px; fill: #cbd5e1; }
+      .tiny { font-size: 10.5px; fill: #94a3b8; }
+      .pulse { animation: pinPulse 3.4s ease-in-out infinite; }
+      @keyframes pinPulse { 0%, 100% { opacity: .62; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Pin the whole bundle, not just the prompt</text>
+  <text x="28" y="62" class="sub">A prompt version without a model, index, and tool hash is not a version.</text>
+
+  <!-- manifest -->
+  <rect x="28" y="84" width="470" height="296" rx="10" fill="#101728" stroke="#334155"/>
+  <text x="48" y="110" class="comp" style="fill:#a5b4fc">RELEASE BUNDLE · 2026.12.1</text>
+  <text x="478" y="110" class="note" text-anchor="end">immutable</text>
+  <line x1="48" y1="122" x2="478" y2="122" stroke="#1e293b"/>
+
+  <text x="48" y="146" class="comp">PROMPT</text>
+  <text x="176" y="146" class="val">v42 · hash 8c1f</text>
+  <text x="478" y="146" class="note" text-anchor="end">text + order</text>
+
+  <text x="48" y="178" class="comp">MODEL</text>
+  <text x="176" y="178" class="val">m-2026-11</text>
+  <text x="478" y="178" class="note" text-anchor="end">exact snapshot</text>
+
+  <text x="48" y="210" class="comp">PARAMETERS</text>
+  <text x="176" y="210" class="val">temp 0.2 · top_p 1.0</text>
+  <text x="478" y="210" class="note" text-anchor="end">not defaults</text>
+
+  <text x="48" y="242" class="comp">TOOLS</text>
+  <text x="176" y="242" class="val">7 tools · schema 4a9e</text>
+  <text x="478" y="242" class="note" text-anchor="end">names + schemas</text>
+
+  <text x="48" y="274" class="comp">INDEX</text>
+  <text x="176" y="274" class="val">1f3c · chunker v3</text>
+  <text x="478" y="274" class="note" text-anchor="end">embedding model too</text>
+
+  <text x="48" y="306" class="comp">GUARDRAILS</text>
+  <text x="176" y="306" class="val">3 rules · policy 11-28</text>
+  <text x="478" y="306" class="note" text-anchor="end">thresholds included</text>
+
+  <text x="48" y="338" class="comp">CODE</text>
+  <text x="176" y="338" class="val">9a1e</text>
+  <text x="478" y="338" class="note" text-anchor="end">orchestrator build</text>
+
+  <line x1="48" y1="354" x2="478" y2="354" stroke="#1e293b"/>
+  <text x="48" y="372" class="note">Any row can change the answer. Pin the row, not the story.</text>
+
+  <!-- why -->
+  <rect x="514" y="84" width="258" height="296" rx="10" fill="#0f1b2e" stroke="#818cf8" class="pulse"/>
+  <text x="532" y="110" class="h" style="fill:#a5b4fc">WHY THE TUPLE MATTERS</text>
+
+  <text x="532" y="140" class="item" style="fill:#f8fafc; font-weight:700">Reproduce a bad turn</text>
+  <text x="532" y="156" class="note">Replay needs the exact</text>
+  <text x="532" y="170" class="note">inputs and the exact code.</text>
+
+  <text x="532" y="198" class="item" style="fill:#f8fafc; font-weight:700">Compare fairly</text>
+  <text x="532" y="214" class="note">One variable per release,</text>
+  <text x="532" y="228" class="note">or the diff means nothing.</text>
+
+  <text x="532" y="256" class="item" style="fill:#f8fafc; font-weight:700">Roll back to known state</text>
+  <text x="532" y="272" class="note">“Previous prompt” is not a</text>
+  <text x="532" y="286" class="note">rollback if the index moved.</text>
+
+  <text x="532" y="316" class="item" style="fill:#f8fafc; font-weight:700">Audit an action</text>
+  <text x="532" y="332" class="note">A refund needs the policy</text>
+  <text x="532" y="346" class="note">version that allowed it.</text>
+
+  <text x="532" y="370" class="note" style="fill:#fbbf24">Unpinned = “works on my trace”.</text>
+
+  <text x="28" y="412" class="tiny" style="fill:#67e8f9">Write the tuple on every trace, every eval run, and every audit record. One field, six values.</text>
+  <text x="28" y="434" class="tiny">Vendor model aliases move. Pin the dated snapshot, not the alias, or “no change” can still change behavior.</text>
+  <text x="28" y="456" class="tiny" style="fill:#fbbf24">If two rows must change together, ship them as one bundle and one canary.</text>
+</svg>

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="canaryTitle canaryDesc">
+  <title id="canaryTitle">Shadow, then canary, then ramp</title>
+  <desc id="canaryDesc">A five stage rollout: shadow for one to three days with no user impact, one percent canary for an hour, five percent canary for four hours, twenty-five percent ramp for a day, then full traffic. Every gate checks the same four things: quality delta, p95 latency, cost per resolved turn, and unsafe actions. The previous version tuple stays ready to restore.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .pct { font-size: 24px; font-weight: 800; fill: #f8fafc; }
+      .stage { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; }
+      .dur { font-size: 10px; fill: #94a3b8; }
+      .gate { font-size: 9.5px; fill: #cbd5e1; }
+      .tiny { font-size: 10.5px; fill: #94a3b8; }
+      .head { font-size: 10px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .pulse { animation: canaryPulse 3.2s ease-in-out infinite; }
+      @keyframes canaryPulse { 0%, 100% { opacity: .62; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="canaryArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Shadow, then canary, then ramp</text>
+  <text x="28" y="62" class="sub">Every stage is a gate. Nothing advances on a schedule alone.</text>
+
+  <!-- stage 1 -->
+  <rect x="28" y="84" width="140" height="240" rx="9" fill="#101728" stroke="#334155"/>
+  <rect x="28" y="84" width="140" height="3" rx="1.5" fill="#94a3b8"/>
+  <text x="46" y="120" class="pct">0%</text>
+  <text x="46" y="142" class="stage" style="fill:#cbd5e1">SHADOW</text>
+  <text x="46" y="160" class="dur">1–3 days</text>
+  <line x1="46" y1="174" x2="150" y2="174" stroke="#1e293b"/>
+  <text x="46" y="194" class="gate">No user impact.</text>
+  <text x="46" y="210" class="gate">Run both tuples on</text>
+  <text x="46" y="224" class="gate">the same inputs and</text>
+  <text x="46" y="238" class="gate">diff the answers.</text>
+  <text x="46" y="266" class="tiny" style="fill:#94a3b8">Cheapest way to</text>
+  <text x="46" y="280" class="tiny" style="fill:#94a3b8">see what changes.</text>
+
+  <line x1="168" y1="204" x2="176" y2="204" stroke="#475569" marker-end="url(#canaryArrow)"/>
+
+  <!-- stage 2 -->
+  <rect x="176" y="84" width="140" height="240" rx="9" fill="#101728" stroke="#164e63"/>
+  <rect x="176" y="84" width="140" height="3" rx="1.5" fill="#22d3ee"/>
+  <text x="194" y="120" class="pct" style="fill:#67e8f9">1%</text>
+  <text x="194" y="142" class="stage" style="fill:#67e8f9">CANARY</text>
+  <text x="194" y="160" class="dur">1 hour</text>
+  <line x1="194" y1="174" x2="298" y2="174" stroke="#1e293b"/>
+  <text x="194" y="194" class="gate">Enough traffic to</text>
+  <text x="194" y="210" class="gate">catch hard failures,</text>
+  <text x="194" y="224" class="gate">not enough to hurt.</text>
+  <text x="194" y="248" class="gate" style="fill:#fda4af">Auto-rollback on</text>
+  <text x="194" y="262" class="gate" style="fill:#fda4af">any unsafe action.</text>
+
+  <line x1="316" y1="204" x2="324" y2="204" stroke="#475569" marker-end="url(#canaryArrow)"/>
+
+  <!-- stage 3 -->
+  <rect x="324" y="84" width="140" height="240" rx="9" fill="#101728" stroke="#4c1d95"/>
+  <rect x="324" y="84" width="140" height="3" rx="1.5" fill="#a78bfa"/>
+  <text x="342" y="120" class="pct" style="fill:#c4b5fd">5%</text>
+  <text x="342" y="142" class="stage" style="fill:#c4b5fd">CANARY</text>
+  <text x="342" y="160" class="dur">4 hours</text>
+  <line x1="342" y1="174" x2="446" y2="174" stroke="#1e293b"/>
+  <text x="342" y="194" class="gate">Now quality signals</text>
+  <text x="342" y="210" class="gate">are measurable:</text>
+  <text x="342" y="224" class="gate">resolve rate, repeat</text>
+  <text x="342" y="238" class="gate">contact, citations.</text>
+  <text x="342" y="266" class="tiny" style="fill:#c4b5fd">Compare by cohort,</text>
+  <text x="342" y="280" class="tiny" style="fill:#c4b5fd">not overall.</text>
+
+  <line x1="464" y1="204" x2="472" y2="204" stroke="#475569" marker-end="url(#canaryArrow)"/>
+
+  <!-- stage 4 -->
+  <rect x="472" y="84" width="140" height="240" rx="9" fill="#101728" stroke="#78350f"/>
+  <rect x="472" y="84" width="140" height="3" rx="1.5" fill="#fbbf24"/>
+  <text x="490" y="120" class="pct" style="fill:#fbbf24">25%</text>
+  <text x="490" y="142" class="stage" style="fill:#fbbf24">RAMP</text>
+  <text x="490" y="160" class="dur">1 day</text>
+  <line x1="490" y1="174" x2="594" y2="174" stroke="#1e293b"/>
+  <text x="490" y="194" class="gate">Catches what small</text>
+  <text x="490" y="210" class="gate">samples hide: tail</text>
+  <text x="490" y="224" class="gate">latency, long threads,</text>
+  <text x="490" y="238" class="gate">cost per customer.</text>
+  <text x="490" y="266" class="tiny" style="fill:#fbbf24">Hold through one</text>
+  <text x="490" y="280" class="tiny" style="fill:#fbbf24">full daily peak.</text>
+
+  <line x1="612" y1="204" x2="620" y2="204" stroke="#475569" marker-end="url(#canaryArrow)"/>
+
+  <!-- stage 5 -->
+  <rect x="620" y="84" width="140" height="240" rx="9" fill="#0f1b2e" stroke="#34d399" class="pulse"/>
+  <rect x="620" y="84" width="140" height="3" rx="1.5" fill="#34d399"/>
+  <text x="638" y="120" class="pct" style="fill:#6ee7b7">100%</text>
+  <text x="638" y="142" class="stage" style="fill:#6ee7b7">FULL</text>
+  <text x="638" y="160" class="dur">hold</text>
+  <line x1="638" y1="174" x2="742" y2="174" stroke="#1e293b"/>
+  <text x="638" y="194" class="gate">Keep the previous</text>
+  <text x="638" y="210" class="gate">tuple ready to</text>
+  <text x="638" y="224" class="gate">restore.</text>
+  <text x="638" y="248" class="gate">Watch for a week,</text>
+  <text x="638" y="262" class="gate">then delete the</text>
+  <text x="638" y="276" class="gate">old bundle.</text>
+
+  <!-- gates -->
+  <rect x="28" y="336" width="732" height="76" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="358" class="head">EVERY GATE CHECKS THE SAME FOUR THINGS</text>
+  <rect x="46" y="368" width="164" height="26" rx="13" fill="#1e293b" stroke="#475569"/>
+  <text x="128" y="385" text-anchor="middle" class="gate">quality delta</text>
+  <rect x="222" y="368" width="164" height="26" rx="13" fill="#1e293b" stroke="#475569"/>
+  <text x="304" y="385" text-anchor="middle" class="gate">p95 latency</text>
+  <rect x="398" y="368" width="164" height="26" rx="13" fill="#1e293b" stroke="#475569"/>
+  <text x="480" y="385" text-anchor="middle" class="gate">cost per resolved turn</text>
+  <rect x="574" y="368" width="168" height="26" rx="13" fill="#1e293b" stroke="#475569"/>
+  <text x="658" y="385" text-anchor="middle" class="gate">unsafe actions</text>
+
+  <text x="28" y="438" class="tiny" style="fill:#67e8f9">A canary that only checks error rate is not a canary. Agents fail politely, with 200s and wrong answers.</text>
+  <text x="28" y="458" class="tiny" style="fill:#fbbf24">If a gate cannot auto-rollback, it is a meeting, not a gate.</text>
+</svg>
