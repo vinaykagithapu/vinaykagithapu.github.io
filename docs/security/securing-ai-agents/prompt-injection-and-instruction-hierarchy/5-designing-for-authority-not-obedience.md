@@ -83,11 +83,12 @@ The model is good at deciding *which* action fits a request. It is unreliable at
 # fragile: the model fills the amount from context
 issue_refund(order, amount)
 
-# better: amount is derived from the order record, not the text
-order = read_order(order_id)              # order_id from the user's turn
+# better: the amount is derived from the order record, not from the text
+order = read_order(order_id)               # order_id from the user's turn
 assert order.customer == session.user      # ownership, not a claim
+amount = order.refundable_amount
 assert amount <= policy.refund_limit(order)
-issue_refund(order.id, order.refundable_amount)
+issue_refund(order.id, amount)
 ```
 
 The injection said "refund 1042 to card ending 4242." The code never reads a card number from text; it reads the card on file for the order's owner. The payload had nowhere to land.

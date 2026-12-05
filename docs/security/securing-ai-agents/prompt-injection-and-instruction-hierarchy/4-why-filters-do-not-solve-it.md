@@ -15,18 +15,18 @@ They also share one property that decides the outcome. **The attacker needs one 
 
 ## The arithmetic
 
-Suppose your input filter catches 80% of payloads and your model refuses 60% of what gets through. Two numbers that would look excellent on a security slide.
+Suppose your input filter blocks 72 of 100 payloads, and your model refuses 18 of the 28 that get through. Both numbers would look excellent on a security slide.
 
 | Layer | Attempts surviving |
 |---|---|
 | Sent | 100 |
-| Input filter at 80% | 20 |
-| Model refusal at 60% | 8 |
-| Policy gate at 90% | 0.8 |
+| Input filter | 28 |
+| Model refusal | 10 |
+| Policy gate | 1 |
 
-Eleven percent of attempts reach an action. At a thousand attempts — a script, an afternoon — roughly ninety succeed.
+One percent of attempts still reaches an action, and the attacker chooses the sample size. At ten thousand attempts — a weekend's work — roughly a hundred succeed.
 
-Now say the filter is 95% and the refusal is 90%. The product is still 0.5%, and a determined attacker simply scales. The failure mode is not that each layer is bad. It is that **layers multiply, and the attacker gets to choose the sample size**.
+Now say the filter catches 95% and the refusal catches 90% of what remains. The product is still 0.5%, and a determined attacker simply scales. The failure mode is not that each layer is bad. It is that **layers multiply, and the attacker gets to choose the sample size**.
 
 There is no arrangement of probabilistic text filters whose product is zero, which is the only number that matters for an irreversible action.
 
