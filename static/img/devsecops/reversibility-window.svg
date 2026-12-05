@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="rwTitle rwDesc">
+  <title id="rwTitle">Buy the window before you need it</title>
+  <desc id="rwDesc">Two execution tracks. Direct execution acts at t0 and the effect is real before anyone sees it. Reserve-then-commit reserves the effect, holds it for a twenty-four hour undo window in which the user or an operator can cancel, then commits at the end of the window. The window converts an incident into a refund.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .track { font-size: 9.5px; font-weight: 800; letter-spacing: .06em; }
+      .seg { font-size: 8px; font-weight: 800; letter-spacing: .05em; }
+      .note { font-size: 8.5px; fill: #64748b; }
+      .tick { font-size: 8px; font-weight: 700; fill: #475569; }
+      .call { font-size: 8px; font-weight: 700; fill: #c4b5fd; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 9.5px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+    </style>
+    <marker id="rwArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Buy the window before you need it</text>
+  <text x="28" y="62" class="sub">Reversibility is a design decision, not a property of the tool.</text>
+
+  <!-- track A -->
+  <text x="28" y="108" class="track" style="fill:#fda4af">DIRECT</text>
+  <text x="28" y="122" class="note">execute at t0</text>
+
+  <rect x="200" y="94" width="84" height="26" rx="5" fill="#9f1239"/>
+  <text x="212" y="111" class="seg" style="fill:#fecdd3">ACT</text>
+
+  <rect x="288" y="94" width="472" height="26" rx="5" fill="#171226" stroke="#7f1d3a" stroke-dasharray="5 4"/>
+  <text x="300" y="111" class="seg" style="fill:#fda4af">NO WINDOW — the effect is real before anyone sees it</text>
+
+  <text x="200" y="140" class="note">the user learns about it from the statement</text>
+
+  <!-- track B -->
+  <text x="28" y="196" class="track" style="fill:#c4b5fd">RESERVE → COMMIT</text>
+  <text x="28" y="210" class="note">hold, then release</text>
+
+  <rect x="200" y="182" width="100" height="26" rx="5" fill="#854d0e"/>
+  <text x="212" y="199" class="seg" style="fill:#fde68a">RESERVE</text>
+
+  <rect x="304" y="182" width="296" height="26" rx="5" fill="#1e1b4b" stroke="#818cf8" stroke-dasharray="5 4"/>
+  <text x="318" y="199" class="seg" style="fill:#c7d2fe">24h UNDO WINDOW</text>
+
+  <rect x="604" y="182" width="76" height="26" rx="5" fill="#065f46"/>
+  <text x="616" y="199" class="seg" style="fill:#6ee7b7">COMMIT</text>
+
+  <!-- cancellations -->
+  <line x1="380" y1="248" x2="380" y2="214" stroke="#a78bfa" marker-end="url(#rwArrow)"/>
+  <text x="326" y="264" class="call">user cancels</text>
+
+  <line x1="500" y1="248" x2="500" y2="214" stroke="#a78bfa" marker-end="url(#rwArrow)"/>
+  <text x="452" y="264" class="call">incident pauses</text>
+
+  <!-- ticks -->
+  <line x1="200" y1="278" x2="760" y2="278" stroke="#1e293b"/>
+  <text x="200" y="292" class="tick" text-anchor="middle">t0</text>
+  <text x="304" y="292" class="tick" text-anchor="middle">+1h</text>
+  <text x="600" y="292" class="tick" text-anchor="middle">+24h</text>
+  <text x="680" y="292" class="tick" text-anchor="middle">committed</text>
+
+  <text x="200" y="318" class="note">A dry run is the same idea at zero cost: show the effect, write the log line, touch nothing.</text>
+
+  <!-- band -->
+  <rect x="28" y="344" width="744" height="80" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="366" class="bandh">WHAT THE WINDOW BUYS</text>
+  <text x="46" y="386" class="band">A hold turns a hijacked refund into a cancellation. A dry run turns it into a log line.</text>
+  <text x="46" y="402" class="band" style="fill:#94a3b8">Neither makes the agent correct. Both make its mistakes survivable — which is the point.</text>
+
+  <text x="28" y="458" class="tiny">If a tool cannot be undone, it needs a window. If it cannot wait, it needs a human.</text>
+</svg>

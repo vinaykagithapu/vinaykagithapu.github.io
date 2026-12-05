@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="laTitle laDesc">
+  <title id="laTitle">Authority is a grid, not a title</title>
+  <desc id="laDesc">Two grids of tenants by tools. A shared service account can reach all thirty combinations, so one hijacked prompt reaches every customer. A per-user on-behalf-of token, downscoped to the workflow, reaches three: one tenant and the tools that workflow needs. The prompt does not change. The reach does.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .head { font-size: 9px; font-weight: 800; letter-spacing: .09em; }
+      .cap { font-size: 9.5px; font-weight: 700; fill: #cbd5e1; }
+      .cap2 { font-size: 8.5px; fill: #64748b; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 10px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+      .axis { font-size: 7.5px; font-weight: 800; letter-spacing: .1em; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Authority is a grid, not a title</text>
+  <text x="28" y="62" class="sub">Same model, same prompt. The token decides how far a bad decision reaches.</text>
+
+  <!-- left panel -->
+  <rect x="32" y="82" width="352" height="252" rx="9" fill="#101728" stroke="#9f1239"/>
+  <rect x="32" y="82" width="352" height="3" rx="1.5" fill="#fb7185"/>
+  <text x="52" y="106" class="head" style="fill:#fda4af">SHARED SERVICE ACCOUNT</text>
+  <text x="52" y="126" class="cap2">every tool, every tenant</text>
+
+  <text x="52" y="146" class="axis">TOOLS →</text>
+  <!-- 5 rows x 6 cols, all accessible -->
+  <g fill="#9f1239" stroke="#be123c">
+    <rect x="52" y="154" width="34" height="24" rx="3"/><rect x="96" y="154" width="34" height="24" rx="3"/><rect x="140" y="154" width="34" height="24" rx="3"/><rect x="184" y="154" width="34" height="24" rx="3"/><rect x="228" y="154" width="34" height="24" rx="3"/><rect x="272" y="154" width="34" height="24" rx="3"/>
+    <rect x="52" y="186" width="34" height="24" rx="3"/><rect x="96" y="186" width="34" height="24" rx="3"/><rect x="140" y="186" width="34" height="24" rx="3"/><rect x="184" y="186" width="34" height="24" rx="3"/><rect x="228" y="186" width="34" height="24" rx="3"/><rect x="272" y="186" width="34" height="24" rx="3"/>
+    <rect x="52" y="218" width="34" height="24" rx="3"/><rect x="96" y="218" width="34" height="24" rx="3"/><rect x="140" y="218" width="34" height="24" rx="3"/><rect x="184" y="218" width="34" height="24" rx="3"/><rect x="228" y="218" width="34" height="24" rx="3"/><rect x="272" y="218" width="34" height="24" rx="3"/>
+    <rect x="52" y="250" width="34" height="24" rx="3"/><rect x="96" y="250" width="34" height="24" rx="3"/><rect x="140" y="250" width="34" height="24" rx="3"/><rect x="184" y="250" width="34" height="24" rx="3"/><rect x="228" y="250" width="34" height="24" rx="3"/><rect x="272" y="250" width="34" height="24" rx="3"/>
+    <rect x="52" y="282" width="34" height="24" rx="3"/><rect x="96" y="282" width="34" height="24" rx="3"/><rect x="140" y="282" width="34" height="24" rx="3"/><rect x="184" y="282" width="34" height="24" rx="3"/><rect x="228" y="282" width="34" height="24" rx="3"/><rect x="272" y="282" width="34" height="24" rx="3"/>
+  </g>
+  <text x="52" y="324" class="cap" style="fill:#fda4af">30 reachable · one prompt · every customer</text>
+
+  <!-- right panel -->
+  <rect x="416" y="82" width="352" height="252" rx="9" fill="#101728" stroke="#155e75"/>
+  <rect x="416" y="82" width="352" height="3" rx="1.5" fill="#22d3ee"/>
+  <text x="436" y="106" class="head" style="fill:#67e8f9">ON-BEHALF-OF TOKEN</text>
+  <text x="436" y="126" class="cap2">this user, this workflow, this hour</text>
+
+  <text x="436" y="146" class="axis">TOOLS →</text>
+  <g fill="#131b2e" stroke="#233047">
+    <rect x="436" y="154" width="34" height="24" rx="3"/><rect x="480" y="154" width="34" height="24" rx="3"/><rect x="524" y="154" width="34" height="24" rx="3"/><rect x="568" y="154" width="34" height="24" rx="3"/><rect x="612" y="154" width="34" height="24" rx="3"/><rect x="656" y="154" width="34" height="24" rx="3"/>
+    <rect x="436" y="186" width="34" height="24" rx="3"/><rect x="480" y="186" width="34" height="24" rx="3"/><rect x="524" y="186" width="34" height="24" rx="3"/><rect x="568" y="186" width="34" height="24" rx="3"/><rect x="612" y="186" width="34" height="24" rx="3"/><rect x="656" y="186" width="34" height="24" rx="3"/>
+    <rect x="436" y="218" width="34" height="24" rx="3"/><rect x="480" y="218" width="34" height="24" rx="3"/><rect x="524" y="218" width="34" height="24" rx="3"/><rect x="568" y="218" width="34" height="24" rx="3"/><rect x="612" y="218" width="34" height="24" rx="3"/><rect x="656" y="218" width="34" height="24" rx="3"/>
+    <rect x="436" y="250" width="34" height="24" rx="3"/><rect x="480" y="250" width="34" height="24" rx="3"/><rect x="524" y="250" width="34" height="24" rx="3"/><rect x="568" y="250" width="34" height="24" rx="3"/><rect x="612" y="250" width="34" height="24" rx="3"/><rect x="656" y="250" width="34" height="24" rx="3"/>
+    <rect x="436" y="282" width="34" height="24" rx="3"/><rect x="480" y="282" width="34" height="24" rx="3"/><rect x="524" y="282" width="34" height="24" rx="3"/><rect x="568" y="282" width="34" height="24" rx="3"/><rect x="612" y="282" width="34" height="24" rx="3"/><rect x="656" y="282" width="34" height="24" rx="3"/>
+  </g>
+  <g fill="#22d3ee">
+    <rect x="436" y="218" width="34" height="24" rx="3"/>
+    <rect x="480" y="218" width="34" height="24" rx="3"/>
+    <rect x="524" y="218" width="34" height="24" rx="3"/>
+  </g>
+  <text x="436" y="324" class="cap" style="fill:#67e8f9">3 reachable · same prompt · one customer</text>
+
+  <!-- band -->
+  <rect x="28" y="352" width="744" height="78" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="374" class="bandh">SCOPE IS THE CONTROL</text>
+  <text x="46" y="394" class="band">The injection does not get safer. The blast radius does. Downscope before you detect.</text>
+  <text x="46" y="410" class="band" style="fill:#94a3b8">If the token cannot reach a tenant or a tool, no prompt can talk it into reaching one.</text>
+
+  <text x="28" y="462" class="tiny">Ask of every credential: if a hostile document held it, what could it do?</text>
+</svg>

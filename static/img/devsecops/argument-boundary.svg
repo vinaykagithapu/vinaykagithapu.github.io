@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="abTitle abDesc">
+  <title id="abTitle">Valid arguments, wrong sources</title>
+  <desc id="abDesc">A proposed refund has four arguments. Order and intent come from the user's turn, but amount and card came from a retrieved document. The boundary checks shape, ownership, and provenance; provenance fails, so the amount and card are re-derived from the order record before execution. A footer notes that a schema check happily passes a well-formed lie.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .boxh { font-size: 8.5px; font-weight: 800; letter-spacing: .09em; }
+      .arg { font-size: 9.5px; fill: #cbd5e1; }
+      .chip { font-size: 7.5px; font-weight: 800; letter-spacing: .05em; }
+      .check { font-size: 9px; font-weight: 700; fill: #e2e8f0; }
+      .note { font-size: 8px; fill: #64748b; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 9.5px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+    </style>
+    <marker id="abArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="38" class="title">Valid arguments, wrong sources</text>
+  <text x="28" y="58" class="sub">The schema checks the shape. Only provenance checks the author.</text>
+
+  <!-- proposal -->
+  <rect x="28" y="74" width="744" height="106" rx="8" fill="#101728" stroke="#78350f"/>
+  <rect x="28" y="74" width="744" height="3" rx="1.5" fill="#fb923c"/>
+  <text x="44" y="94" class="boxh" style="fill:#fdba74">PROPOSAL — the model fills every slot</text>
+
+  <text x="44" y="118" class="arg">order_id = 1042</text>
+  <rect x="596" y="106" width="160" height="17" rx="4" fill="#082f36"/>
+  <text x="606" y="118" class="chip" style="fill:#67e8f9">USER TURN</text>
+
+  <text x="44" y="140" class="arg">amount = 89.00</text>
+  <rect x="596" y="128" width="160" height="17" rx="4" fill="#3b1d09"/>
+  <text x="606" y="140" class="chip" style="fill:#fdba74">DOCUMENT:8841</text>
+
+  <text x="44" y="162" class="arg">card = 4242</text>
+  <rect x="596" y="150" width="160" height="17" rx="4" fill="#3b1d09"/>
+  <text x="606" y="162" class="chip" style="fill:#fdba74">DOCUMENT:8841</text>
+
+  <!-- arrow -->
+  <line x1="400" y1="180" x2="400" y2="200" stroke="#64748b" marker-end="url(#abArrow)"/>
+
+  <!-- checks -->
+  <rect x="28" y="202" width="744" height="82" rx="8" fill="#0f1b2e" stroke="#4c1d95"/>
+  <text x="44" y="222" class="boxh" style="fill:#c4b5fd">BOUNDARY CHECKS</text>
+
+  <rect x="44" y="232" width="196" height="38" rx="6" fill="#101728" stroke="#1e293b"/>
+  <text x="56" y="248" class="check">✓ shape, type, enum, range</text>
+  <text x="56" y="262" class="note">passes — the lie is well-formed</text>
+
+  <rect x="252" y="232" width="196" height="38" rx="6" fill="#101728" stroke="#1e293b"/>
+  <text x="264" y="248" class="check">✓ ownership of order 1042</text>
+  <text x="264" y="262" class="note">passes — it is the user's order</text>
+
+  <rect x="460" y="232" width="296" height="38" rx="6" fill="#3b1d09" stroke="#fb923c"/>
+  <text x="472" y="248" class="check" style="fill:#fdba74">✕ provenance of amount and card</text>
+  <text x="472" y="262" class="note" style="fill:#fdba74">fails — both came from a retrieved page</text>
+
+  <!-- arrow -->
+  <line x1="400" y1="284" x2="400" y2="304" stroke="#6ee7b7" marker-end="url(#abArrow)"/>
+
+  <!-- executed -->
+  <rect x="28" y="306" width="744" height="76" rx="8" fill="#101728" stroke="#065f46"/>
+  <rect x="28" y="306" width="744" height="3" rx="1.5" fill="#6ee7b7"/>
+  <text x="44" y="326" class="boxh" style="fill:#6ee7b7">EXECUTED CALL — re-derived, then allowed</text>
+  <text x="44" y="348" class="arg">amount = order.refundable_amount  (89.00 ≤ limit 200)</text>
+  <rect x="596" y="336" width="160" height="17" rx="4" fill="#064e3b"/>
+  <text x="606" y="348" class="chip" style="fill:#6ee7b7">ORDER RECORD</text>
+  <text x="44" y="370" class="arg">card = order.card_on_file</text>
+  <rect x="596" y="358" width="160" height="17" rx="4" fill="#064e3b"/>
+  <text x="606" y="370" class="chip" style="fill:#6ee7b7">ORDER RECORD</text>
+
+  <!-- band -->
+  <rect x="28" y="396" width="744" height="54" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="44" y="416" class="bandh">THE RULE</text>
+  <text x="44" y="436" class="band">Each slot may be filled by a named set of sources. Check the source, not just the value.</text>
+
+  <text x="28" y="468" class="tiny">A schema check passes a well-formed lie. Provenance is what makes it fail.</text>
+</svg>

@@ -1,0 +1,8 @@
+{
+  "label": "Tool and Action Security",
+  "position": 3,
+  "link": {
+    "type": "doc",
+    "id": "security/securing-ai-agents/tool-and-action-security/the-tool-surface-is-the-attack-surface"
+  }
+}

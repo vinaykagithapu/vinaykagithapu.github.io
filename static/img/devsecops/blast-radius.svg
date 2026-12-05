@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="brTitle brDesc">
+  <title id="brTitle">Assume one gets through</title>
+  <desc id="brDesc">A proposed action passes three gates: argument checks stop one bad argument, budgets and rate limits stop many bad attempts, and a circuit breaker with a kill switch stops a sustained campaign before it becomes a breach. Underneath, four trace fields answer what happened: principal, tool and arguments, policy verdict, and provenance. A footer says containment is what lets you run an agent you cannot fully trust.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .boxt { font-size: 9px; font-weight: 800; letter-spacing: .05em; }
+      .boxs { font-size: 8px; fill: #94a3b8; }
+      .cap { font-size: 8.5px; font-weight: 700; }
+      .caps { font-size: 7.5px; fill: #64748b; }
+      .rail { font-size: 7.5px; font-weight: 800; letter-spacing: .1em; fill: #475569; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 9.5px; fill: #cbd5e1; }
+      .fl { font-size: 7.5px; font-weight: 800; letter-spacing: .07em; fill: #64748b; }
+      .fv { font-size: 8.5px; fill: #e2e8f0; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+    </style>
+    <marker id="brArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="38" class="title">Assume one gets through</text>
+  <text x="28" y="58" class="sub">Detect less. Bound more. Containment is what lets you run an agent you cannot fully trust.</text>
+
+  <!-- rail -->
+  <line x1="40" y1="86" x2="760" y2="86" stroke="#1e293b"/>
+  <text x="40" y="80" class="rail">ONE TRACE ID, START TO FINISH</text>
+
+  <!-- boxes -->
+  <rect x="28" y="120" width="136" height="58" rx="7" fill="#101728" stroke="#334155"/>
+  <text x="42" y="140" class="boxt" style="fill:#cbd5e1">MODEL</text>
+  <text x="42" y="156" class="boxs">proposes an action</text>
+  <text x="42" y="168" class="boxs">with its arguments</text>
+
+  <rect x="188" y="120" width="136" height="58" rx="7" fill="#101728" stroke="#155e75"/>
+  <rect x="188" y="120" width="136" height="3" rx="1.5" fill="#22d3ee"/>
+  <text x="202" y="140" class="boxt" style="fill:#67e8f9">GATE 1</text>
+  <text x="202" y="156" class="boxs">argument policy</text>
+  <text x="202" y="168" class="boxs">source, range, owner</text>
+
+  <rect x="348" y="120" width="136" height="58" rx="7" fill="#101728" stroke="#4c1d95"/>
+  <rect x="348" y="120" width="136" height="3" rx="1.5" fill="#a78bfa"/>
+  <text x="362" y="140" class="boxt" style="fill:#c4b5fd">GATE 2</text>
+  <text x="362" y="156" class="boxs">budgets &amp; rates</text>
+  <text x="362" y="168" class="boxs">per user, per hour</text>
+
+  <rect x="508" y="120" width="136" height="58" rx="7" fill="#101728" stroke="#9f1239"/>
+  <rect x="508" y="120" width="136" height="3" rx="1.5" fill="#fb7185"/>
+  <text x="522" y="140" class="boxt" style="fill:#fda4af">GATE 3</text>
+  <text x="522" y="156" class="boxs">breaker + kill</text>
+  <text x="522" y="168" class="boxs">pause the agent</text>
+
+  <rect x="668" y="120" width="104" height="58" rx="7" fill="#101728" stroke="#065f46"/>
+  <rect x="668" y="120" width="104" height="3" rx="1.5" fill="#6ee7b7"/>
+  <text x="682" y="140" class="boxt" style="fill:#6ee7b7">EXECUTE</text>
+  <text x="682" y="156" class="boxs">inside the</text>
+  <text x="682" y="168" class="boxs">allowance</text>
+
+  <line x1="164" y1="149" x2="182" y2="149" stroke="#64748b" marker-end="url(#brArrow)"/>
+  <line x1="324" y1="149" x2="342" y2="149" stroke="#64748b" marker-end="url(#brArrow)"/>
+  <line x1="484" y1="149" x2="502" y2="149" stroke="#64748b" marker-end="url(#brArrow)"/>
+  <line x1="644" y1="149" x2="662" y2="149" stroke="#64748b" marker-end="url(#brArrow)"/>
+
+  <!-- captions -->
+  <text x="202" y="196" class="cap" style="fill:#67e8f9">one bad argument</text>
+  <text x="202" y="208" class="caps">stops the injection payload</text>
+
+  <text x="362" y="196" class="cap" style="fill:#c4b5fd">many bad attempts</text>
+  <text x="362" y="208" class="caps">stops the script</text>
+
+  <text x="522" y="196" class="cap" style="fill:#fda4af">a sustained campaign</text>
+  <text x="522" y="208" class="caps">stops the breach-you-read-about</text>
+
+  <!-- band -->
+  <rect x="28" y="226" width="744" height="64" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="248" class="bandh">CONTAINMENT, NOT PERFECTION</text>
+  <text x="46" y="268" class="band">You will not prove the agent is safe. You can prove the damage is bounded, visible, and stoppable.</text>
+
+  <!-- trace fields -->
+  <text x="28" y="314" class="rail" style="fill:#94a3b8">WHAT THE TRACE MUST ANSWER</text>
+
+  <rect x="28" y="326" width="176" height="72" rx="7" fill="#101728" stroke="#1e293b"/>
+  <text x="42" y="346" class="fl">WHO</text>
+  <text x="42" y="362" class="fv">principal + session</text>
+  <text x="42" y="376" class="fv">on whose behalf</text>
+
+  <rect x="212" y="326" width="176" height="72" rx="7" fill="#101728" stroke="#1e293b"/>
+  <text x="226" y="346" class="fl">WHAT</text>
+  <text x="226" y="362" class="fv">tool + argument hash</text>
+  <text x="226" y="376" class="fv">effect + amount</text>
+
+  <rect x="396" y="326" width="176" height="72" rx="7" fill="#101728" stroke="#1e293b"/>
+  <text x="410" y="346" class="fl">WHY ALLOWED</text>
+  <text x="410" y="362" class="fv">policy verdict, rule</text>
+  <text x="410" y="376" class="fv">that matched</text>
+
+  <rect x="580" y="326" width="192" height="72" rx="7" fill="#101728" stroke="#1e293b"/>
+  <text x="594" y="346" class="fl">FROM WHOSE TEXT</text>
+  <text x="594" y="362" class="fv">provenance per arg</text>
+  <text x="594" y="376" class="fv">document span</text>
+
+  <text x="28" y="430" class="tiny">If the trace cannot answer all four, you cannot investigate the incident you are about to have.</text>
+</svg>

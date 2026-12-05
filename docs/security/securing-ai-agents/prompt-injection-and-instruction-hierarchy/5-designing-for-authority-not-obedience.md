@@ -193,4 +193,4 @@ Teams that do steps 1–3 this quarter remove most of the exposure. The rest is 
 - [ ] Output rendering cannot fetch arbitrary URLs.
 - [ ] Refusals are logged with provenance and turned into fixtures.
 
-Next module: **Tool and Action Security** — scoping the tool surface, validating arguments at the boundary, and making irreversible effects reversible enough to survive a bad decision.
+Next: [scope the tool surface, and give the agent only the authority it needs](/docs/security/securing-ai-agents/tool-and-action-security/the-tool-surface-is-the-attack-surface).
