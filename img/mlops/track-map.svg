@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="mapTitle mapDesc">
+  <title id="mapTitle">Eight modules, three phases</title>
+  <desc id="mapDesc">The track has three phases. Phase one, know the system, covers why LLMOps exists and how context and retrieval work. Phase two, control it, covers evals as CI, tools and guardrails, and observability. Phase three, operate it, covers cost and reliability, rollout and improvement, and research over the open web. Each module is five pages. A footer band states that each module produces the evidence the next one needs, so skipping one leaves the loop running on opinions.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .phase { font-size: 8px; font-weight: 800; letter-spacing: .1em; }
+      .pname { font-size: 13px; font-weight: 750; fill: #f8fafc; }
+      .name { font-size: 9.5px; font-weight: 700; fill: #f8fafc; }
+      .detail { font-size: 8px; fill: #94a3b8; }
+      .num { font-size: 8px; font-weight: 800; }
+      .head { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 10px; fill: #cbd5e1; }
+      .pulse { animation: mapPulse 3.4s ease-in-out infinite; }
+      @keyframes mapPulse { 0%, 100% { opacity: .62; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Eight modules, three phases</text>
+  <text x="28" y="62" class="sub">Read in order, or enter where your problem is.</text>
+
+  <!-- phase 1 -->
+  <rect x="28" y="84" width="244" height="300" rx="10" fill="#0f1626" stroke="#1e293b"/>
+  <text x="44" y="108" class="phase" style="fill:#67e8f9">PHASE 1</text>
+  <text x="44" y="128" class="pname">Know the system</text>
+  <line x1="44" y1="140" x2="256" y2="140" stroke="#1e293b"/>
+
+  <rect x="44" y="152" width="212" height="56" rx="8" fill="#101728" stroke="#164e63"/>
+  <rect x="44" y="152" width="3" height="56" rx="1.5" fill="#22d3ee"/>
+  <text x="58" y="175" class="name">Why LLMOps</text>
+  <text x="58" y="193" class="detail">the loop and the running example</text>
+  <text x="244" y="175" class="num" text-anchor="end" style="fill:#22d3ee">01</text>
+
+  <rect x="44" y="220" width="212" height="56" rx="8" fill="#101728" stroke="#164e63"/>
+  <rect x="44" y="220" width="3" height="56" rx="1.5" fill="#22d3ee"/>
+  <text x="58" y="243" class="name">Context and Retrieval</text>
+  <text x="58" y="261" class="detail">what the agent knows</text>
+  <text x="244" y="243" class="num" text-anchor="end" style="fill:#22d3ee">02</text>
+
+  <text x="44" y="304" class="detail" style="fill:#67e8f9">Start here if the track is new.</text>
+  <text x="44" y="320" class="detail">5 pages per module.</text>
+
+  <!-- phase 2 -->
+  <rect x="280" y="84" width="244" height="300" rx="10" fill="#0f1626" stroke="#1e293b"/>
+  <text x="296" y="108" class="phase" style="fill:#a5b4fc">PHASE 2</text>
+  <text x="296" y="128" class="pname">Control it</text>
+  <line x1="296" y1="140" x2="508" y2="140" stroke="#1e293b"/>
+
+  <rect x="296" y="152" width="212" height="56" rx="8" fill="#101728" stroke="#4c1d95"/>
+  <rect x="296" y="152" width="3" height="56" rx="1.5" fill="#818cf8"/>
+  <text x="310" y="175" class="name">Evals as CI</text>
+  <text x="310" y="193" class="detail">how we know a change is safe</text>
+  <text x="496" y="175" class="num" text-anchor="end" style="fill:#818cf8">03</text>
+
+  <rect x="296" y="220" width="212" height="56" rx="8" fill="#101728" stroke="#4c1d95"/>
+  <rect x="296" y="220" width="3" height="56" rx="1.5" fill="#818cf8"/>
+  <text x="310" y="243" class="name">Tools, Actions, Guardrails</text>
+  <text x="310" y="261" class="detail">what it may do</text>
+  <text x="496" y="243" class="num" text-anchor="end" style="fill:#818cf8">04</text>
+
+  <rect x="296" y="288" width="212" height="56" rx="8" fill="#101728" stroke="#4c1d95"/>
+  <rect x="296" y="288" width="3" height="56" rx="1.5" fill="#818cf8"/>
+  <text x="310" y="311" class="name">Observability and Tracing</text>
+  <text x="310" y="329" class="detail">what actually happened</text>
+  <text x="496" y="311" class="num" text-anchor="end" style="fill:#818cf8">05</text>
+
+  <!-- phase 3 -->
+  <rect x="532" y="84" width="244" height="300" rx="10" fill="#0f1626" stroke="#1e293b"/>
+  <text x="548" y="108" class="phase" style="fill:#fbbf24">PHASE 3</text>
+  <text x="548" y="128" class="pname">Operate it</text>
+  <line x1="548" y1="140" x2="760" y2="140" stroke="#1e293b"/>
+
+  <rect x="548" y="152" width="212" height="56" rx="8" fill="#101728" stroke="#78350f"/>
+  <rect x="548" y="152" width="3" height="56" rx="1.5" fill="#fbbf24"/>
+  <text x="562" y="175" class="name">Cost, Latency, Reliability</text>
+  <text x="562" y="193" class="detail">can it run and keep running</text>
+  <text x="748" y="175" class="num" text-anchor="end" style="fill:#fbbf24">06</text>
+
+  <rect x="548" y="220" width="212" height="56" rx="8" fill="#101728" stroke="#78350f"/>
+  <rect x="548" y="220" width="3" height="56" rx="1.5" fill="#fbbf24"/>
+  <text x="562" y="243" class="name">Rollout and Improvement</text>
+  <text x="562" y="261" class="detail">how it gets better every week</text>
+  <text x="748" y="243" class="num" text-anchor="end" style="fill:#fbbf24">07</text>
+
+  <rect x="548" y="288" width="212" height="56" rx="8" fill="#101728" stroke="#78350f"/>
+  <rect x="548" y="288" width="3" height="56" rx="1.5" fill="#fbbf24"/>
+  <text x="562" y="311" class="name">Research on the Open Web</text>
+  <text x="562" y="329" class="detail">when the corpus fights back</text>
+  <text x="748" y="311" class="num" text-anchor="end" style="fill:#fbbf24">08</text>
+
+  <text x="548" y="368" class="detail">5 pages per module.</text>
+
+  <!-- band -->
+  <rect x="28" y="400" width="744" height="56" rx="9" fill="#0f1b2e" stroke="#818cf8" class="pulse"/>
+  <text x="46" y="422" class="head">ONE SYSTEM, NOT EIGHT TOPICS</text>
+  <text x="46" y="442" class="band">Each module produces the evidence the next one needs. Skip one and the loop runs on opinions.</text>
+</svg>
