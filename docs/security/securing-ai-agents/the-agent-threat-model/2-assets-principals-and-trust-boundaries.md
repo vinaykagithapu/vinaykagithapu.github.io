@@ -165,4 +165,4 @@ That table is the seed of the requirements you will write in page 5.
 - [ ] Secrets enter context only as handles.
 - [ ] The audit trail is treated as a protected asset.
 
-Next: [map every way in, and everything an entry can reach](/docs/devsecops/securing-ai-agents/the-agent-threat-model/the-attack-surface-map).
+Next: [map every way in, and everything an entry can reach](/docs/security/securing-ai-agents/the-agent-threat-model/the-attack-surface-map).
