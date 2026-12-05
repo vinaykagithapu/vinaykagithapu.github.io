@@ -1,1 +1,0 @@
-"use strict";(globalThis.webpackChunkvinay_portfolio=globalThis.webpackChunkvinay_portfolio||[]).push([[5041],{95041(e,i,o){o.d(i,{createEventModelingServices:()=>a.g});var a=o(76737);o(51400)}}]);

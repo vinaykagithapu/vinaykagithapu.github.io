@@ -1,1 +1,0 @@
-"use strict";(globalThis.webpackChunkvinay_portfolio=globalThis.webpackChunkvinay_portfolio||[]).push([[4229],{64229(i,a,e){e.d(a,{createCynefinServices:()=>o.t});var o=e(63486);e(51400)}}]);

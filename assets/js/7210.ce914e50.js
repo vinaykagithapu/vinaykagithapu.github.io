@@ -1,1 +1,0 @@
-"use strict";(globalThis.webpackChunkvinay_portfolio=globalThis.webpackChunkvinay_portfolio||[]).push([[7210],{17210(a,i,o){o.d(i,{createRadarServices:()=>e.f});var e=o(97899);o(51400)}}]);
