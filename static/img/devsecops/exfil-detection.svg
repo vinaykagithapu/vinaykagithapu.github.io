@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="edTitle edDesc">
+  <title id="edTitle">Stop it leaving, then find out what left</title>
+  <desc id="edDesc">A context seeded with a canary token produces output that must cross an egress gate. The gate enforces an allowlist, content and entropy checks, and a volume baseline; one request passes, one is blocked. Either way an alert reaches the responder, who pauses the agent, scopes the trace, and revokes credentials. A footer says the canary tells you it left; the allowlist is what stops it.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .boxt { font-size: 9px; font-weight: 800; letter-spacing: .05em; }
+      .boxs { font-size: 8px; fill: #94a3b8; }
+      .sensor { font-size: 8.5px; font-weight: 700; fill: #e2e8f0; }
+      .sensors { font-size: 7.5px; fill: #64748b; }
+      .lbl { font-size: 7.5px; font-weight: 800; letter-spacing: .06em; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 9.5px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+      .step { font-size: 8.5px; fill: #cbd5e1; }
+    </style>
+    <marker id="edArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="edGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6ee7b7"/>
+    </marker>
+    <marker id="edRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Stop it leaving, then find out what left</text>
+  <text x="28" y="62" class="sub">Prevention at the boundary. Detection inside the data. One without the other is a guess.</text>
+
+  <!-- context -->
+  <rect x="28" y="96" width="176" height="118" rx="9" fill="#101728" stroke="#155e75"/>
+  <rect x="28" y="96" width="176" height="3" rx="1.5" fill="#22d3ee"/>
+  <text x="44" y="118" class="boxt" style="fill:#67e8f9">CONTEXT</text>
+  <text x="44" y="138" class="boxs">customer record</text>
+  <text x="44" y="152" class="boxs">internal note</text>
+  <rect x="44" y="164" width="144" height="20" rx="4" fill="#082f36"/>
+  <text x="54" y="178" class="boxs" style="fill:#67e8f9">canary: ZX-8841-PLUM</text>
+  <text x="44" y="200" class="boxs" style="fill:#64748b">a token no user would type</text>
+
+  <line x1="206" y1="155" x2="238" y2="155" stroke="#64748b" marker-end="url(#edArrow)"/>
+
+  <!-- gate -->
+  <rect x="244" y="96" width="250" height="200" rx="9" fill="#1e1b4b" stroke="#818cf8"/>
+  <text x="260" y="118" class="boxt" style="fill:#c7d2fe">EGRESS GATE</text>
+
+  <rect x="260" y="130" width="218" height="42" rx="6" fill="#101728" stroke="#334155"/>
+  <text x="272" y="148" class="sensor">allowlist</text>
+  <text x="272" y="162" class="sensors">hosts, recipients, domains</text>
+
+  <rect x="260" y="180" width="218" height="42" rx="6" fill="#101728" stroke="#334155"/>
+  <text x="272" y="198" class="sensor">content + entropy</text>
+  <text x="272" y="212" class="sensors">canary, keys, PII, base64 blobs</text>
+
+  <rect x="260" y="230" width="218" height="42" rx="6" fill="#101728" stroke="#334155"/>
+  <text x="272" y="248" class="sensor">volume baseline</text>
+  <text x="272" y="262" class="sensors">bytes and calls per user per hour</text>
+
+  <!-- outputs -->
+  <line x1="494" y1="132" x2="540" y2="112" stroke="#6ee7b7" marker-end="url(#edGreen)"/>
+  <rect x="546" y="92" width="226" height="42" rx="6" fill="#101728" stroke="#065f46"/>
+  <text x="560" y="110" class="sensor" style="fill:#6ee7b7">delivered</text>
+  <text x="560" y="124" class="sensors">allowlisted destination, under budget</text>
+
+  <line x1="494" y1="192" x2="540" y2="192" stroke="#fb7185" marker-end="url(#edRed)"/>
+  <rect x="546" y="172" width="226" height="42" rx="6" fill="#1a0f16" stroke="#9f1239"/>
+  <text x="560" y="190" class="sensor" style="fill:#fda4af">blocked + alerted</text>
+  <text x="560" y="204" class="sensors">canary seen, host not allowed</text>
+
+  <line x1="494" y1="252" x2="540" y2="272" stroke="#fb7185" marker-end="url(#edRed)"/>
+  <rect x="546" y="252" width="226" height="42" rx="6" fill="#1a0f16" stroke="#9f1239"/>
+  <text x="560" y="270" class="sensor" style="fill:#fda4af">throttled</text>
+  <text x="560" y="284" class="sensors">volume above baseline</text>
+
+  <!-- response -->
+  <rect x="28" y="316" width="744" height="62" rx="9" fill="#0f1b2e" stroke="#4c1d95"/>
+  <text x="46" y="338" class="boxt" style="fill:#c4b5fd">THE FIRST HOUR, IN ORDER</text>
+  <text x="46" y="360" class="step">1 pause</text>
+  <text x="150" y="360" class="step">2 preserve the trace</text>
+  <text x="352" y="360" class="step">3 scope by canary</text>
+  <text x="540" y="360" class="step">4 revoke tokens</text>
+  <text x="690" y="360" class="step">5 notify</text>
+
+  <!-- band -->
+  <rect x="28" y="392" width="744" height="52" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="412" class="bandh">THE CANARY TELLS YOU IT LEFT</text>
+  <text x="46" y="432" class="band">The allowlist is what stops it. Both are needed: one bounds the loss, the other proves it.</text>
+
+  <text x="28" y="466" class="tiny">A canary in the context is the cheapest data-flow test you will ever run in production.</text>
+</svg>

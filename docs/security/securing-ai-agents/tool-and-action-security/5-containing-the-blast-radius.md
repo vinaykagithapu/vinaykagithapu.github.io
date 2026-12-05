@@ -161,4 +161,4 @@ That is containment. It is not as satisfying as a perfect classifier, and it is 
 - [ ] The runbook is rehearsed and includes preservation before revocation.
 - [ ] Incidents close with a regression fixture.
 
-Next module: **Data Protection and Exfiltration** — what the agent may read, where it may send it, and how tenant boundaries survive retrieval, memory, and rendering.
+Next: [look at what the agent can see, and where that knowledge can go](/docs/security/securing-ai-agents/data-protection-and-exfiltration/what-the-agent-can-see).

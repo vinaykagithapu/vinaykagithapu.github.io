@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="caTitle caDesc">
+  <title id="caTitle">Everything in the window can leave</title>
+  <desc id="caDesc">The context window is one flat token stream built from five sources: system policy, the user's turn, retrieved documents, tool output, and memory. Each source carries a different classification, from internal policy to personal records to external pages. Once assembled, every source is equally available to every output channel. A footer says the prompt is not the boundary; the index is.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .winh { font-size: 9.5px; font-weight: 800; letter-spacing: .09em; fill: #a5b4fc; }
+      .name { font-size: 10px; font-weight: 700; fill: #e2e8f0; }
+      .ex { font-size: 8.5px; fill: #94a3b8; }
+      .tag { font-size: 7.5px; font-weight: 800; letter-spacing: .06em; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 10px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+      .col { font-size: 7.5px; font-weight: 800; letter-spacing: .08em; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Everything in the window can leave</text>
+  <text x="28" y="62" class="sub">The context is one flat token stream. After assembly, every source is equally available to every exit.</text>
+
+  <rect x="28" y="84" width="744" height="252" rx="10" fill="#101728" stroke="#4c1d95"/>
+  <text x="46" y="106" class="winh">THE CONTEXT WINDOW</text>
+  <text x="752" y="106" class="col" text-anchor="end">ONE TOKEN STREAM</text>
+
+  <!-- column heads -->
+  <text x="46" y="128" class="col">SOURCE</text>
+  <text x="300" y="128" class="col">WHAT IT ADDS</text>
+  <text x="600" y="128" class="col">CLASSIFICATION</text>
+
+  <!-- row 1 -->
+  <line x1="46" y1="138" x2="754" y2="138" stroke="#1e293b"/>
+  <text x="46" y="160" class="name" style="fill:#c4b5fd">system policy</text>
+  <text x="300" y="160" class="ex">role, limits, refusal rules</text>
+  <rect x="600" y="148" width="150" height="18" rx="4" fill="#1e1b4b"/>
+  <text x="610" y="161" class="tag" style="fill:#a5b4fc">INTERNAL</text>
+
+  <!-- row 2 -->
+  <line x1="46" y1="176" x2="754" y2="176" stroke="#1e293b"/>
+  <text x="46" y="198" class="name" style="fill:#67e8f9">the user's turn</text>
+  <text x="300" y="198" class="ex">the request and its parameters</text>
+  <rect x="600" y="186" width="150" height="18" rx="4" fill="#082f36"/>
+  <text x="610" y="199" class="tag" style="fill:#67e8f9">PERSONAL</text>
+
+  <!-- row 3 -->
+  <line x1="46" y1="214" x2="754" y2="214" stroke="#1e293b"/>
+  <text x="46" y="236" class="name" style="fill:#fbbf24">retrieved documents</text>
+  <text x="300" y="236" class="ex">pages, tickets, PDFs, wikis</text>
+  <rect x="600" y="224" width="150" height="18" rx="4" fill="#3b1d09"/>
+  <text x="610" y="237" class="tag" style="fill:#fbbf24">EXTERNAL · VARIES</text>
+
+  <!-- row 4 -->
+  <line x1="46" y1="252" x2="754" y2="252" stroke="#1e293b"/>
+  <text x="46" y="274" class="name" style="fill:#6ee7b7">tool output</text>
+  <text x="300" y="274" class="ex">order records, CRM notes, balances</text>
+  <rect x="600" y="262" width="150" height="18" rx="4" fill="#064e3b"/>
+  <text x="610" y="275" class="tag" style="fill:#6ee7b7">PERSONAL</text>
+
+  <!-- row 5 -->
+  <line x1="46" y1="290" x2="754" y2="290" stroke="#1e293b"/>
+  <text x="46" y="312" class="name" style="fill:#fda4af">memory</text>
+  <text x="300" y="312" class="ex">prior sessions, summaries, preferences</text>
+  <rect x="600" y="300" width="150" height="18" rx="4" fill="#3f1d2e"/>
+  <text x="610" y="313" class="tag" style="fill:#fda4af">PERSONAL · STALE</text>
+
+  <!-- band -->
+  <rect x="28" y="352" width="744" height="80" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="374" class="bandh">ASSEMBLY IS THE CONTROL POINT</text>
+  <text x="46" y="394" class="band">Whatever you put in the window is available to the answer, the tool call, the trace, and the log.</text>
+  <text x="46" y="412" class="band" style="fill:#94a3b8">Retrieve what this task needs, for this user, now — and nothing else.</text>
+
+  <text x="28" y="462" class="tiny">The prompt is not the boundary. The index and the ACL behind it are.</text>
+</svg>
