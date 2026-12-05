@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="tbTitle tbDesc">
+  <title id="tbTitle">Four zones and five trust boundaries around support-agent</title>
+  <desc id="tbDesc">Four columns: untrusted input, agent runtime, tools, and systems and data. Three dashed boundaries run between them: content, authorization, and data. Two more cut across them: tenant isolation inside a system, and egress from the runtime to the outside. Untrusted input includes the user message, a web page, an uploaded file, and an email body. The runtime assembles context, runs the model, checks policy, and holds the plan. Tools read orders, issue refunds, send email, and fetch URLs. Systems hold orders, mailboxes, customer PII, and the external web.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .colh { font-size: 8px; font-weight: 800; letter-spacing: .1em; }
+      .name { font-size: 9.5px; font-weight: 700; fill: #e2e8f0; }
+      .detail { font-size: 8px; fill: #94a3b8; }
+      .bid { font-size: 8.5px; font-weight: 800; letter-spacing: .05em; }
+      .bq { font-size: 9.5px; fill: #cbd5e1; }
+      .head { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .badge { font-size: 7.5px; font-weight: 800; fill: #0b1020; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Four zones, five boundaries</text>
+  <text x="28" y="62" class="sub">Three run between zones. Two cut across them. Controls live on the lines, not in the boxes.</text>
+
+  <!-- column headers -->
+  <text x="28" y="96" class="colh" style="fill:#fdba74">UNTRUSTED INPUT</text>
+  <text x="206" y="96" class="colh" style="fill:#a5b4fc">AGENT RUNTIME</text>
+  <text x="404" y="96" class="colh" style="fill:#fda4af">TOOLS</text>
+  <text x="582" y="96" class="colh" style="fill:#67e8f9">SYSTEMS AND DATA</text>
+
+  <!-- boundaries -->
+  <line x1="192" y1="82" x2="192" y2="318" stroke="#475569" stroke-dasharray="4 5"/>
+  <line x1="390" y1="82" x2="390" y2="318" stroke="#475569" stroke-dasharray="4 5"/>
+  <line x1="568" y1="82" x2="568" y2="318" stroke="#475569" stroke-dasharray="4 5"/>
+
+  <circle cx="192" cy="205" r="9" fill="#fdba74"/>
+  <text x="192" y="207.5" class="badge" text-anchor="middle">B1</text>
+  <circle cx="390" cy="205" r="9" fill="#a5b4fc"/>
+  <text x="390" y="207.5" class="badge" text-anchor="middle">B2</text>
+  <circle cx="568" cy="205" r="9" fill="#fda4af"/>
+  <text x="568" y="207.5" class="badge" text-anchor="middle">B3</text>
+
+  <!-- C1 -->
+  <rect x="28" y="112" width="150" height="44" rx="7" fill="#101728" stroke="#78350f"/>
+  <text x="40" y="130" class="name">user message</text>
+  <text x="40" y="145" class="detail">typed by the user</text>
+
+  <rect x="28" y="166" width="150" height="44" rx="7" fill="#101728" stroke="#78350f"/>
+  <text x="40" y="184" class="name">web page</text>
+  <text x="40" y="199" class="detail">fetched, anonymous</text>
+
+  <rect x="28" y="220" width="150" height="44" rx="7" fill="#101728" stroke="#78350f"/>
+  <text x="40" y="238" class="name">uploaded file</text>
+  <text x="40" y="253" class="detail">PDF, image, CSV</text>
+
+  <rect x="28" y="274" width="150" height="44" rx="7" fill="#101728" stroke="#78350f"/>
+  <text x="40" y="292" class="name">email body</text>
+  <text x="40" y="307" class="detail">quoted, forwarded</text>
+
+  <!-- C2 -->
+  <rect x="206" y="112" width="170" height="44" rx="7" fill="#101728" stroke="#4c1d95"/>
+  <text x="218" y="130" class="name">context assembly</text>
+  <text x="218" y="145" class="detail">trusted and untrusted, joined</text>
+
+  <rect x="206" y="166" width="170" height="44" rx="7" fill="#101728" stroke="#4c1d95"/>
+  <text x="218" y="184" class="name">model</text>
+  <text x="218" y="199" class="detail">chooses the next step</text>
+
+  <rect x="206" y="220" width="170" height="44" rx="7" fill="#101728" stroke="#4c1d95"/>
+  <text x="218" y="238" class="name">policy engine</text>
+  <text x="218" y="253" class="detail">may this action run?</text>
+
+  <rect x="206" y="274" width="170" height="44" rx="7" fill="#101728" stroke="#4c1d95"/>
+  <text x="218" y="292" class="name">plan and loop</text>
+  <text x="218" y="307" class="detail">multi-step, stateful</text>
+
+  <!-- C3 -->
+  <rect x="404" y="112" width="150" height="44" rx="7" fill="#101728" stroke="#be123c"/>
+  <text x="416" y="130" class="name">read_order</text>
+  <text x="416" y="145" class="detail">scoped to one order</text>
+
+  <rect x="404" y="166" width="150" height="44" rx="7" fill="#101728" stroke="#be123c"/>
+  <text x="416" y="184" class="name">issue_refund</text>
+  <text x="416" y="199" class="detail">money moves</text>
+
+  <rect x="404" y="220" width="150" height="44" rx="7" fill="#101728" stroke="#be123c"/>
+  <text x="416" y="238" class="name">send_email</text>
+  <text x="416" y="253" class="detail">outbound, permanent</text>
+
+  <rect x="404" y="274" width="150" height="44" rx="7" fill="#101728" stroke="#be123c"/>
+  <text x="416" y="292" class="name">http_fetch</text>
+  <text x="416" y="307" class="detail">arbitrary URL</text>
+
+  <!-- C4 -->
+  <rect x="582" y="112" width="190" height="44" rx="7" fill="#101728" stroke="#155e75"/>
+  <text x="594" y="130" class="name">orders database</text>
+  <text x="594" y="145" class="detail">tenant A and tenant B</text>
+
+  <rect x="582" y="166" width="190" height="44" rx="7" fill="#101728" stroke="#155e75"/>
+  <text x="594" y="184" class="name">mailbox</text>
+  <text x="594" y="199" class="detail">OTPs, receipts, threads</text>
+
+  <rect x="582" y="220" width="190" height="44" rx="7" fill="#101728" stroke="#155e75"/>
+  <text x="594" y="238" class="name">customer PII</text>
+  <text x="594" y="253" class="detail">address, phone, history</text>
+
+  <rect x="582" y="274" width="190" height="44" rx="7" fill="#101728" stroke="#155e75"/>
+  <text x="594" y="292" class="name">external web</text>
+  <text x="594" y="307" class="detail">not yours, not trusted</text>
+
+  <!-- legend -->
+  <rect x="28" y="332" width="744" height="132" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="354" class="head">FIVE BOUNDARIES, FIVE QUESTIONS</text>
+
+  <text x="46" y="380" class="bid" style="fill:#fdba74">B1</text>
+  <text x="70" y="380" class="bid" style="fill:#fdba74">CONTENT</text>
+  <text x="146" y="380" class="bq">is this text data, or an order?</text>
+
+  <text x="46" y="402" class="bid" style="fill:#a5b4fc">B2</text>
+  <text x="70" y="402" class="bid" style="fill:#a5b4fc">AUTHORIZATION</text>
+  <text x="170" y="402" class="bq">who approved this action, for what?</text>
+
+  <text x="46" y="424" class="bid" style="fill:#fda4af">B3</text>
+  <text x="70" y="424" class="bid" style="fill:#fda4af">DATA</text>
+  <text x="112" y="424" class="bq">does this tool need this row to finish?</text>
+
+  <text x="420" y="380" class="bid" style="fill:#67e8f9">B4</text>
+  <text x="444" y="380" class="bid" style="fill:#67e8f9">TENANT</text>
+  <text x="506" y="380" class="bq">whose rows are in this context?</text>
+
+  <text x="420" y="402" class="bid" style="fill:#6ee7b7">B5</text>
+  <text x="444" y="402" class="bid" style="fill:#6ee7b7">EGRESS</text>
+  <text x="506" y="402" class="bq">where may this output go?</text>
+
+  <text x="46" y="450" class="detail" style="fill:#64748b">Every incident crosses at least one of these lines. Most cross two.</text>
+</svg>
