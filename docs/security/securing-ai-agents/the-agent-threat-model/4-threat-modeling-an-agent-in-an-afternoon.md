@@ -161,4 +161,4 @@ Use it at the end and ask, "which letter has no row?" Do not start here; it will
 - [ ] Each boundary has an owner.
 - [ ] A rerun trigger is scheduled.
 
-Next: [turn the model into requirements that can fail a build](/docs/devsecops/securing-ai-agents/the-agent-threat-model/writing-the-security-requirements).
+Next: [turn the model into requirements that can fail a build](/docs/security/securing-ai-agents/the-agent-threat-model/writing-the-security-requirements).

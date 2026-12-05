@@ -124,4 +124,4 @@ The rest of the track takes one boundary at a time and builds the control for it
 - [ ] Composition risk is reviewed, not just per-tool risk.
 - [ ] The test oracle asserts forbidden actions.
 
-Next: [name what you are protecting, and from whom](/docs/devsecops/securing-ai-agents/the-agent-threat-model/assets-principals-and-trust-boundaries).
+Next: [name what you are protecting, and from whom](/docs/security/securing-ai-agents/the-agent-threat-model/assets-principals-and-trust-boundaries).

@@ -168,4 +168,4 @@ The entry points are architectural. So are the fixes.
 - [ ] Direct and indirect injection have separate controls.
 - [ ] No prompt-only mitigation is counted as a boundary.
 
-Next: [run the whole model in one working session](/docs/devsecops/securing-ai-agents/the-agent-threat-model/threat-modeling-an-agent-in-an-afternoon).
+Next: [run the whole model in one working session](/docs/security/securing-ai-agents/the-agent-threat-model/threat-modeling-an-agent-in-an-afternoon).
