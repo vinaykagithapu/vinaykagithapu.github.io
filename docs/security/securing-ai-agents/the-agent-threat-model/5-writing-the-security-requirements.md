@@ -197,4 +197,4 @@ A requirement that survives all seven is a control. Anything less is documentati
 - [ ] Framework categories are mapped after, not before.
 - [ ] The CI job is required, not advisory.
 
-Next module: **Prompt Injection and the Instruction Hierarchy** — direct and indirect payloads, why filtering text cannot solve it, and the design changes that actually raise the cost of an attack.
+Next: [start the next module — what prompt injection actually is](/docs/security/securing-ai-agents/prompt-injection-and-instruction-hierarchy/what-prompt-injection-actually-is).

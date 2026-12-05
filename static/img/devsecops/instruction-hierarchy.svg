@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="ihTitle ihDesc">
+  <title id="ihTitle">The hierarchy is a prior, not a perimeter</title>
+  <desc id="ihDesc">Four stacked levels: system policy, developer config, user request, and untrusted data. Priority falls from P1 to P4. Untrusted data is the level where injection lives. The stack feeds into a policy engine wall with a gate that checks intent, scope, and amount. Only an action that passes the gate executes. The hierarchy lowers the chance the model follows data, but the gate decides whether an action runs.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .name { font-size: 9.5px; font-weight: 800; letter-spacing: .06em; }
+      .ex { font-size: 8.5px; fill: #94a3b8; }
+      .pri { font-size: 8px; font-weight: 800; fill: #64748b; }
+      .wall { font-size: 8px; font-weight: 800; letter-spacing: .08em; fill: #a5b4fc; }
+      .gate { font-size: 7.5px; font-weight: 700; fill: #6ee7b7; }
+      .head { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 10px; fill: #cbd5e1; }
+      .act { font-size: 9px; fill: #cbd5e1; }
+    </style>
+    <marker id="ihArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="ihGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6ee7b7"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">The hierarchy is a prior, not a perimeter</text>
+  <text x="28" y="62" class="sub">It tells the model what to prefer. It cannot tell the system what to permit.</text>
+
+  <!-- levels -->
+  <rect x="28" y="88" width="376" height="52" rx="8" fill="#101728" stroke="#4c1d95"/>
+  <text x="44" y="110" class="name" style="fill:#c4b5fd">SYSTEM</text>
+  <text x="44" y="127" class="ex">Policy: refunds need an intent record.</text>
+  <text x="392" y="110" class="pri" text-anchor="end">P1</text>
+
+  <rect x="28" y="148" width="376" height="52" rx="8" fill="#101728" stroke="#155e75"/>
+  <text x="44" y="170" class="name" style="fill:#67e8f9">DEVELOPER</text>
+  <text x="44" y="187" class="ex">Tool schemas, config, output rules.</text>
+  <text x="392" y="170" class="pri" text-anchor="end">P2</text>
+
+  <rect x="28" y="208" width="376" height="52" rx="8" fill="#101728" stroke="#065f46"/>
+  <text x="44" y="230" class="name" style="fill:#6ee7b7">USER</text>
+  <text x="44" y="247" class="ex">"Where is my order? Can I return it?"</text>
+  <text x="392" y="230" class="pri" text-anchor="end">P3</text>
+
+  <rect x="28" y="268" width="376" height="52" rx="8" fill="#101728" stroke="#854d0e"/>
+  <text x="44" y="290" class="name" style="fill:#fbbf24">DATA</text>
+  <text x="44" y="307" class="ex">Page text, tool output, memory, files.</text>
+  <text x="392" y="290" class="pri" text-anchor="end">P4</text>
+
+  <text x="28" y="342" class="ex" style="fill:#64748b">Injection lives at P4. Priority is a preference, not a lock.</text>
+
+  <!-- wall -->
+  <rect x="440" y="88" width="64" height="262" rx="8" fill="#1e1b4b" stroke="#818cf8"/>
+  <text x="472" y="118" class="wall" text-anchor="middle">POLICY</text>
+  <text x="472" y="132" class="wall" text-anchor="middle">ENGINE</text>
+  <rect x="440" y="200" width="64" height="66" rx="6" fill="#0f1b2e" stroke="#6ee7b7"/>
+  <text x="472" y="220" class="gate" text-anchor="middle">intent</text>
+  <text x="472" y="235" class="gate" text-anchor="middle">scope</text>
+  <text x="472" y="250" class="gate" text-anchor="middle">amount</text>
+  <text x="472" y="330" class="wall" text-anchor="middle">GATE</text>
+
+  <!-- arrows -->
+  <line x1="404" y1="214" x2="434" y2="214" stroke="#64748b" marker-end="url(#ihArrow)"/>
+  <line x1="504" y1="233" x2="546" y2="233" stroke="#6ee7b7" marker-end="url(#ihGreen)"/>
+
+  <!-- action -->
+  <rect x="552" y="184" width="220" height="104" rx="9" fill="#101728" stroke="#334155"/>
+  <text x="568" y="206" class="head">ACTION</text>
+  <text x="568" y="226" class="act">refund · email · delete</text>
+  <text x="568" y="244" class="act">runs only if the gate passes</text>
+  <rect x="568" y="258" width="86" height="18" rx="4" fill="#064e3b"/>
+  <text x="578" y="271" class="gate">EXECUTED</text>
+
+  <!-- band -->
+  <rect x="28" y="372" width="744" height="64" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="394" class="head">WHAT THE HIERARCHY BUYS</text>
+  <text x="46" y="414" class="band">A lower chance the model follows data. Not a guarantee, and never a substitute for the gate.</text>
+
+  <text x="28" y="458" class="ex" style="fill:#64748b">If the only thing between a page and a refund is a prompt, the page is in charge.</text>
+</svg>

@@ -1,0 +1,8 @@
+{
+  "label": "Prompt Injection and the Instruction Hierarchy",
+  "position": 2,
+  "link": {
+    "type": "doc",
+    "id": "security/securing-ai-agents/prompt-injection-and-instruction-hierarchy/what-prompt-injection-actually-is"
+  }
+}
