@@ -33,7 +33,7 @@ At no hop did anyone make an obviously wrong decision. The failure is that **no 
 
 ## Why the label improves
 
-Three everyday patterns do the laundering, and each looks reasonable in isolation.
+Five everyday patterns do the laundering, and each looks reasonable in isolation.
 
 | Pattern | What it says | What it loses |
 |---|---|---|

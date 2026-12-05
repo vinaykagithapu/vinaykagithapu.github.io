@@ -66,7 +66,7 @@ The practical formulation: **hierarchy constrains the model's preferences; the g
 
 ## Structuring the prompt so the hierarchy is visible
 
-The model cannot respect a boundary it cannot see. Two things make the boundary legible.
+The model cannot respect a boundary it cannot see. Three things make the boundary legible and enforceable.
 
 **Label the channels, in the structure.** Not just prose ("the following is untrusted") but a consistent, machine-generated frame around each span:
 
