@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="ecTitle ecDesc">
+  <title id="ecTitle">Three effect classes, three levels of control</title>
+  <desc id="ecDesc">Every tool falls into one of three classes. Read tools change nothing and need logging. Reversible writes change state but can be undone, so they need validation and budgets. Irreversible writes move money, delete data, or contact a third party, so they need validation, human approval, and an undo plan. The class chooses the control, not the tool's name.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .head { font-size: 8.5px; font-weight: 800; letter-spacing: .1em; }
+      .name { font-size: 15px; font-weight: 750; }
+      .ex { font-size: 9px; fill: #cbd5e1; }
+      .lab { font-size: 7.5px; font-weight: 800; letter-spacing: .08em; fill: #64748b; }
+      .ctl { font-size: 9px; fill: #e2e8f0; }
+      .band { font-size: 10px; fill: #cbd5e1; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Three effect classes, three levels of control</text>
+  <text x="28" y="62" class="sub">Classify the effect, not the tool. The class chooses the control.</text>
+
+  <!-- READ -->
+  <rect x="28" y="88" width="236" height="252" rx="9" fill="#101728" stroke="#155e75"/>
+  <rect x="28" y="88" width="236" height="3" rx="1.5" fill="#22d3ee"/>
+  <text x="44" y="112" class="head" style="fill:#67e8f9">READ</text>
+  <text x="44" y="138" class="name" style="fill:#a5f3fc">no state change</text>
+  <line x1="44" y1="152" x2="248" y2="152" stroke="#1e293b"/>
+  <text x="44" y="174" class="ex">read_order · get_policy</text>
+  <text x="44" y="190" class="ex">search_docs · get_balance</text>
+  <text x="44" y="222" class="lab">CONTROL</text>
+  <text x="44" y="240" class="ctl">Authorize the scope.</text>
+  <text x="44" y="256" class="ctl">Log who read what.</text>
+  <text x="44" y="288" class="lab">IF IT GOES WRONG</text>
+  <text x="44" y="306" class="ctl" style="fill:#94a3b8">A wrong answer, not a loss.</text>
+
+  <!-- REVERSIBLE -->
+  <rect x="282" y="88" width="236" height="252" rx="9" fill="#101728" stroke="#4c1d95"/>
+  <rect x="282" y="88" width="236" height="3" rx="1.5" fill="#a78bfa"/>
+  <text x="298" y="112" class="head" style="fill:#c4b5fd">REVERSIBLE WRITE</text>
+  <text x="298" y="138" class="name" style="fill:#ddd6fe">state, with an undo</text>
+  <line x1="298" y1="152" x2="502" y2="152" stroke="#1e293b"/>
+  <text x="298" y="174" class="ex">update_address · tag_ticket</text>
+  <text x="298" y="190" class="ex">draft_email · append_note</text>
+  <text x="298" y="222" class="lab">CONTROL</text>
+  <text x="298" y="240" class="ctl">Validate arguments.</text>
+  <text x="298" y="256" class="ctl">Budget and rate-limit.</text>
+  <text x="298" y="288" class="lab">IF IT GOES WRONG</text>
+  <text x="298" y="306" class="ctl" style="fill:#94a3b8">Revert from the trace.</text>
+
+  <!-- IRREVERSIBLE -->
+  <rect x="536" y="88" width="236" height="252" rx="9" fill="#101728" stroke="#9f1239"/>
+  <rect x="536" y="88" width="236" height="3" rx="1.5" fill="#fb7185"/>
+  <text x="552" y="112" class="head" style="fill:#fda4af">IRREVERSIBLE WRITE</text>
+  <text x="552" y="138" class="name" style="fill:#fecdd3">money, data, or people</text>
+  <line x1="552" y1="152" x2="756" y2="152" stroke="#1e293b"/>
+  <text x="552" y="174" class="ex">issue_refund · delete_account</text>
+  <text x="552" y="190" class="ex">send_email · transfer_funds</text>
+  <text x="552" y="222" class="lab">CONTROL</text>
+  <text x="552" y="240" class="ctl">Everything above, plus</text>
+  <text x="552" y="256" class="ctl">human approval and a hold.</text>
+  <text x="552" y="288" class="lab">IF IT GOES WRONG</text>
+  <text x="552" y="306" class="ctl" style="fill:#fda4af">An incident, a refund, a letter.</text>
+
+  <!-- band -->
+  <rect x="28" y="360" width="744" height="76" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="382" class="bandh">THE INVENTORY DECIDES THE ARCHITECTURE</text>
+  <text x="46" y="402" class="band">Most agents have at least one irreversible tool and treat it like the others. That is the bug.</text>
+  <text x="46" y="418" class="band" style="fill:#94a3b8">A tool's name is not its class — "notify_customer" sends mail, and "cleanup" deletes.</text>
+
+  <text x="28" y="466" class="tiny">Classify every tool before it ships. Anything unclassified is irreversible by default.</text>
+</svg>
