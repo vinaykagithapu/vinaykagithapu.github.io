@@ -1,0 +1,8 @@
+{
+  "label": "The Agent Threat Model",
+  "position": 1,
+  "link": {
+    "type": "doc",
+    "id": "devsecops/securing-ai-agents/the-agent-threat-model/what-changes-when-software-has-agency"
+  }
+}
