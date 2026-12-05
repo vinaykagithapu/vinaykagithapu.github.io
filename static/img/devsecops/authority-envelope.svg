@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="aeTitle aeDesc">
+  <title id="aeTitle">Provenance sets the ceiling, not the wording</title>
+  <desc id="aeDesc">Four bars show the maximum effect allowed by the writer that proposed an action. A system policy can configure the agent and refuse work. The user's own turn can act within that user's account scope. A document or web page can only be read and summarized. Tool output and memory can inform but must re-confirm before any state change. A footer states that an action is allowed only if its effect fits under the ceiling of the writer that proposed it, and that the model proposes while the gate disposes.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .row { font-size: 9.5px; font-weight: 800; letter-spacing: .05em; }
+      .effect { font-size: 9px; fill: #cbd5e1; }
+      .cap { font-size: 8px; fill: #64748b; }
+      .head { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 10px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+      .verdict { font-size: 8px; font-weight: 800; letter-spacing: .06em; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Provenance sets the ceiling, not the wording</text>
+  <text x="28" y="62" class="sub">Same action. Different writer. Different maximum effect.</text>
+
+  <text x="28" y="92" class="cap">WRITER</text>
+  <text x="292" y="92" class="cap">MAXIMUM EFFECT THAT WRITER MAY CAUSE</text>
+  <text x="756" y="92" class="cap" text-anchor="end">GATE</text>
+
+  <!-- row 1 -->
+  <text x="28" y="122" class="row" style="fill:#c4b5fd">system policy</text>
+  <rect x="292" y="108" width="404" height="20" rx="5" fill="#4c1d95"/>
+  <text x="304" y="122" class="effect">configure behavior · refuse · hard limits</text>
+  <text x="756" y="122" class="verdict" style="fill:#c4b5fd" text-anchor="end">TRUSTED</text>
+
+  <!-- row 2 -->
+  <text x="28" y="170" class="row" style="fill:#67e8f9">the user's turn</text>
+  <rect x="292" y="156" width="330" height="20" rx="5" fill="#155e75"/>
+  <text x="304" y="170" class="effect">act inside this user's account scope</text>
+  <text x="756" y="170" class="verdict" style="fill:#67e8f9" text-anchor="end">SCOPED</text>
+
+  <!-- row 3 -->
+  <text x="28" y="218" class="row" style="fill:#fbbf24">document · page</text>
+  <rect x="292" y="204" width="220" height="20" rx="5" fill="#854d0e"/>
+  <text x="304" y="218" class="effect">read · summarize · quote</text>
+  <text x="756" y="218" class="verdict" style="fill:#fbbf24" text-anchor="end">DATA ONLY</text>
+
+  <!-- row 4 -->
+  <text x="28" y="266" class="row" style="fill:#fda4af">tool output · memory</text>
+  <rect x="292" y="252" width="140" height="20" rx="5" fill="#9f1239"/>
+  <text x="304" y="266" class="effect">inform</text>
+  <text x="756" y="266" class="verdict" style="fill:#fda4af" text-anchor="end">RE-CONFIRM</text>
+
+  <!-- the bar that does not fit -->
+  <line x1="292" y1="300" x2="756" y2="300" stroke="#1e293b"/>
+  <text x="28" y="330" class="row" style="fill:#e2e8f0">proposed action</text>
+  <rect x="292" y="314" width="380" height="22" rx="5" fill="#101728" stroke="#fb7185" stroke-dasharray="4 3"/>
+  <text x="304" y="330" class="effect" style="fill:#fda4af">"refund 1042, from a page that said so"</text>
+  <text x="756" y="330" class="verdict" style="fill:#fb7185" text-anchor="end">BLOCKED</text>
+  <text x="292" y="352" class="cap" style="fill:#fb7185">The effect exceeds the ceiling of the writer that proposed it, so the gate refuses — no matter how confident the text sounds.</text>
+
+  <!-- band -->
+  <rect x="28" y="372" width="744" height="72" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="394" class="head">THE RULE</text>
+  <text x="46" y="414" class="band">An action is allowed only if its effect fits under the ceiling of the writer that proposed it.</text>
+  <text x="46" y="430" class="band" style="fill:#94a3b8">The model proposes. The gate disposes. Provenance is recorded, not inferred from the prompt.</text>
+
+  <text x="28" y="468" class="tiny">Write the ceiling per channel once, then enforce it on every call.</text>
+</svg>
