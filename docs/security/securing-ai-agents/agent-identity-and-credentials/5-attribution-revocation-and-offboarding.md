@@ -163,4 +163,4 @@ The first two are the ones to fix first, because every other number depends on t
 - [ ] Users can see and revoke their connected agents.
 - [ ] Stale client registrations are reviewed and removed.
 
-Next module: **Guardrails and Human Oversight** — where deterministic filters, classifiers, and escalation actually belong once identity, data, and action controls are in place, and why a guardrail is a backstop rather than a boundary.
+Next: [decide what a filter can honestly claim, and what only a boundary can](/docs/security/securing-ai-agents/guardrails-and-human-oversight/what-a-guardrail-can-do).

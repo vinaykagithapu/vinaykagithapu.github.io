@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="glTitle glDesc">
+  <title id="glTitle">Guardrails are backstops, not boundaries</title>
+  <desc id="glDesc">A request path runs through seven stages: request, identity, authorization, model, output filter, human review, and user. Identity and authorization form the boundary: deterministic and fail-closed. The output filter and review form the backstop: probabilistic and damage-limiting. A footer says a boundary that fails open is not a boundary.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .node { font-size: 9.5px; font-weight: 700; fill: #e2e8f0; }
+      .cap { font-size: 7.5px; fill: #64748b; }
+      .brk { font-size: 8px; font-weight: 800; letter-spacing: .09em; }
+      .brks { font-size: 8px; fill: #94a3b8; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 9.5px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+    </style>
+    <marker id="glArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Guardrails are backstops, not boundaries</text>
+  <text x="28" y="62" class="sub">One lane decides; the other contains. Confusing them is how a filter becomes a security claim.</text>
+
+  <!-- pipeline -->
+  <rect x="28" y="118" width="96" height="64" rx="7" fill="#101728" stroke="#334155"/>
+  <text x="76" y="144" class="node" text-anchor="middle">request</text>
+  <text x="76" y="160" class="cap" text-anchor="middle">untrusted</text>
+
+  <rect x="136" y="118" width="96" height="64" rx="7" fill="#0e211b" stroke="#065f46"/>
+  <rect x="136" y="118" width="96" height="3" rx="1.5" fill="#6ee7b7"/>
+  <text x="184" y="144" class="node" text-anchor="middle" style="fill:#6ee7b7">identity</text>
+  <text x="184" y="160" class="cap" text-anchor="middle">who is asking</text>
+
+  <rect x="244" y="118" width="96" height="64" rx="7" fill="#0e211b" stroke="#065f46"/>
+  <rect x="244" y="118" width="96" height="3" rx="1.5" fill="#6ee7b7"/>
+  <text x="292" y="144" class="node" text-anchor="middle" style="fill:#6ee7b7">authorize</text>
+  <text x="292" y="160" class="cap" text-anchor="middle">may they, here</text>
+
+  <rect x="352" y="118" width="96" height="64" rx="7" fill="#171527" stroke="#4c1d95"/>
+  <text x="400" y="144" class="node" text-anchor="middle" style="fill:#c4b5fd">model</text>
+  <text x="400" y="160" class="cap" text-anchor="middle">proposes</text>
+
+  <rect x="460" y="118" width="96" height="64" rx="7" fill="#241a10" stroke="#92400e"/>
+  <rect x="460" y="118" width="96" height="3" rx="1.5" fill="#fbbf24"/>
+  <text x="508" y="144" class="node" text-anchor="middle" style="fill:#fbbf24">output filter</text>
+  <text x="508" y="160" class="cap" text-anchor="middle">shape, content</text>
+
+  <rect x="568" y="118" width="96" height="64" rx="7" fill="#241a10" stroke="#92400e"/>
+  <rect x="568" y="118" width="96" height="3" rx="1.5" fill="#fbbf24"/>
+  <text x="616" y="144" class="node" text-anchor="middle" style="fill:#fbbf24">review</text>
+  <text x="616" y="160" class="cap" text-anchor="middle">a human, maybe</text>
+
+  <rect x="676" y="118" width="96" height="64" rx="7" fill="#101728" stroke="#334155"/>
+  <text x="724" y="144" class="node" text-anchor="middle">user</text>
+  <text x="724" y="160" class="cap" text-anchor="middle">gets an answer</text>
+
+  <line x1="124" y1="150" x2="130" y2="150" stroke="#64748b" marker-end="url(#glArrow)"/>
+  <line x1="232" y1="150" x2="238" y2="150" stroke="#64748b" marker-end="url(#glArrow)"/>
+  <line x1="340" y1="150" x2="346" y2="150" stroke="#64748b" marker-end="url(#glArrow)"/>
+  <line x1="448" y1="150" x2="454" y2="150" stroke="#64748b" marker-end="url(#glArrow)"/>
+  <line x1="556" y1="150" x2="562" y2="150" stroke="#64748b" marker-end="url(#glArrow)"/>
+  <line x1="664" y1="150" x2="670" y2="150" stroke="#64748b" marker-end="url(#glArrow)"/>
+
+  <!-- brackets -->
+  <path d="M 136 196 L 136 204 L 340 204 L 340 196" fill="none" stroke="#6ee7b7"/>
+  <text x="238" y="220" class="brk" style="fill:#6ee7b7" text-anchor="middle">BOUNDARY</text>
+  <text x="238" y="234" class="brks" text-anchor="middle">deterministic · fails closed</text>
+
+  <path d="M 460 196 L 460 204 L 664 204 L 664 196" fill="none" stroke="#fbbf24"/>
+  <text x="562" y="220" class="brk" style="fill:#fbbf24" text-anchor="middle">BACKSTOP</text>
+  <text x="562" y="234" class="brks" text-anchor="middle">probabilistic · contains damage</text>
+
+  <!-- what each decides -->
+  <rect x="28" y="256" width="366" height="106" rx="9" fill="#0e211b" stroke="#065f46"/>
+  <text x="44" y="278" class="bandh" style="fill:#6ee7b7">THE BOUNDARY ANSWERS</text>
+  <text x="44" y="300" class="band">Is this a valid, unrevoked identity?</text>
+  <text x="44" y="318" class="band">May this subject do this action, on this object?</text>
+  <text x="44" y="336" class="band">Is the data inside the tenant and the task?</text>
+  <text x="44" y="352" class="band" style="fill:#64748b">No token, no call. Deny is the default.</text>
+
+  <rect x="406" y="256" width="366" height="106" rx="9" fill="#241a10" stroke="#92400e"/>
+  <text x="422" y="278" class="bandh" style="fill:#fbbf24">THE BACKSTOP ANSWERS</text>
+  <text x="422" y="300" class="band">Does this look like an injection, a leak, a scam?</text>
+  <text x="422" y="318" class="band">Is the output allowed to leave in this shape?</text>
+  <text x="422" y="336" class="band">Should a person look before it happens?</text>
+  <text x="422" y="352" class="band" style="fill:#64748b">Misses are expected. Plan for them.</text>
+
+  <!-- band -->
+  <rect x="28" y="378" width="744" height="52" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="398" class="bandh">THE TEST IS FAILURE BEHAVIOR</text>
+  <text x="46" y="418" class="band">A backstop that times out should deny, hold, or degrade — never "allow because it could not decide."</text>
+
+  <text x="28" y="456" class="tiny">If the only thing between a bad action and production is a classifier, you have a suggestion.</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="efTitle efDesc">
+  <title id="efTitle">Escalation is a fork, not a failure</title>
+  <desc id="efDesc">A risk and confidence decision routes a proposed action three ways: auto-allow when impact is low and confidence high, escalate when intent is ambiguous or impact is above threshold, and deny on a policy violation. The escalation path opens a reviewer console showing the action, the evidence, the blast radius, and the policy, with approve, modify, and reject, all recorded.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .boxh { font-size: 8px; font-weight: 800; letter-spacing: .08em; }
+      .item { font-size: 8.5px; fill: #cbd5e1; }
+      .sub2 { font-size: 7.5px; fill: #64748b; }
+      .btn { font-size: 7.5px; font-weight: 800; letter-spacing: .06em; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 9.5px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+    </style>
+    <marker id="efArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Escalation is a fork, not a failure</text>
+  <text x="28" y="62" class="sub">The system should know, in advance, which outcomes it may decide and which it may only propose.</text>
+
+  <!-- decision -->
+  <rect x="28" y="104" width="176" height="140" rx="9" fill="#171527" stroke="#4c1d95"/>
+  <rect x="28" y="104" width="176" height="3" rx="1.5" fill="#a78bfa"/>
+  <text x="44" y="126" class="boxh" style="fill:#c4b5fd">BEFORE THE ACTION</text>
+  <text x="44" y="148" class="item">How bad is the worst case?</text>
+  <text x="44" y="166" class="item">How sure is the agent?</text>
+  <text x="44" y="184" class="item">Is this pattern known?</text>
+  <text x="44" y="202" class="item">Does policy name it?</text>
+  <text x="44" y="228" class="sub2">three outcomes, chosen by rule</text>
+
+  <line x1="206" y1="132" x2="240" y2="112" stroke="#64748b" marker-end="url(#efArrow)"/>
+  <line x1="206" y1="176" x2="240" y2="176" stroke="#64748b" marker-end="url(#efArrow)"/>
+  <line x1="206" y1="220" x2="240" y2="240" stroke="#64748b" marker-end="url(#efArrow)"/>
+
+  <!-- allow -->
+  <rect x="248" y="88" width="524" height="56" rx="8" fill="#0e211b" stroke="#065f46"/>
+  <text x="264" y="108" class="boxh" style="fill:#6ee7b7">AUTO-ALLOW</text>
+  <text x="264" y="126" class="item">low impact · high confidence · inside policy · reversible</text>
+  <text x="600" y="126" class="sub2">still logged, still sampled</text>
+
+  <!-- escalate -->
+  <rect x="248" y="152" width="524" height="120" rx="8" fill="#241a10" stroke="#92400e"/>
+  <text x="264" y="172" class="boxh" style="fill:#fbbf24">ESCALATE — A PERSON DECIDES</text>
+  <text x="264" y="190" class="item">ambiguous intent · above threshold · new pattern · irreversible</text>
+  <text x="264" y="210" class="sub2">the reviewer sees a decision packet, not a chat log</text>
+  <rect x="264" y="220" width="150" height="38" rx="5" fill="#101728" stroke="#334155"/>
+  <text x="276" y="236" class="sub2">the action, the amount,</text>
+  <text x="276" y="250" class="sub2">the evidence, the policy</text>
+  <rect x="426" y="220" width="150" height="38" rx="5" fill="#101728" stroke="#334155"/>
+  <text x="438" y="236" class="sub2">blast radius, reversibility,</text>
+  <text x="438" y="250" class="sub2">and what happens if wrong</text>
+  <rect x="600" y="228" width="156" height="22" rx="4" fill="#064e3b"/>
+  <text x="678" y="243" class="btn" style="fill:#6ee7b7" text-anchor="middle">APPROVE · MODIFY · REJECT</text>
+
+  <!-- deny -->
+  <rect x="248" y="280" width="524" height="56" rx="8" fill="#1a0f16" stroke="#9f1239"/>
+  <text x="264" y="300" class="boxh" style="fill:#fda4af">AUTO-DENY</text>
+  <text x="264" y="318" class="item">policy violation · unsafe content · missing identity · tenant mismatch</text>
+  <text x="600" y="318" class="sub2">say no without explaining the rule</text>
+
+  <!-- band -->
+  <rect x="28" y="356" width="744" height="76" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="376" class="bandh">WHAT MAKES AN ESCALATION WORK</text>
+  <text x="46" y="396" class="band">A named owner · a time bound · enough context to decide in seconds · a recorded reason.</text>
+  <text x="46" y="414" class="band" style="fill:#94a3b8">An escalation with no SLA becomes a queue; a queue with no owner becomes a backlog.</text>
+
+  <text x="28" y="456" class="tiny">Reviewers approve outcomes, not prose. If the packet needs a paragraph of explanation, the action is not ready to escalate.</text>
+</svg>
