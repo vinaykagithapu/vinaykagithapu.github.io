@@ -1,0 +1,8 @@
+{
+  "label": "Guardrails and Human Oversight",
+  "position": 6,
+  "link": {
+    "type": "doc",
+    "id": "security/securing-ai-agents/guardrails-and-human-oversight/what-a-guardrail-can-do"
+  }
+}
