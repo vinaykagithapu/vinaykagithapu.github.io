@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="tmTitle tmDesc">
+  <title id="tmTitle">Seven modules, one argument</title>
+  <desc id="tmDesc">Three phase cards. Frame the risk holds module 1, the threat model. Reduce the authority holds modules 2 to 5: prompt injection, tool and action security, data protection, and agent identity. Contain and govern holds modules 6 and 7: guardrails and human oversight, and the security program. A footer says the backstops catch less when the boundary has already said no.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .phase { font-size: 7.5px; font-weight: 800; letter-spacing: .1em; }
+      .pname { font-size: 10px; font-weight: 700; }
+      .num { font-size: 8px; font-weight: 800; }
+      .mname { font-size: 8.5px; font-weight: 700; fill: #e2e8f0; }
+      .msub { font-size: 7px; fill: #94a3b8; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 9.5px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+      .foot { font-size: 8px; fill: #475569; }
+      .axis { font-size: 8.5px; fill: #64748b; }
+    </style>
+    <marker id="tmArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Seven modules, one argument</text>
+  <text x="28" y="62" class="sub">Reduce the authority first. The backstops catch less when the boundary has already said no.</text>
+
+  <!-- phase 1 -->
+  <rect x="28" y="90" width="216" height="278" rx="9" fill="#171527" stroke="#4c1d95"/>
+  <rect x="28" y="90" width="216" height="3" rx="1.5" fill="#a78bfa"/>
+  <text x="44" y="114" class="phase" style="fill:#c4b5fd">PHASE 1</text>
+  <text x="44" y="132" class="pname" style="fill:#c4b5fd">Frame the risk</text>
+  <text x="44" y="150" class="msub">What agency adds, and why blast</text>
+  <text x="44" y="162" class="msub">radius is action, not intelligence.</text>
+
+  <rect x="44" y="180" width="184" height="72" rx="6" fill="#101728" stroke="#334155"/>
+  <text x="56" y="198" class="num" style="fill:#a78bfa">MODULE 1</text>
+  <text x="56" y="216" class="mname">The Agent Threat Model</text>
+  <text x="56" y="232" class="msub">Authority, data, and effect. The</text>
+  <text x="56" y="244" class="msub">one page every later module reuses.</text>
+
+  <text x="44" y="282" class="foot">Output</text>
+  <text x="44" y="298" class="msub">a written worst case per agent,</text>
+  <text x="44" y="310" class="msub">and the tier it implies</text>
+
+  <text x="44" y="344" class="axis">no controls yet</text>
+
+  <!-- phase 2 -->
+  <rect x="260" y="90" width="288" height="278" rx="9" fill="#0e1a24" stroke="#155e75"/>
+  <rect x="260" y="90" width="288" height="3" rx="1.5" fill="#22d3ee"/>
+  <text x="276" y="114" class="phase" style="fill:#67e8f9">PHASE 2</text>
+  <text x="276" y="132" class="pname" style="fill:#67e8f9">Reduce the authority</text>
+  <text x="276" y="150" class="msub">Every module removes a way for the agent</text>
+  <text x="276" y="162" class="msub">to do more than the user could.</text>
+
+  <rect x="276" y="180" width="256" height="38" rx="5" fill="#101728" stroke="#334155"/>
+  <text x="286" y="195" class="num" style="fill:#22d3ee">2</text>
+  <text x="302" y="195" class="mname">Prompt Injection</text>
+  <text x="302" y="209" class="msub">data is not instruction; the hierarchy holds</text>
+
+  <rect x="276" y="224" width="256" height="38" rx="5" fill="#101728" stroke="#334155"/>
+  <text x="286" y="239" class="num" style="fill:#22d3ee">3</text>
+  <text x="302" y="239" class="mname">Tool and Action Security</text>
+  <text x="302" y="253" class="msub">argument checks, thresholds, effect classes</text>
+
+  <rect x="276" y="268" width="256" height="38" rx="5" fill="#101728" stroke="#334155"/>
+  <text x="286" y="283" class="num" style="fill:#22d3ee">4</text>
+  <text x="302" y="283" class="mname">Data Protection</text>
+  <text x="302" y="297" class="msub">least data, canaries, egress gates</text>
+
+  <rect x="276" y="312" width="256" height="38" rx="5" fill="#101728" stroke="#334155"/>
+  <text x="286" y="327" class="num" style="fill:#22d3ee">5</text>
+  <text x="302" y="327" class="mname">Identity and Credentials</text>
+  <text x="302" y="341" class="msub">sub + act, scoped, short-lived, revocable</text>
+
+  <!-- phase 3 -->
+  <rect x="564" y="90" width="208" height="278" rx="9" fill="#0e211b" stroke="#065f46"/>
+  <rect x="564" y="90" width="208" height="3" rx="1.5" fill="#6ee7b7"/>
+  <text x="580" y="114" class="phase" style="fill:#6ee7b7">PHASE 3</text>
+  <text x="580" y="132" class="pname" style="fill:#6ee7b7">Contain and govern</text>
+  <text x="580" y="150" class="msub">What still gets through, and who</text>
+  <text x="580" y="162" class="msub">keeps the controls true.</text>
+
+  <rect x="580" y="180" width="176" height="56" rx="6" fill="#101728" stroke="#334155"/>
+  <text x="592" y="198" class="num" style="fill:#6ee7b7">MODULE 6</text>
+  <text x="592" y="216" class="mname">Guardrails and Oversight</text>
+  <text x="592" y="230" class="msub">backstops, escalation, review</text>
+
+  <rect x="580" y="244" width="176" height="56" rx="6" fill="#101728" stroke="#334155"/>
+  <text x="592" y="262" class="num" style="fill:#6ee7b7">MODULE 7</text>
+  <text x="592" y="280" class="mname">The Program</text>
+  <text x="592" y="294" class="msub">register, gate, metrics, cadence</text>
+
+  <text x="580" y="330" class="msub">A backstop is only worth its</text>
+  <text x="580" y="342" class="msub">cost once the boundary is real.</text>
+
+  <!-- connectors -->
+  <line x1="248" y1="229" x2="256" y2="229" stroke="#475569" marker-end="url(#tmArrow)"/>
+  <line x1="552" y1="229" x2="560" y2="229" stroke="#475569" marker-end="url(#tmArrow)"/>
+
+  <!-- band -->
+  <rect x="28" y="386" width="744" height="52" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="406" class="bandh">THE ORDER IS THE ARGUMENT</text>
+  <text x="46" y="425" class="band">Authority first, detection second, process last — because a filter cannot fix a permission.</text>
+
+  <text x="28" y="462" class="tiny">Read straight through, or start at the module whose failure you already recognise.</text>
+</svg>

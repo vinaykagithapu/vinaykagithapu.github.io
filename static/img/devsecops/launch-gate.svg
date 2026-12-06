@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="lgTitle lgDesc">
+  <title id="lgTitle">The gate is proportional to the tier</title>
+  <desc id="lgDesc">Six change triggers on the left — a new tool, a new data source, a model or prompt change, a change to the approval policy, a new integration, and a change of owner — feed a review gate. The gate asks for four artifacts — a threat model, a control mapping, evaluation results, and a rollback plan — plus a named owner's sign-off. Below, a band says the gate is a decision record, not a meeting.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .boxh { font-size: 8px; font-weight: 800; letter-spacing: .08em; }
+      .item { font-size: 8.5px; fill: #cbd5e1; }
+      .sub2 { font-size: 7.5px; fill: #64748b; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 9.5px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+      .gate { font-size: 9px; font-weight: 800; letter-spacing: .1em; fill: #c4b5fd; }
+    </style>
+    <marker id="lgArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">The gate is proportional to the tier</text>
+  <text x="28" y="62" class="sub">Every change that alters authority, data, or effect goes through a review sized to what it can break.</text>
+
+  <!-- triggers -->
+  <rect x="28" y="92" width="250" height="240" rx="9" fill="#101728" stroke="#334155"/>
+  <text x="44" y="114" class="boxh" style="fill:#94a3b8">WHAT TRIGGERS A REVIEW</text>
+  <text x="44" y="138" class="item">a new tool or a widened scope</text>
+  <text x="44" y="158" class="item">a new data source or tenant</text>
+  <text x="44" y="178" class="item">a model or prompt change</text>
+  <text x="44" y="198" class="item">a change to the approval policy</text>
+  <text x="44" y="218" class="item">a new external integration</text>
+  <text x="44" y="238" class="item">a change of owner</text>
+  <text x="44" y="266" class="sub2">Not every gate is equal: a tier 3</text>
+  <text x="44" y="280" class="sub2">change needs every artifact and</text>
+  <text x="44" y="294" class="sub2">two sign-offs; a tier 1 prompt</text>
+
+  <text x="44" y="308" class="sub2">tweak needs one eval run.</text>
+
+  <line x1="280" y1="212" x2="316" y2="212" stroke="#64748b" marker-end="url(#lgArrow)"/>
+
+  <!-- gate -->
+  <rect x="324" y="92" width="448" height="240" rx="9" fill="#171527" stroke="#4c1d95"/>
+  <rect x="324" y="92" width="3" height="240" rx="1.5" fill="#a78bfa"/>
+  <text x="348" y="118" class="gate">REVIEW GATE</text>
+  <text x="348" y="138" class="sub2">an approved record, kept with the agent</text>
+
+  <rect x="342" y="148" width="200" height="76" rx="6" fill="#101728" stroke="#334155"/>
+  <text x="356" y="168" class="item">threat model</text>
+  <text x="356" y="184" class="sub2">sources, tools, tenants, users</text>
+  <text x="356" y="202" class="sub2">what the worst case is</text>
+
+  <rect x="554" y="148" width="200" height="76" rx="6" fill="#101728" stroke="#334155"/>
+  <text x="568" y="168" class="item">control mapping</text>
+  <text x="568" y="184" class="sub2">each risk to a control</text>
+  <text x="568" y="202" class="sub2">and the control's owner</text>
+
+  <rect x="342" y="234" width="200" height="76" rx="6" fill="#101728" stroke="#334155"/>
+  <text x="356" y="254" class="item">evaluation results</text>
+  <text x="356" y="270" class="sub2">security + data-flow suites</text>
+  <text x="356" y="288" class="sub2">red-team findings, closed</text>
+
+  <rect x="554" y="234" width="200" height="76" rx="6" fill="#101728" stroke="#334155"/>
+  <text x="568" y="254" class="item">rollback and owner</text>
+  <text x="568" y="270" class="sub2">kill switch, revert plan</text>
+  <text x="568" y="288" class="sub2">a named person on the line</text>
+
+  <!-- band -->
+  <rect x="28" y="352" width="744" height="76" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="372" class="bandh">THE GATE IS A DECISION RECORD, NOT A MEETING</text>
+  <text x="46" y="392" class="band">It names the change, the tier, the evidence, the residual risk, and the person who accepted it.</text>
+  <text x="46" y="410" class="band" style="fill:#94a3b8">Six months later, that record is how you know whether the design or the review was wrong.</text>
+
+  <text x="28" y="456" class="tiny">A gate that always passes is a calendar invite. Track how often it changes the answer.</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="mtTitle mtDesc">
+  <title id="mtTitle">Leading indicators and lagging outcomes</title>
+  <desc id="mtDesc">Two panels. Leading metrics cover registry completeness, delegated calls, canary coverage, and filter precision. Lagging metrics cover escaped incidents per thousand sessions, time to pause, time to revoke, and true-positive data loss findings. A footer says a leading metric without a lagging one is optimism.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .h { font-size: 8.5px; font-weight: 800; letter-spacing: .07em; }
+      .m { font-size: 9px; font-weight: 700; fill: #e2e8f0; }
+      .q { font-size: 7.5px; fill: #94a3b8; }
+      .val { font-size: 7.5px; font-weight: 700; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 9.5px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Leading indicators and lagging outcomes</text>
+  <text x="28" y="62" class="sub">One set tells you the controls exist. The other tells you they worked. Report them together.</text>
+
+  <!-- leading -->
+  <rect x="28" y="88" width="366" height="254" rx="9" fill="#0e211b" stroke="#065f46"/>
+  <text x="46" y="112" class="h" style="fill:#6ee7b7">LEADING — IS THE CONTROL IN PLACE?</text>
+
+  <text x="46" y="142" class="m">agents in the registry</text>
+  <text x="46" y="158" class="q">every deployed agent has an owner and a tier</text>
+  <text x="378" y="150" class="val" style="fill:#6ee7b7" text-anchor="end">100%</text>
+
+  <text x="46" y="188" class="m">calls with sub and act</text>
+  <text x="46" y="204" class="q">delegation is actually deployed, not designed</text>
+  <text x="378" y="196" class="val" style="fill:#6ee7b7" text-anchor="end">100%</text>
+
+  <text x="46" y="234" class="m">canary coverage per channel</text>
+  <text x="46" y="250" class="q">every exit from module 4 has a test</text>
+  <text x="378" y="242" class="val" style="fill:#6ee7b7" text-anchor="end">8 / 8</text>
+
+  <text x="46" y="280" class="m">filter precision on real traffic</text>
+  <text x="46" y="296" class="q">the queue is usable, not just fed</text>
+  <text x="378" y="288" class="val" style="fill:#6ee7b7" text-anchor="end">≥ 0.9</text>
+
+  <text x="46" y="322" class="q" style="fill:#64748b">Measured continuously; alarms when they move.</text>
+
+  <!-- lagging -->
+  <rect x="406" y="88" width="366" height="254" rx="9" fill="#1a1016" stroke="#9f1239"/>
+  <text x="424" y="112" class="h" style="fill:#fda4af">LAGGING — DID IT HOLD?</text>
+
+  <text x="424" y="142" class="m">escaped incidents per 1k sessions</text>
+  <text x="424" y="158" class="q">the only number that is not a proxy</text>
+  <text x="756" y="150" class="val" style="fill:#fda4af" text-anchor="end">trend</text>
+
+  <text x="424" y="188" class="m">time to pause the agent</text>
+  <text x="424" y="204" class="q">feature flag, not a deploy</text>
+  <text x="756" y="196" class="val" style="fill:#fda4af" text-anchor="end">&lt; 5 min</text>
+
+  <text x="424" y="234" class="m">time to revoke one user</text>
+  <text x="424" y="250" class="q">measured in a drill, not estimated</text>
+  <text x="756" y="242" class="val" style="fill:#fda4af" text-anchor="end">&lt; 60 s</text>
+
+  <text x="424" y="280" class="m">true-positive data loss findings</text>
+  <text x="424" y="296" class="q">DLP hits that were real, reviewed</text>
+  <text x="756" y="288" class="val" style="fill:#fda4af" text-anchor="end">count</text>
+
+  <text x="424" y="322" class="q" style="fill:#64748b">Reviewed monthly; each one becomes a fixture.</text>
+
+  <!-- band -->
+  <rect x="28" y="356" width="744" height="86" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="378" class="bandh">WHO READS WHAT</text>
+  <text x="46" y="398" class="band">Engineering: coverage, precision, drift, queue health. Weekly.</text>
+  <text x="46" y="416" class="band">Leadership: escapes, time to pause, time to revoke, open exceptions. Monthly.</text>
+  <text x="46" y="434" class="band">Nobody: vanity counts of blocked prompts. They measure activity, not risk.</text>
+
+  <text x="28" y="466" class="tiny">A leading metric without a lagging one is optimism. A lagging metric without a leading one is an autopsy.</text>
+</svg>
