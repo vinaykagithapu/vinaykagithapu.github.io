@@ -12,13 +12,12 @@ hide_title: true
 
 <h1 className="site-hero-title">Welcome to My <span className="site-gradient-text">Tutorials</span></h1>
 
-<p className="site-hero-lead">Tutorials and guides on <strong>MLOps</strong>, <strong>LLMOps</strong>, <strong>DevOps</strong>, <strong>DevSecOps</strong>, and <strong>Security</strong> — based on hands-on experience building and managing cloud-native platforms.</p>
+<p className="site-hero-lead">Tutorials and guides on <strong>MLOps</strong>, <strong>LLMOps</strong>, <strong>DevOps</strong>, and <strong>Security</strong> — based on hands-on experience building and managing cloud-native platforms.</p>
 
 <div className="site-hero-chips" aria-label="Tracks">
   <span className="site-hero-chip">MLOps</span>
   <span className="site-hero-chip">LLMOps</span>
   <span className="site-hero-chip">DevOps</span>
-  <span className="site-hero-chip">DevSecOps</span>
   <span className="site-hero-chip">Security</span>
   <span className="site-hero-chip">AI Tools</span>
 </div>
@@ -60,19 +59,7 @@ New here? Start with the **[OpenCode Guide](/docs/ai-tools/opencode/what-is-open
     <span className="track-more">Explore DevOps →</span>
   </a>
 
-  <a className="track-card" href="/docs/category/devsecops/">
-    <span className="track-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.9 7.5 10 4.4-1.1 7.5-5.4 7.5-10v-6L12 2.5Z" />
-        <path d="m9 12 2 2 4-4.5" />
-      </svg>
-    </span>
-    <span className="track-title">DevSecOps</span>
-    <span className="track-text">Integrate security into your development lifecycle with secure coding practices, vulnerability scanning, and compliance automation.</span>
-    <span className="track-more">Explore DevSecOps →</span>
-  </a>
-
-  <a className="track-card" href="/docs/category/security/">
+  <a className="track-card" href="/docs/security">
     <span className="track-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <rect x="4" y="10" width="16" height="11" rx="2" />
@@ -81,7 +68,7 @@ New here? Start with the **[OpenCode Guide](/docs/ai-tools/opencode/what-is-open
       </svg>
     </span>
     <span className="track-title">Security</span>
-    <span className="track-text">Deep dives into cloud security, container security, secrets management, and security best practices for production environments.</span>
+    <span className="track-text">A seven-module track on securing AI agents — threat model, prompt injection, tool and action security, data protection, identity, guardrails, and the program — plus the pipeline that gives agents their authority.</span>
     <span className="track-more">Explore Security →</span>
   </a>
 

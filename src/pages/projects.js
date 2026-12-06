@@ -35,12 +35,12 @@ const ProjectList = [
   {
     title: 'Tutorials & Writing',
     description:
-      'In-depth tutorial series on MLOps, DevOps, DevSecOps, and Security — plus a complete OpenCode guide — all written from hands-on platform experience.',
-    tech: ['MLOps', 'DevOps', 'DevSecOps', 'Security', 'OpenCode'],
+      'In-depth tutorial series on MLOps, DevOps, and Security — plus a complete OpenCode guide — all written from hands-on platform experience.',
+    tech: ['MLOps', 'DevOps', 'Security', 'OpenCode'],
     features: [
       'OpenCode Guide: what → setup → concepts → features → use cases',
       'MLOps series: fundamentals, data prep, feature stores, orchestration',
-      'DevOps / DevSecOps / Security getting-started tracks',
+      'MLOps, DevOps, and Security tracks',
       'RSS + Atom feeds — subscribe and never miss a post',
     ],
     to: '/docs/intro',

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="ptTitle ptDesc">
+  <title id="ptTitle">The pipeline is a production system</title>
+  <desc id="ptDesc">Four stages from pull request to cluster. The pull request is untrusted; the CI runner, registry, and cluster sit inside a dashed trust boundary where the credentials live. Each stage lists what it holds and who can change it. A footer band lists four things to add on top of the DevOps track: OIDC identity, a provenance gate, log hygiene, and break-glass.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .zone { font-size: 7px; font-weight: 800; letter-spacing: .1em; fill: #475569; }
+      .stage { font-size: 7px; font-weight: 800; letter-spacing: .09em; }
+      .name { font-size: 9.5px; font-weight: 700; fill: #f1f5f9; }
+      .item { font-size: 7.4px; fill: #cbd5e1; }
+      .whoh { font-size: 6.6px; font-weight: 800; letter-spacing: .08em; fill: #64748b; }
+      .who { font-size: 7.4px; fill: #fda4af; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 9.5px; fill: #cbd5e1; }
+      .chip { font-size: 8px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+    </style>
+    <marker id="ptArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">The pipeline is a production system</text>
+  <text x="28" y="62" class="sub">It holds the credentials, runs the code, and can deploy. That is a trust boundary, not a build step.</text>
+
+  <text x="28" y="100" class="zone">UNTRUSTED</text>
+  <text x="204" y="100" class="zone">TRUSTED ZONE — THE CREDENTIALS LIVE HERE</text>
+  <rect x="196" y="108" width="548" height="236" rx="10" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- 1 PR -->
+  <rect x="28" y="124" width="164" height="208" rx="8" fill="#101728" stroke="#334155"/>
+  <text x="42" y="146" class="stage" style="fill:#94a3b8">PULL REQUEST</text>
+  <text x="42" y="166" class="name">code you</text>
+  <text x="42" y="180" class="name">did not write</text>
+  <text x="42" y="206" class="item">the diff</text>
+  <text x="42" y="220" class="item">a reviewer's approval</text>
+  <text x="42" y="234" class="item">no secrets</text>
+  <line x1="42" y1="252" x2="178" y2="252" stroke="#1e293b"/>
+  <text x="42" y="270" class="whoh">WHO CAN CHANGE IT</text>
+  <text x="42" y="286" class="who">anyone with write</text>
+  <text x="42" y="298" class="who">access to the branch</text>
+  <text x="42" y="322" class="item" style="fill:#64748b">runs with no authority</text>
+
+  <!-- 2 CI -->
+  <rect x="208" y="124" width="164" height="208" rx="8" fill="#101728" stroke="#155e75"/>
+  <text x="222" y="146" class="stage" style="fill:#67e8f9">CI RUNNER</text>
+  <text x="222" y="166" class="name">runs with</text>
+  <text x="222" y="180" class="name">authority</text>
+  <text x="222" y="206" class="item">deploy keys</text>
+  <text x="222" y="220" class="item">cloud role</text>
+  <text x="222" y="234" class="item">registry push</text>
+  <line x1="222" y1="252" x2="358" y2="252" stroke="#1e293b"/>
+  <text x="222" y="270" class="whoh">WHO CAN CHANGE IT</text>
+  <text x="222" y="286" class="who">anyone who can edit</text>
+  <text x="222" y="298" class="who">a workflow file</text>
+  <text x="222" y="322" class="item" style="fill:#64748b">a workflow file is code</text>
+
+  <!-- 3 registry -->
+  <rect x="388" y="124" width="164" height="208" rx="8" fill="#101728" stroke="#4c1d95"/>
+  <text x="402" y="146" class="stage" style="fill:#c4b5fd">REGISTRY</text>
+  <text x="402" y="166" class="name">what you will</text>
+  <text x="402" y="180" class="name">actually deploy</text>
+  <text x="402" y="206" class="item">image digest</text>
+  <text x="402" y="220" class="item">SBOM</text>
+  <text x="402" y="234" class="item">signature</text>
+  <line x1="402" y1="252" x2="538" y2="252" stroke="#1e293b"/>
+  <text x="402" y="270" class="whoh">WHO CAN CHANGE IT</text>
+  <text x="402" y="286" class="who">anyone who can</text>
+  <text x="402" y="298" class="who">push a tag</text>
+  <text x="402" y="322" class="item" style="fill:#64748b">a tag is a mutable name</text>
+
+  <!-- 4 cluster -->
+  <rect x="568" y="124" width="164" height="208" rx="8" fill="#101728" stroke="#065f46"/>
+  <text x="582" y="146" class="stage" style="fill:#6ee7b7">CLUSTER</text>
+  <text x="582" y="166" class="name">where it</text>
+  <text x="582" y="180" class="name">becomes real</text>
+  <text x="582" y="206" class="item">admission policy</text>
+  <text x="582" y="220" class="item">runtime identity</text>
+  <text x="582" y="234" class="item">the running workload</text>
+  <line x1="582" y1="252" x2="718" y2="252" stroke="#1e293b"/>
+  <text x="582" y="270" class="whoh">WHO CAN CHANGE IT</text>
+  <text x="582" y="286" class="who">anyone who can</text>
+  <text x="582" y="298" class="who">apply a manifest</text>
+  <text x="582" y="322" class="item" style="fill:#64748b">policy is the only check left</text>
+
+  <!-- arrows -->
+  <line x1="192" y1="234" x2="204" y2="234" stroke="#475569" marker-end="url(#ptArrow)"/>
+  <line x1="372" y1="234" x2="384" y2="234" stroke="#475569" marker-end="url(#ptArrow)"/>
+  <line x1="552" y1="234" x2="564" y2="234" stroke="#475569" marker-end="url(#ptArrow)"/>
+
+  <!-- band -->
+  <rect x="28" y="364" width="744" height="60" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="44" y="386" class="bandh">WHAT THE DEVOPS TRACK DOES NOT GIVE YOU</text>
+  <text x="44" y="406" class="band">OIDC identity instead of stored keys · a provenance gate · log and artifact hygiene · break-glass that someone has tested</text>
+
+  <text x="28" y="456" class="tiny">The pipeline scans what it builds. Almost nobody scans what the pipeline can do.</text>
+</svg>

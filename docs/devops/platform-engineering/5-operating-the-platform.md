@@ -187,4 +187,4 @@ The tools will change. The questions do not: *what failure does this prevent, ho
 
 ---
 
-**Related:** [MLOps](/docs/mlops/mlops-fundamentals/getting-started) applies the same delivery discipline to models and data; [DevSecOps](/docs/devsecops/getting-started) goes deeper on the supply chain; [AI Tools](/docs/ai-tools) covers the agents now writing code inside this path.
+**Related:** [MLOps](/docs/mlops/mlops-fundamentals/getting-started) applies the same delivery discipline to models and data; [Securing the Pipeline](/docs/security/pipeline-security) goes deeper on the trust boundary behind that supply chain; [AI Tools](/docs/ai-tools) covers the agents now writing code inside this path.

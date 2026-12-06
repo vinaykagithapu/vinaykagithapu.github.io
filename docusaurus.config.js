@@ -74,6 +74,10 @@ const config = {
         redirects: [
           { from: '/docs/devops/getting-started', to: '/docs/devops/' },
           { from: '/docs/category/devops', to: '/docs/devops/' },
+          { from: '/docs/security/getting-started', to: '/docs/security/' },
+          { from: '/docs/category/security', to: '/docs/security/' },
+          { from: '/docs/devsecops/getting-started', to: '/docs/security/pipeline-security' },
+          { from: '/docs/category/devsecops', to: '/docs/security/pipeline-security' },
         ],
       },
     ],
