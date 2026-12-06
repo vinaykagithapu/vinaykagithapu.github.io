@@ -131,4 +131,4 @@ Then schedule the day-90 review now, with the four numbers as the agenda, and in
 - [ ] The monthly hour exists on a calendar, with an agenda and a role.
 - [ ] The day-90 review is scheduled, with the funding decision on it.
 
-Next: [The Securing AI Agents Track Map](/docs/security/securing-ai-agents/track-map) puts all seven modules on one page, with reading paths and the full control surface.
+Next: [the track map](/docs/security/securing-ai-agents/track-map) puts all seven modules on one page, with reading paths and the full control surface.

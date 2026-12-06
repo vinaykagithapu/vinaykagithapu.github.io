@@ -158,4 +158,4 @@ The quarterly row is the one that decays first. Thresholds drift with traffic, s
 - [ ] Cadence, owners, and thresholds are on the calendar.
 - [ ] Quarterly revocation and scope reviews happen.
 
-Next: [Running an Agent Security Program](/docs/security/securing-ai-agents/running-an-agent-security-program/what-a-program-owns) turns six modules of controls into an operating model: ownership, review cadence, metrics, and the first ninety days.
+Next: [turn six modules of controls into an operating model — ownership, review cadence, metrics, and the first ninety days](/docs/security/securing-ai-agents/running-an-agent-security-program/what-a-program-owns).
