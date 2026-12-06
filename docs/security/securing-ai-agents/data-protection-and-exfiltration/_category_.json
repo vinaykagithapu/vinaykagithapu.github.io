@@ -1,0 +1,8 @@
+{
+  "label": "Data Protection and Exfiltration",
+  "position": 4,
+  "link": {
+    "type": "doc",
+    "id": "security/securing-ai-agents/data-protection-and-exfiltration/what-the-agent-can-see"
+  }
+}

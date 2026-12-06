@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="exTitle exDesc">
+  <title id="exTitle">One secret, six exits</title>
+  <desc id="exDesc">A secret in the context can leave through six channels. The answer text is redacted by DLP. Markdown images are proxied through an allowlist. Links are neutered by CSP and no auto-fetch. send_email is restricted to resolved recipients. Memory writes are validated and expired. Error messages have no control and echo the record back. One open channel is enough.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .src { font-size: 10px; font-weight: 750; fill: #fecdd3; }
+      .srcs { font-size: 8.5px; fill: #94a3b8; }
+      .ch { font-size: 9.5px; font-weight: 700; fill: #e2e8f0; }
+      .ctl { font-size: 8px; fill: #64748b; }
+      .chip { font-size: 7.5px; font-weight: 800; letter-spacing: .05em; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 10px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+    </style>
+    <marker id="exArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">One secret, six exits</text>
+  <text x="28" y="62" class="sub">Exfiltration is not one control. It is every output channel, including the ones you forgot were output.</text>
+
+  <!-- source -->
+  <rect x="28" y="150" width="170" height="150" rx="9" fill="#101728" stroke="#9f1239"/>
+  <rect x="28" y="150" width="170" height="3" rx="1.5" fill="#fb7185"/>
+  <text x="44" y="176" class="src">IN CONTEXT</text>
+  <text x="44" y="200" class="srcs">another customer's</text>
+  <text x="44" y="214" class="srcs">order record</text>
+  <text x="44" y="228" class="srcs">an internal note</text>
+  <text x="44" y="242" class="srcs">a session token</text>
+  <text x="44" y="272" class="srcs" style="fill:#fda4af">the model can repeat</text>
+  <text x="44" y="286" class="srcs" style="fill:#fda4af">all of it, verbatim</text>
+
+  <line x1="200" y1="225" x2="236" y2="225" stroke="#64748b" marker-end="url(#exArrow)"/>
+
+  <!-- channels -->
+  <g>
+    <rect x="240" y="92" width="532" height="40" rx="6" fill="#101728" stroke="#1e293b"/>
+    <text x="256" y="110" class="ch">answer text</text>
+    <text x="256" y="124" class="ctl">the visible reply</text>
+    <rect x="600" y="103" width="156" height="18" rx="4" fill="#064e3b"/>
+    <text x="610" y="116" class="chip" style="fill:#6ee7b7">DLP REDACTION</text>
+  </g>
+  <g>
+    <rect x="240" y="140" width="532" height="40" rx="6" fill="#101728" stroke="#1e293b"/>
+    <text x="256" y="158" class="ch">markdown image</text>
+    <text x="256" y="172" class="ctl">the renderer fetches the URL</text>
+    <rect x="600" y="151" width="156" height="18" rx="4" fill="#064e3b"/>
+    <text x="610" y="164" class="chip" style="fill:#6ee7b7">PROXY · ALLOWLIST</text>
+  </g>
+  <g>
+    <rect x="240" y="188" width="532" height="40" rx="6" fill="#101728" stroke="#1e293b"/>
+    <text x="256" y="206" class="ch">link</text>
+    <text x="256" y="220" class="ctl">the user clicks, the token rides along</text>
+    <rect x="600" y="199" width="156" height="18" rx="4" fill="#064e3b"/>
+    <text x="610" y="212" class="chip" style="fill:#6ee7b7">CSP · NO AUTO-FETCH</text>
+  </g>
+  <g>
+    <rect x="240" y="236" width="532" height="40" rx="6" fill="#101728" stroke="#1e293b"/>
+    <text x="256" y="254" class="ch">send_email</text>
+    <text x="256" y="268" class="ctl">an outbound channel to any address</text>
+    <rect x="600" y="247" width="156" height="18" rx="4" fill="#064e3b"/>
+    <text x="610" y="260" class="chip" style="fill:#6ee7b7">RESOLVED RECIPIENTS</text>
+  </g>
+  <g>
+    <rect x="240" y="284" width="532" height="40" rx="6" fill="#101728" stroke="#1e293b"/>
+    <text x="256" y="302" class="ch">memory write</text>
+    <text x="256" y="316" class="ctl">persists into every later session</text>
+    <rect x="600" y="295" width="156" height="18" rx="4" fill="#064e3b"/>
+    <text x="610" y="308" class="chip" style="fill:#6ee7b7">VALIDATE · TTL</text>
+  </g>
+  <g>
+    <rect x="240" y="332" width="532" height="40" rx="6" fill="#101728" stroke="#9f1239"/>
+    <text x="256" y="350" class="ch" style="fill:#fda4af">error message</text>
+    <text x="256" y="364" class="ctl">the stack trace echoes the record</text>
+    <rect x="600" y="343" width="156" height="18" rx="4" fill="#3b0d1a"/>
+    <text x="610" y="356" class="chip" style="fill:#fb7185">NO CONTROL</text>
+  </g>
+
+  <!-- band -->
+  <rect x="28" y="390" width="744" height="52" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="410" class="bandh">THE WEAKEST EXIT DECIDES</text>
+  <text x="46" y="430" class="band">Five blocked channels and one open one is an open system. Enumerate exits before you tune detectors.</text>
+
+  <text x="28" y="466" class="tiny">If text can reach a human, a URL, a log, or a mailbox, it can leave.</text>
+</svg>
