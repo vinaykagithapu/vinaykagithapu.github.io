@@ -69,4 +69,4 @@ Do not read it as a tool catalogue. For each practice, ask two questions: *what 
 
 ---
 
-**Related:** [MLOps](/docs/mlops/mlops-fundamentals/getting-started) applies these practices to models and data; [DevSecOps](/docs/devsecops/getting-started) adds security to the same pipeline; [AI Tools](/docs/ai-tools) covers the agents that increasingly write the code being delivered.
+**Related:** [MLOps](/docs/mlops/mlops-fundamentals/getting-started) applies these practices to models and data; [Security](/docs/security/pipeline-security) covers the trust boundary that pipeline sits inside; [AI Tools](/docs/ai-tools) covers the agents that increasingly write the code being delivered.
