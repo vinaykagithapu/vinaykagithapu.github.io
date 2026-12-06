@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="rtTitle rtDesc">
+  <title id="rtTitle">The controls scale with the blast radius</title>
+  <desc id="rtDesc">A four-tier matrix. Tier zero answers questions with no tools. Tier one reads with a per-agent identity and tenant filter. Tier two writes reversibly with delegation, just-in-time elevation, and a review queue. Tier three is irreversible, with per-action tokens, two-person approval, egress canaries, and a rehearsed runbook. Each row lists identity, data, action, and oversight controls.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .colh { font-size: 7.5px; font-weight: 800; letter-spacing: .09em; fill: #475569; }
+      .tier { font-size: 8px; font-weight: 800; letter-spacing: .08em; }
+      .tname { font-size: 10px; font-weight: 700; }
+      .cell { font-size: 7.5px; fill: #cbd5e1; }
+      .cell2 { font-size: 7.5px; fill: #94a3b8; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 9.5px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">The controls scale with the blast radius</text>
+  <text x="28" y="62" class="sub">Assign a tier before the design review, not after the incident. The tier sets the baseline.</text>
+
+  <text x="28" y="94" class="colh">TIER</text>
+  <text x="160" y="94" class="colh">IDENTITY</text>
+  <text x="328" y="94" class="colh">DATA</text>
+  <text x="484" y="94" class="colh">ACTION</text>
+  <text x="640" y="94" class="colh">OVERSIGHT</text>
+
+  <!-- T0 -->
+  <rect x="28" y="102" width="744" height="62" rx="7" fill="#101728" stroke="#334155"/>
+  <text x="44" y="120" class="tier" style="fill:#94a3b8">TIER 0</text>
+  <text x="44" y="140" class="tname">answers only</text>
+  <text x="160" y="126" class="cell">per-agent workload id</text>
+  <text x="160" y="142" class="cell2">no user data</text>
+  <text x="328" y="126" class="cell">nothing retrieved</text>
+  <text x="328" y="142" class="cell2">or public content only</text>
+  <text x="484" y="126" class="cell">no tools</text>
+  <text x="484" y="142" class="cell2">—</text>
+  <text x="640" y="126" class="cell">logging</text>
+  <text x="640" y="142" class="cell2">rate limit</text>
+
+  <!-- T1 -->
+  <rect x="28" y="170" width="744" height="62" rx="7" fill="#0e1a24" stroke="#155e75"/>
+  <rect x="28" y="170" width="3" height="62" rx="1.5" fill="#22d3ee"/>
+  <text x="44" y="188" class="tier" style="fill:#67e8f9">TIER 1</text>
+  <text x="44" y="208" class="tname" style="fill:#67e8f9">read-only</text>
+  <text x="160" y="194" class="cell">per-agent identity</text>
+  <text x="160" y="210" class="cell2">delegated read</text>
+  <text x="328" y="194" class="cell">tenant + ACL filter</text>
+  <text x="328" y="210" class="cell2">redacted traces</text>
+  <text x="484" y="194" class="cell">read scopes only</text>
+  <text x="484" y="210" class="cell2">rate limit</text>
+  <text x="640" y="194" class="cell">sample review</text>
+  <text x="640" y="210" class="cell2">DLP on output</text>
+
+  <!-- T2 -->
+  <rect x="28" y="238" width="744" height="62" rx="7" fill="#171527" stroke="#4c1d95"/>
+  <rect x="28" y="238" width="3" height="62" rx="1.5" fill="#a78bfa"/>
+  <text x="44" y="256" class="tier" style="fill:#c4b5fd">TIER 2</text>
+  <text x="44" y="276" class="tname" style="fill:#c4b5fd">reversible writes</text>
+  <text x="160" y="262" class="cell">delegated, sub + act</text>
+  <text x="160" y="278" class="cell2">short TTL</text>
+  <text x="328" y="262" class="cell">least data</text>
+  <text x="328" y="278" class="cell2">no cross-tenant</text>
+  <text x="484" y="262" class="cell">JIT above a threshold</text>
+  <text x="484" y="278" class="cell2">two-person for high value</text>
+  <text x="640" y="262" class="cell">queue, SLA, load cap</text>
+  <text x="640" y="278" class="cell2">decision metrics</text>
+
+  <!-- T3 -->
+  <rect x="28" y="306" width="744" height="62" rx="7" fill="#251016" stroke="#9f1239"/>
+  <rect x="28" y="306" width="3" height="62" rx="1.5" fill="#fb7185"/>
+  <text x="44" y="324" class="tier" style="fill:#fb7185">TIER 3</text>
+  <text x="44" y="344" class="tname" style="fill:#fb7185">irreversible</text>
+  <text x="160" y="330" class="cell">per-action token</text>
+  <text x="160" y="346" class="cell2">audience-bound, 60s</text>
+  <text x="328" y="330" class="cell">canary in context</text>
+  <text x="328" y="346" class="cell2">egress allowlist</text>
+  <text x="484" y="330" class="cell">approval, two people</text>
+  <text x="484" y="346" class="cell2">bound to one object</text>
+  <text x="640" y="330" class="cell">rehearsed runbook</text>
+  <text x="640" y="346" class="cell2">kill switch + drill</text>
+
+  <!-- band -->
+  <rect x="28" y="384" width="744" height="52" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="404" class="bandh">THE TIER IS A CONVERSATION, NOT A LABEL</text>
+  <text x="46" y="424" class="band">If two people disagree about the tier, take the higher one until the threat model says otherwise.</text>
+
+  <text x="28" y="462" class="tiny">A tier that never changes is a tier nobody reviewed. Re-tier when a tool, a data source, or a user population changes.</text>
+</svg>
