@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="dlTitle dlDesc">
+  <title id="dlTitle">Delegation is an exchange, not a passthrough</title>
+  <desc id="dlDesc">A user session token with subject alice and audience the agent is exchanged at a security token service for a token with subject alice, actor the agent, audience the orders API, narrowed scope, and five-minute expiry. That token authorizes one tool call. A red band below lists three things that are not delegation: forwarding the user's bearer token, using the agent's own client credentials, and unioning scopes.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .boxh { font-size: 8px; font-weight: 800; letter-spacing: .08em; }
+      .claim { font-size: 8px; fill: #94a3b8; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .claimk { font-size: 8px; fill: #64748b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .note { font-size: 8.5px; fill: #cbd5e1; }
+      .bh { font-size: 8.5px; font-weight: 800; letter-spacing: .07em; fill: #fda4af; }
+      .bad { font-size: 8.5px; fill: #cbd5e1; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 10px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+    </style>
+    <marker id="dlArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="dlCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Delegation is an exchange, not a passthrough</text>
+  <text x="28" y="62" class="sub">The agent never holds the user's credential. It holds a token that names the user and itself.</text>
+
+  <!-- user session -->
+  <rect x="28" y="90" width="330" height="96" rx="8" fill="#101728" stroke="#155e75"/>
+  <rect x="28" y="90" width="330" height="3" rx="1.5" fill="#22d3ee"/>
+  <text x="44" y="112" class="boxh" style="fill:#67e8f9">USER SESSION</text>
+  <text x="44" y="134" class="claimk">sub</text><text x="84" y="134" class="claim">alice</text>
+  <text x="44" y="150" class="claimk">aud</text><text x="84" y="150" class="claim">support-agent</text>
+  <text x="44" y="166" class="claimk">scope</text><text x="84" y="166" class="claim">support:read</text>
+  <text x="230" y="134" class="claimk">exp</text><text x="256" y="134" class="claim">15m</text>
+  <text x="230" y="150" class="claimk">acr</text><text x="256" y="150" class="claim">mfa</text>
+  <text x="230" y="166" class="claimk">typ</text><text x="256" y="166" class="claim">user</text>
+
+  <!-- exchange -->
+  <rect x="396" y="90" width="376" height="96" rx="8" fill="#171527" stroke="#4c1d95"/>
+  <rect x="396" y="90" width="376" height="3" rx="1.5" fill="#a78bfa"/>
+  <text x="412" y="112" class="boxh" style="fill:#c4b5fd">TOKEN EXCHANGE — RFC 8693</text>
+  <text x="412" y="134" class="note">1  authenticate the agent as itself</text>
+  <text x="412" y="150" class="note">2  validate the subject token, then discard it</text>
+  <text x="412" y="166" class="note">3  intersect scopes · bind audience · set act</text>
+
+  <line x1="360" y1="138" x2="390" y2="138" stroke="#64748b" marker-end="url(#dlArrow)"/>
+
+  <!-- delegated token -->
+  <rect x="28" y="216" width="330" height="112" rx="8" fill="#101728" stroke="#065f46"/>
+  <rect x="28" y="216" width="330" height="3" rx="1.5" fill="#6ee7b7"/>
+  <text x="44" y="238" class="boxh" style="fill:#6ee7b7">DELEGATED TOKEN</text>
+  <text x="44" y="260" class="claimk">sub</text><text x="84" y="260" class="claim">alice</text>
+  <text x="230" y="260" class="claimk">aud</text><text x="260" y="260" class="claim">orders-api</text>
+  <text x="44" y="276" class="claimk">act</text><text x="84" y="276" class="claim">support-agent</text>
+  <text x="230" y="276" class="claimk">exp</text><text x="256" y="276" class="claim">5m</text>
+  <text x="44" y="292" class="claimk">scope</text><text x="84" y="292" class="claim">orders:read</text>
+  <text x="230" y="292" class="claimk">azp</text><text x="256" y="292" class="claim">agent-7</text>
+  <text x="44" y="312" class="note" style="fill:#64748b">the user token is gone; this is what remains</text>
+
+  <line x1="394" y1="188" x2="392" y2="212" stroke="#22d3ee" marker-end="url(#dlCyan)"/>
+  <text x="404" y="204" class="note" style="fill:#67e8f9">mint, do not forward</text>
+
+  <!-- tool call -->
+  <rect x="396" y="216" width="376" height="112" rx="8" fill="#101728" stroke="#334155"/>
+  <text x="412" y="238" class="boxh" style="fill:#cbd5e1">TOOL CALL</text>
+  <text x="412" y="262" class="claim">orders.list(owner = token.sub)</text>
+  <text x="412" y="284" class="note" style="fill:#94a3b8">the API reads the subject from the token</text>
+  <text x="412" y="300" class="note" style="fill:#94a3b8">a user_id argument is ignored or rejected</text>
+  <text x="412" y="318" class="note" style="fill:#64748b">tenant and owner are derived, never supplied</text>
+
+  <line x1="360" y1="272" x2="390" y2="272" stroke="#64748b" marker-end="url(#dlArrow)"/>
+
+  <!-- not delegation -->
+  <rect x="28" y="348" width="744" height="90" rx="9" fill="#1a0f16" stroke="#9f1239"/>
+  <text x="44" y="370" class="bh">NOT DELEGATION</text>
+  <text x="44" y="392" class="bad">✕  forwarding the user's bearer token to the tool — full rights, no downscope, no actor</text>
+  <text x="44" y="410" class="bad">✕  client_credentials with the agent's own identity — real, but it is the agent acting for nobody</text>
+  <text x="44" y="428" class="bad">✕  unioning scopes "for convenience" — alice and the agent's admin rights in one token</text>
+
+  <text x="28" y="466" class="tiny">Ask of every token: who is the subject, who is the actor, what audience, and when does it die?</text>
+</svg>

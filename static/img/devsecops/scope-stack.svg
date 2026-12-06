@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="ssTitle ssDesc">
+  <title id="ssTitle">Authority shrinks at every hop</title>
+  <desc id="ssDesc">Four bars of decreasing width: a user login token with fourteen scopes across three tenants for eight hours, an agent session with six scopes in one tenant for an hour, a tool call with two scopes on one resource for ten minutes, and an action token with one scope on one record for sixty seconds. Below, six knobs label what a scope constrains: action, resource, tenant, audience, expiry, rate.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .hop { font-size: 7.5px; font-weight: 800; letter-spacing: .08em; fill: #64748b; }
+      .name { font-size: 11px; font-weight: 700; }
+      .meta { font-size: 8.5px; fill: #94a3b8; text-anchor: end; }
+      .metaS { font-size: 8.5px; fill: #64748b; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .pill { font-size: 7.5px; font-weight: 800; letter-spacing: .07em; }
+      .band { font-size: 9.5px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+    </style>
+    <marker id="ssArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Authority shrinks at every hop</text>
+  <text x="28" y="62" class="sub">A token minted at login should be much smaller by the time it reaches a database. If it is not, nobody narrowed it.</text>
+
+  <!-- row 1 -->
+  <text x="28" y="94" class="hop">THE CREDENTIAL THAT EXISTS</text>
+  <rect x="28" y="100" width="470" height="46" rx="7" fill="#101728" stroke="#334155"/>
+  <text x="44" y="120" class="name" style="fill:#cbd5e1">user login</text>
+  <text x="44" y="136" class="metaS">everything the user could ever do</text>
+  <text x="772" y="126" class="meta">14 scopes · 3 tenants · 8h</text>
+  <line x1="513" y1="123" x2="580" y2="123" stroke="#334155" stroke-dasharray="3 3"/>
+
+  <!-- row 2 -->
+  <line x1="52" y1="152" x2="52" y2="164" stroke="#475569" marker-end="url(#ssArrow)"/>
+  <rect x="28" y="170" width="330" height="46" rx="7" fill="#0e1a24" stroke="#155e75"/>
+  <rect x="28" y="170" width="3" height="46" rx="1.5" fill="#22d3ee"/>
+  <text x="44" y="190" class="name" style="fill:#67e8f9">agent session</text>
+  <text x="44" y="206" class="metaS">one tenant, read-only to start</text>
+  <text x="772" y="196" class="meta">6 scopes · 1 tenant · 1h</text>
+  <line x1="373" y1="193" x2="580" y2="193" stroke="#155e75" stroke-dasharray="3 3"/>
+
+  <!-- row 3 -->
+  <line x1="52" y1="222" x2="52" y2="234" stroke="#475569" marker-end="url(#ssArrow)"/>
+  <rect x="28" y="240" width="210" height="46" rx="7" fill="#171527" stroke="#4c1d95"/>
+  <rect x="28" y="240" width="3" height="46" rx="1.5" fill="#a78bfa"/>
+  <text x="44" y="260" class="name" style="fill:#c4b5fd">tool call</text>
+  <text x="44" y="276" class="metaS">this API, these two verbs</text>
+  <text x="772" y="266" class="meta">2 scopes · 1 resource · 10m</text>
+  <line x1="253" y1="263" x2="580" y2="263" stroke="#4c1d95" stroke-dasharray="3 3"/>
+
+  <!-- row 4 -->
+  <line x1="52" y1="292" x2="52" y2="304" stroke="#475569" marker-end="url(#ssArrow)"/>
+  <rect x="28" y="310" width="110" height="46" rx="7" fill="#0e211b" stroke="#065f46"/>
+  <rect x="28" y="310" width="3" height="46" rx="1.5" fill="#6ee7b7"/>
+  <text x="44" y="330" class="name" style="fill:#6ee7b7">action</text>
+  <text x="44" y="346" class="metaS">one record</text>
+  <text x="772" y="336" class="meta">1 scope · 1 record · 60s</text>
+  <line x1="153" y1="333" x2="580" y2="333" stroke="#065f46" stroke-dasharray="3 3"/>
+
+  <!-- knobs -->
+  <rect x="28" y="378" width="744" height="62" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="398" class="bandh">THE SIX KNOBS — A SCOPE THAT DOES NOT SET ALL SIX IS A WISH</text>
+  <g font-size="7.5">
+    <rect x="46" y="408" width="112" height="20" rx="4" fill="#1e1b4b"/>
+    <text x="102" y="422" class="pill" style="fill:#a5b4fc" text-anchor="middle">ACTION</text>
+    <rect x="166" y="408" width="112" height="20" rx="4" fill="#082f36"/>
+    <text x="222" y="422" class="pill" style="fill:#67e8f9" text-anchor="middle">RESOURCE</text>
+    <rect x="286" y="408" width="112" height="20" rx="4" fill="#1e1b4b"/>
+    <text x="342" y="422" class="pill" style="fill:#a5b4fc" text-anchor="middle">TENANT</text>
+    <rect x="406" y="408" width="112" height="20" rx="4" fill="#082f36"/>
+    <text x="462" y="422" class="pill" style="fill:#67e8f9" text-anchor="middle">AUDIENCE</text>
+    <rect x="526" y="408" width="112" height="20" rx="4" fill="#1e1b4b"/>
+    <text x="582" y="422" class="pill" style="fill:#a5b4fc" text-anchor="middle">EXPIRY</text>
+    <rect x="646" y="408" width="112" height="20" rx="4" fill="#082f36"/>
+    <text x="702" y="422" class="pill" style="fill:#67e8f9" text-anchor="middle">RATE</text>
+  </g>
+
+  <text x="28" y="466" class="tiny">Downscoping is a server-side operation. A prompt that asks the model to use fewer permissions is not a control.</text>
+</svg>

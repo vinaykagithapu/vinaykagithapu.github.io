@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="rvTitle rvDesc">
+  <title id="rvTitle">Revoke one thing, not everything</title>
+  <desc id="rvDesc">Concentric rings show revocation scope: a single token in seconds, a user in minutes, an agent in minutes, a tenant in hours, and global in hours but affecting everyone. On the right, a legend ranks them. Below, the audit chain records user, agent version, credential, action, resource, and decision for every call.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .ring { font-size: 9px; font-weight: 800; }
+      .num { font-size: 8px; font-weight: 800; fill: #0b1020; }
+      .leg { font-size: 9.5px; font-weight: 700; fill: #e2e8f0; }
+      .legs { font-size: 8px; fill: #94a3b8; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .chain { font-size: 8px; font-weight: 700; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+    </style>
+    <marker id="rvArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Revoke one thing, not everything</text>
+  <text x="28" y="62" class="sub">The question is never "can we revoke?" It is "how small a thing can we revoke, and how fast?"</text>
+
+  <!-- rings -->
+  <circle cx="200" cy="232" r="110" fill="none" stroke="#334155" stroke-dasharray="4 4"/>
+  <circle cx="200" cy="232" r="88" fill="none" stroke="#92400e"/>
+  <circle cx="200" cy="232" r="64" fill="none" stroke="#4c1d95"/>
+  <circle cx="200" cy="232" r="40" fill="none" stroke="#155e75"/>
+  <circle cx="200" cy="232" r="18" fill="#064e3b" stroke="#6ee7b7"/>
+
+  <text x="200" y="114" class="ring" style="fill:#94a3b8" text-anchor="middle">5 global</text>
+  <text x="200" y="136" class="ring" style="fill:#fbbf24" text-anchor="middle">4 tenant</text>
+  <text x="200" y="160" class="ring" style="fill:#c4b5fd" text-anchor="middle">3 agent</text>
+  <text x="200" y="184" class="ring" style="fill:#67e8f9" text-anchor="middle">2 user</text>
+  <text x="200" y="236" class="num" text-anchor="middle">1</text>
+
+  <!-- legend -->
+  <text x="396" y="100" class="bandh">SMALLEST BLAST RADIUS WINS</text>
+  <g>
+    <rect x="396" y="112" width="18" height="18" rx="4" fill="#064e3b" stroke="#6ee7b7"/>
+    <text x="405" y="125" class="num" text-anchor="middle">1</text>
+    <text x="424" y="126" class="leg" style="fill:#6ee7b7">token</text>
+    <text x="500" y="126" class="legs">seconds · one action, one session</text>
+  </g>
+  <g>
+    <rect x="396" y="150" width="18" height="18" rx="4" fill="#082f36" stroke="#22d3ee"/>
+    <text x="405" y="163" class="num" text-anchor="middle" style="fill:#67e8f9">2</text>
+    <text x="424" y="164" class="leg" style="fill:#67e8f9">user</text>
+    <text x="500" y="164" class="legs">minutes · one person, all their sessions</text>
+  </g>
+  <g>
+    <rect x="396" y="188" width="18" height="18" rx="4" fill="#1e1b4b" stroke="#a78bfa"/>
+    <text x="405" y="201" class="num" text-anchor="middle" style="fill:#c4b5fd">3</text>
+    <text x="424" y="202" class="leg" style="fill:#c4b5fd">agent</text>
+    <text x="500" y="202" class="legs">minutes · one deployment, all its users</text>
+  </g>
+  <g>
+    <rect x="396" y="226" width="18" height="18" rx="4" fill="#3b1d09" stroke="#fbbf24"/>
+    <text x="405" y="239" class="num" text-anchor="middle" style="fill:#fbbf24">4</text>
+    <text x="424" y="240" class="leg" style="fill:#fbbf24">tenant</text>
+    <text x="500" y="240" class="legs">hours · one customer, every agent</text>
+  </g>
+  <g>
+    <rect x="396" y="264" width="18" height="18" rx="4" fill="#101728" stroke="#64748b"/>
+    <text x="405" y="277" class="num" text-anchor="middle" style="fill:#cbd5e1">5</text>
+    <text x="424" y="278" class="leg" style="fill:#cbd5e1">global</text>
+    <text x="500" y="278" class="legs">hours · everyone, and you explain it</text>
+  </g>
+
+  <text x="396" y="312" class="legs" style="fill:#64748b">If revoking one user takes a redeploy,</text>
+  <text x="396" y="326" class="legs" style="fill:#64748b">your identity model is the incident.</text>
+
+  <!-- audit chain -->
+  <rect x="28" y="352" width="744" height="72" rx="9" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="372" class="bandh">THE AUDIT CHAIN — EVERY CALL PRESERVES ALL SIX</text>
+  <g>
+    <rect x="46" y="382" width="104" height="22" rx="4" fill="#101728" stroke="#334155"/>
+    <text x="98" y="397" class="chain" text-anchor="middle">user</text>
+    <rect x="166" y="382" width="118" height="22" rx="4" fill="#101728" stroke="#334155"/>
+    <text x="225" y="397" class="chain" text-anchor="middle">agent version</text>
+    <rect x="300" y="382" width="112" height="22" rx="4" fill="#101728" stroke="#334155"/>
+    <text x="356" y="397" class="chain" text-anchor="middle">credential ID</text>
+    <rect x="428" y="382" width="94" height="22" rx="4" fill="#101728" stroke="#334155"/>
+    <text x="475" y="397" class="chain" text-anchor="middle">action</text>
+    <rect x="538" y="382" width="104" height="22" rx="4" fill="#101728" stroke="#334155"/>
+    <text x="590" y="397" class="chain" text-anchor="middle">resource</text>
+    <rect x="658" y="382" width="100" height="22" rx="4" fill="#101728" stroke="#334155"/>
+    <text x="708" y="397" class="chain" text-anchor="middle">decision</text>
+  </g>
+  <line x1="154" y1="393" x2="162" y2="393" stroke="#475569" marker-end="url(#rvArrow)"/>
+  <line x1="288" y1="393" x2="296" y2="393" stroke="#475569" marker-end="url(#rvArrow)"/>
+  <line x1="416" y1="393" x2="424" y2="393" stroke="#475569" marker-end="url(#rvArrow)"/>
+  <line x1="526" y1="393" x2="534" y2="393" stroke="#475569" marker-end="url(#rvArrow)"/>
+  <line x1="646" y1="393" x2="654" y2="393" stroke="#475569" marker-end="url(#rvArrow)"/>
+
+  <text x="28" y="452" class="tiny">"The agent did it" is not an answer. The token says who asked, the actor says which agent, the credential says when.</text>
+</svg>

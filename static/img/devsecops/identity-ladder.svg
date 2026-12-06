@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="ilTitle ilDesc">
+  <title id="ilTitle">Five ways to identify an agent</title>
+  <desc id="ilDesc">A ladder of five identity models, from a key baked into the image to a per-action credential. Reach narrows as you climb: every key in the image, every user in every tenant, this agent's grants, this user narrowed, one action for minutes. A footer says identity is the control a prompt injection cannot argue with.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 750; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .lvl { font-size: 7.5px; font-weight: 800; letter-spacing: .09em; fill: #64748b; }
+      .name { font-size: 11px; font-weight: 700; fill: #e2e8f0; }
+      .note { font-size: 8px; fill: #94a3b8; }
+      .reach { font-size: 8.5px; fill: #cbd5e1; }
+      .colh { font-size: 7.5px; font-weight: 800; letter-spacing: .09em; fill: #475569; }
+      .bandh { font-size: 9.5px; font-weight: 750; letter-spacing: .08em; fill: #a5b4fc; }
+      .band { font-size: 10px; fill: #cbd5e1; }
+      .tiny { font-size: 8.5px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="480" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="28" y="40" class="title">Five ways to identify an agent</text>
+  <text x="28" y="62" class="sub">Reach shrinks as you climb. The bottom rung is not an identity; it is a shared secret with a UI.</text>
+
+  <text x="46" y="88" class="colh">MODEL</text>
+  <text x="300" y="88" class="colh">WHAT IT PROVES</text>
+  <text x="520" y="88" class="colh">BLAST RADIUS</text>
+
+  <!-- level 5 -->
+  <rect x="28" y="96" width="744" height="56" rx="7" fill="#0e211b" stroke="#065f46"/>
+  <text x="42" y="112" class="lvl">LEVEL 5</text>
+  <text x="42" y="132" class="name" style="fill:#6ee7b7">per-action credential</text>
+  <text x="300" y="120" class="note">this call, this resource, this minute</text>
+  <text x="300" y="134" class="note" style="fill:#64748b">minted on demand, dead after use</text>
+  <text x="756" y="124" class="reach" style="fill:#6ee7b7" text-anchor="end">one action</text>
+  <rect x="704" y="132" width="52" height="10" rx="3" fill="#064e3b"/>
+
+  <!-- level 4 -->
+  <rect x="28" y="158" width="744" height="56" rx="7" fill="#0e1a24" stroke="#155e75"/>
+  <text x="42" y="174" class="lvl">LEVEL 4</text>
+  <text x="42" y="194" class="name" style="fill:#67e8f9">per-user delegation</text>
+  <text x="300" y="182" class="note">alice asked, alice's rights, narrowed</text>
+  <text x="300" y="196" class="note" style="fill:#64748b">sub=alice, act=support-agent</text>
+  <text x="756" y="186" class="reach" style="fill:#67e8f9" text-anchor="end">this user, this task</text>
+  <rect x="640" y="194" width="116" height="10" rx="3" fill="#082f36"/>
+
+  <!-- level 3 -->
+  <rect x="28" y="220" width="744" height="56" rx="7" fill="#171527" stroke="#4c1d95"/>
+  <text x="42" y="236" class="lvl">LEVEL 3</text>
+  <text x="42" y="256" class="name" style="fill:#c4b5fd">per-agent identity</text>
+  <text x="300" y="244" class="note">one agent, its own grants, its own logs</text>
+  <text x="300" y="258" class="note" style="fill:#64748b">better than shared, still not the user</text>
+  <text x="756" y="248" class="reach" style="fill:#a5b4fc" text-anchor="end">this agent's grants</text>
+  <rect x="574" y="256" width="182" height="10" rx="3" fill="#1e1b4b"/>
+
+  <!-- level 2 -->
+  <rect x="28" y="282" width="744" height="56" rx="7" fill="#241a10" stroke="#92400e"/>
+  <text x="42" y="298" class="lvl">LEVEL 2</text>
+  <text x="42" y="318" class="name" style="fill:#fbbf24">one shared account</text>
+  <text x="300" y="306" class="note">"something called support-agent did it"</text>
+  <text x="300" y="320" class="note" style="fill:#64748b">every user, every tenant, one audit line</text>
+  <text x="756" y="310" class="reach" style="fill:#fbbf24" text-anchor="end">every user in every tenant</text>
+  <rect x="516" y="318" width="240" height="10" rx="3" fill="#3b1d09"/>
+
+  <!-- level 1 -->
+  <rect x="28" y="344" width="744" height="56" rx="7" fill="#251016" stroke="#9f1239"/>
+  <text x="42" y="360" class="lvl">LEVEL 1</text>
+  <text x="42" y="380" class="name" style="fill:#fb7185">a key in the image</text>
+  <text x="300" y="368" class="note">nothing. it is a secret, not a subject</text>
+  <text x="300" y="382" class="note" style="fill:#64748b">no expiry, no owner, no revocation path</text>
+  <text x="756" y="358" class="reach" style="fill:#fda4af" text-anchor="end">everything the key can reach</text>
+  <rect x="504" y="366" width="252" height="10" rx="3" fill="#3f1d2e"/>
+
+  <!-- band -->
+  <rect x="28" y="412" width="744" height="34" rx="7" fill="#0f1b2e" stroke="#818cf8"/>
+  <text x="46" y="434" class="band">Identity is the one control a prompt injection cannot argue with — it holds even when the model is convinced.</text>
+
+  <text x="28" y="466" class="tiny">If you cannot answer "who, for whom, and with what" from the token alone, you have level 2 at best.</text>
+</svg>
