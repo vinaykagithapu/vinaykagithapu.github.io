@@ -1,0 +1,8 @@
+{
+  "label": "Agent Identity and Credentials",
+  "position": 5,
+  "link": {
+    "type": "doc",
+    "id": "security/securing-ai-agents/agent-identity-and-credentials/the-shared-service-account"
+  }
+}

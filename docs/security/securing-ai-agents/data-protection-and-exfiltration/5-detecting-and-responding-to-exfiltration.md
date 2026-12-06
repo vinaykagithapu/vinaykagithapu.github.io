@@ -161,4 +161,4 @@ The block rate is the counter-intuitive one. A gate that never blocks is either 
 - [ ] Pausing the agent is a flag, not a deploy.
 - [ ] Every channel has a canary regression test.
 
-Next module: **Agent Identity and Credentials** — what the agent authenticates as, how its permissions are bounded, and why a shared service account is the root cause behind most of the incidents in this track.
+Next: [find out what the agent authenticates as, and why it matters more than the prompt](/docs/security/securing-ai-agents/agent-identity-and-credentials/the-shared-service-account).
