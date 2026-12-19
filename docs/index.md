@@ -62,7 +62,7 @@ Pick the card that sounds like your job. Each one links to the first page of the
   <span className="track-text">You own the model lifecycle and the LLM application in production. Cover the fundamentals and the data pipeline, then the eight-module LLMOps track — evals as CI, context, tools, observability, cost, rollout, and research on the open web.</span>
   <span className="track-actions">
     <a href="/docs/mlops/mlops-fundamentals/getting-started/">Start MLOps Fundamentals →</a>
-    <a href="/docs/mlops/llmops/track-map/">LLMOps track map</a>
+    <a href="/docs/mlops/">Track overview</a>
   </span>
 </div>
 
