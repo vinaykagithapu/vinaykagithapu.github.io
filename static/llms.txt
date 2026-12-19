@@ -4,13 +4,14 @@
 
 This site is organized into three main areas:
 
-- **Tutorials** — step-by-step guides on MLOps, DevOps, Security, and AI Tools — OpenCode, Herdr, DeepSeek Harness, Hex, Cursor, and Claude Code — all written from production platform experience.
+- **Tutorials** — step-by-step guides on MLOps, DevOps, Security, and AI Tools — OpenCode, Herdr, DeepSeek Harness, Hex, Cursor, and Claude Code — all written from production platform experience, plus runnable capstone projects.
 - **Blog** — long-form articles on the AI ecosystem, CNCF/cloud-native stacks, and practical AI agents.
 - **Profile** — background, experience, technical focus areas, and selected projects.
 
 ## Start here
 
 - [Tutorials home](https://vinaykagithapu.github.io/docs/): Entry point to all tutorial tracks — MLOps, DevOps, Security, and AI Tools.
+- [Capstone projects](https://vinaykagithapu.github.io/docs/capstone/): Two runnable services in one repository — support-agent (LLMOps) and checkout-api (DevOps).
 - [Blog index](https://vinaykagithapu.github.io/blog/): All articles, newest first, with tags and RSS/Atom feeds.
 - [About](https://vinaykagithapu.github.io/about/): Bio, current role, previous experience, and technical focus areas.
 - [Projects](https://vinaykagithapu.github.io/projects/): Selected hands-on work with tech stacks and highlights.
@@ -54,6 +55,14 @@ A nine-part guide to DeepSeek Harness (`dsh`), DeepSeek's open-source agent harn
 - [Automation and SDKs](https://vinaykagithapu.github.io/docs/ai-tools/deepseek-harness/automation-and-sdk/): Headless CI with JSON events, Python and TypeScript SDKs, ACP, schedules, webhooks, and reverse proxies.
 - [Use Cases](https://vinaykagithapu.github.io/docs/ai-tools/deepseek-harness/use-cases/): Eight practical patterns, from repo triage to plugin products.
 - [Troubleshooting](https://vinaykagithapu.github.io/docs/ai-tools/deepseek-harness/troubleshooting/): Install, model, workspace, sandbox, plugin, and upgrade failures.
+
+## Capstones
+
+- [Capstone Projects](https://vinaykagithapu.github.io/docs/capstone/): Two runnable capstone projects in one repository — support-agent (LLMOps) and checkout-api (DevOps) — with verified environment and outputs.
+- [support-agent](https://vinaykagithapu.github.io/docs/capstone/support-agent/): Build, test, and run a customer-support LLM agent with retrieval, tools, guardrails, JSONL traces, a cost budget, and a 16-case eval gate — offline on a pinned Docker image.
+- [checkout-api](https://vinaykagithapu.github.io/docs/capstone/checkout-api/): Build, test, and run an idempotent checkout service — retries never double charge, declines are retryable, shipping is a state machine.
+- [Verified environment](https://vinaykagithapu.github.io/docs/capstone/environment/): OS, kernel, Docker, pinned base image digest, Python, and package versions used for the capstone runs, plus how to rebuild it.
+- [capstones repository](https://github.com/vinaykagithapu/capstones): Source code for every capstone project in one repository.
 
 ## MLOps
 
