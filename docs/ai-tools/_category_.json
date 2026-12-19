@@ -1,4 +1,8 @@
 {
   "label": "AI Tools",
-  "position": 4
+  "position": 4,
+  "link": {
+    "type": "doc",
+    "id": "ai-tools/index"
+  }
 }

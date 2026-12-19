@@ -57,7 +57,7 @@ A nine-part guide to DeepSeek Harness (`dsh`), DeepSeek's open-source agent harn
 
 ## MLOps
 
-- [MLOps category](https://vinaykagithapu.github.io/docs/category/mlops/): Overview of the MLOps track.
+- [MLOps track](https://vinaykagithapu.github.io/docs/mlops/): Three parts and 56 pages — MLOps Fundamentals (8), Data Preparation (7), and LLMOps (8 modules, 41 pages) — all on the running example support-agent.
 - [MLOps Fundamentals](https://vinaykagithapu.github.io/docs/category/mlops-fundamentals/): Core concepts, roles, lifecycle, and architecture.
 - [Getting Started with MLOps](https://vinaykagithapu.github.io/docs/mlops/mlops-fundamentals/getting-started/): What MLOps is and why it matters.
 - [Building an ML Engineering Team](https://vinaykagithapu.github.io/docs/mlops/mlops-fundamentals/building-ml-team/): Staffing and structuring an ML team.
