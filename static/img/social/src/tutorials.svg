@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ogTitle ogDesc">
+  <title id="ogTitle">Tutorials — Vinay Kagithapu</title>
+  <desc id="ogDesc">A social card for the Tutorials hub: 175 production-grade pages across MLOps, DevOps, Security, and AI Tools.</desc>
+  <defs>
+    <style>
+      text { font-family: "InterVar", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2.4px; fill: #64748b; }
+      .title { font-size: 76px; font-weight: 780; fill: #f8fafc; letter-spacing: -1.5px; }
+      .sub { font-size: 23px; fill: #94a3b8; }
+      .chip { font-size: 15px; fill: #cbd5e1; }
+      .stat { font-size: 140px; font-weight: 800; fill: url(#tutGrad); letter-spacing: -4px; }
+      .statl { font-size: 13px; font-weight: 700; letter-spacing: 2.6px; fill: #64748b; }
+      .foot { font-size: 15px; fill: #475569; }
+    </style>
+    <linearGradient id="tutGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0b1020"/>
+  <circle cx="1080" cy="140" r="340" fill="url(#glowA)"/>
+  <circle cx="1000" cy="580" r="260" fill="url(#glowB)"/>
+  <line x1="0" y1="96" x2="1200" y2="96" stroke="#1e293b" stroke-opacity="0.5"/>
+  <line x1="0" y1="534" x2="1200" y2="534" stroke="#1e293b" stroke-opacity="0.5"/>
+
+  <rect x="72" y="140" width="5" height="396" rx="2.5" fill="url(#tutGrad)"/>
+
+  <text x="100" y="180" class="eyebrow">VINAY KAGITHAPHU · TUTORIALS</text>
+  <text x="100" y="288" class="title">Tutorials</text>
+  <text x="100" y="348" class="sub">Production-grade guides on MLOps, DevOps,</text>
+  <text x="100" y="382" class="sub">Security, and the AI tools that build them.</text>
+
+  <rect x="100" y="432" width="112" height="42" rx="21" fill="#101728" stroke="#334155"/>
+  <text x="156" y="459" class="chip" text-anchor="middle">MLOps</text>
+  <rect x="224" y="432" width="118" height="42" rx="21" fill="#101728" stroke="#334155"/>
+  <text x="283" y="459" class="chip" text-anchor="middle">DevOps</text>
+  <rect x="354" y="432" width="122" height="42" rx="21" fill="#101728" stroke="#334155"/>
+  <text x="415" y="459" class="chip" text-anchor="middle">Security</text>
+  <rect x="488" y="432" width="124" height="42" rx="21" fill="#101728" stroke="#334155"/>
+  <text x="550" y="459" class="chip" text-anchor="middle">AI Tools</text>
+
+  <text x="1120" y="300" class="stat" text-anchor="end">175</text>
+  <text x="1120" y="338" class="statl" text-anchor="end">PAGES · 4 TRACKS</text>
+
+  <text x="100" y="580" class="foot">vinaykagithapu.github.io</text>
+</svg>

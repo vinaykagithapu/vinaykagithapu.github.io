@@ -11,9 +11,9 @@ const QuickLinks = [
     description: 'Back to the front page',
   },
   {
-    to: '/docs/intro',
+    to: '/docs/',
     label: 'Tutorials',
-    description: 'MLOps, DevOps, DevSecOps & the OpenCode Guide',
+    description: 'MLOps, DevOps, Security & AI Tools',
   },
   {
     to: '/projects',
@@ -47,7 +47,7 @@ export default function NotFound() {
               <Link className="button button--primary button--lg" to="/">
                 Back to Home
               </Link>
-              <Link className="button button--secondary button--lg" to="/docs/intro">
+              <Link className="button button--secondary button--lg" to="/docs/">
                 Browse Tutorials
               </Link>
             </div>

@@ -4,13 +4,13 @@
 
 This site is organized into three main areas:
 
-- **Tutorials** — step-by-step guides on MLOps, DevOps, DevSecOps, Security, and complete AI-tools guides for OpenCode, Herdr, and DeepSeek Harness, all written from production platform experience.
+- **Tutorials** — step-by-step guides on MLOps, DevOps, Security, and AI Tools — OpenCode, Herdr, DeepSeek Harness, Hex, Cursor, and Claude Code — all written from production platform experience.
 - **Blog** — long-form articles on the AI ecosystem, CNCF/cloud-native stacks, and practical AI agents.
 - **Profile** — background, experience, technical focus areas, and selected projects.
 
 ## Start here
 
-- [Tutorials home](https://vinaykagithapu.github.io/docs/intro/): Entry point to all tutorial tracks — MLOps, DevOps, DevSecOps, Security, and AI Tools.
+- [Tutorials home](https://vinaykagithapu.github.io/docs/): Entry point to all tutorial tracks — MLOps, DevOps, Security, and AI Tools.
 - [Blog index](https://vinaykagithapu.github.io/blog/): All articles, newest first, with tags and RSS/Atom feeds.
 - [About](https://vinaykagithapu.github.io/about/): Bio, current role, previous experience, and technical focus areas.
 - [Projects](https://vinaykagithapu.github.io/projects/): Selected hands-on work with tech stacks and highlights.
@@ -73,15 +73,18 @@ A nine-part guide to DeepSeek Harness (`dsh`), DeepSeek's open-source agent harn
 - [Streaming Datasets](https://vinaykagithapu.github.io/docs/mlops/data-preparation/streaming-datasets/): Working with continuously arriving data.
 - [Feature Stores](https://vinaykagithapu.github.io/docs/mlops/data-preparation/feature-stores/): Managing and serving features consistently.
 - [Data Pipeline Orchestration](https://vinaykagithapu.github.io/docs/mlops/data-preparation/data-pipeline-orchestration/): Scheduling and coordinating pipelines.
+- [The LLMOps track](https://vinaykagithapu.github.io/docs/mlops/llmops/track-map/): Eight modules, 40 pages, and one running example, support-agent — from why LLMOps exists to research on the open web.
 
-## DevOps, DevSecOps & Security
+## DevOps
 
-- [DevOps category](https://vinaykagithapu.github.io/docs/category/devops/): CI/CD, infrastructure as code, Docker, and Kubernetes.
-- [Getting Started with DevOps](https://vinaykagithapu.github.io/docs/devops/getting-started/): Foundational DevOps practices.
-- [DevSecOps category](https://vinaykagithapu.github.io/docs/category/devsecops/): Integrating security into the development lifecycle.
-- [Getting Started with DevSecOps](https://vinaykagithapu.github.io/docs/devsecops/getting-started/): Secure coding and security automation basics.
-- [Security category](https://vinaykagithapu.github.io/docs/category/security/): Cloud, container, and application security deep dives.
-- [Getting Started with Security](https://vinaykagithapu.github.io/docs/security/getting-started/): Core security concepts and best practices.
+- [DevOps track](https://vinaykagithapu.github.io/docs/devops/): Nine modules on the delivery loop, containers, CI/CD, infrastructure as code, Kubernetes, GitOps, observability, reliability, and platform engineering — on checkout-api.
+- [What is DevOps?](https://vinaykagithapu.github.io/docs/devops/foundations/what-is-devops/): The delivery loop, the Three Ways, and DORA metrics.
+
+## Security
+
+- [Security overview](https://vinaykagithapu.github.io/docs/security/): Two strands — securing AI agents, and the pipeline that gives them their authority.
+- [The Securing AI Agents track](https://vinaykagithapu.github.io/docs/security/securing-ai-agents/track-map/): Seven modules, 36 pages — threat model, prompt injection, tool and action security, data protection, agent identity, guardrails, and the security program, on support-agent.
+- [Securing the Pipeline](https://vinaykagithapu.github.io/docs/security/pipeline-security/): The trust boundary around the CI/CD system: OIDC identity, provenance gates, log hygiene, and tested break-glass.
 
 ## Blog
 

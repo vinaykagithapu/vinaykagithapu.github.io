@@ -89,7 +89,7 @@ function HomepageHeader() {
               <Link className="button button--secondary button--lg" to="/about">
                 About Me
               </Link>
-              <Link className="button button--secondary button--lg" to="/docs/intro">
+              <Link className="button button--secondary button--lg" to="/docs/">
                 Tutorials
               </Link>
             </div>

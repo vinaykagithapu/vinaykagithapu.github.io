@@ -72,6 +72,7 @@ const config = {
       '@docusaurus/plugin-client-redirects',
       {
         redirects: [
+          { from: '/docs/intro', to: '/docs/' },
           { from: '/docs/devops/getting-started', to: '/docs/devops/' },
           { from: '/docs/category/devops', to: '/docs/devops/' },
           { from: '/docs/security/getting-started', to: '/docs/security/' },
@@ -191,7 +192,7 @@ const config = {
             items: [
               {
                 label: 'Tutorials',
-                to: '/docs/intro',
+                to: '/docs/',
               },
               {
                 label: 'RSS Feed',

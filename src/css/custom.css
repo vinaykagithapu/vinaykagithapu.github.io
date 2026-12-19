@@ -237,7 +237,7 @@ a {
 /* ------------------------------------------------------------------ */
 .track-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 1.25rem;
   margin: 1.5rem 0 2.5rem;
 }
@@ -305,6 +305,33 @@ a {
   font-weight: 600;
 }
 
+.track-kicker {
+  margin-bottom: 0.3rem;
+  color: var(--ifm-color-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.track-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-top: 1rem;
+}
+
+.track-actions a {
+  color: var(--ifm-color-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.track-actions a:hover {
+  text-decoration: underline;
+}
+
 /* ------------------------------------------------------------------ */
 /* Tables, admonitions, blockquotes, code                             */
 /* ------------------------------------------------------------------ */
@@ -339,6 +366,31 @@ table {
 /* Match raster and vector figures to the site's card radius. */
 .markdown img {
   border-radius: 0.6rem;
+}
+
+/* Hub curriculum map: full width, horizontally scrollable on small screens
+   so the labels stay legible instead of shrinking to fit. */
+.doc-map {
+  margin: 1.5rem 0;
+}
+
+.doc-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+}
+
+@media (max-width: 996px) {
+  .doc-map {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .doc-map img {
+    min-width: 720px;
+    max-width: none;
+  }
 }
 
 th {
@@ -544,6 +596,10 @@ code {
 
 .site-hero > *:nth-child(4) {
   animation-delay: 0.24s;
+}
+
+.site-hero > *:nth-child(5) {
+  animation-delay: 0.32s;
 }
 
 .site-eyebrow {
