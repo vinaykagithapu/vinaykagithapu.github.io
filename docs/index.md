@@ -14,18 +14,20 @@ hide_title: true
 
 <h1 className="site-hero-title">Learn by building <span className="site-gradient-text">the real system</span></h1>
 
-<p className="site-hero-lead">Four connected sections — <strong>MLOps</strong>, <strong>DevOps</strong>, <strong>Security</strong>, and <strong>AI Tools</strong> — written from production practice. Every track runs on one real system, starts from the failure it prevents, draws the model, and ends with something you can run.</p>
+<p className="site-hero-lead">Four connected sections — <strong>MLOps</strong>, <strong>DevOps</strong>, <strong>Security</strong>, and <strong>AI Tools</strong> — written from production practice. Every track runs on one real system, starts from the failure it prevents, draws the model, and ends with something you can run — then the capstones give you the code.</p>
 
 <div className="site-hero-chips" aria-label="Sections and page counts">
   <span className="site-hero-chip">MLOps · 56 pages</span>
   <span className="site-hero-chip">DevOps · 45 pages</span>
   <span className="site-hero-chip">Security · 38 pages</span>
   <span className="site-hero-chip">AI Tools · 36 pages</span>
+  <span className="site-hero-chip">Capstones · 2 projects</span>
 </div>
 
 <div className="site-hero-actions">
   <a className="button button--primary button--lg" href="#start-by-role">Start by role</a>
   <a className="button button--secondary button--lg" href="#the-curriculum-map">See the curriculum map</a>
+  <a className="button button--secondary button--lg" href="/docs/capstone/">Run the capstones</a>
 </div>
 
 </div>
@@ -115,10 +117,28 @@ Pick the card that sounds like your job. Each one links to the first page of the
   </span>
 </div>
 
+<div className="track-card">
+  <span className="track-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" />
+      <path d="m4 7.5 8 4.5 8-4.5" />
+      <path d="M12 12v9" />
+    </svg>
+  </span>
+  <span className="track-kicker">Hands-on builder</span>
+  <span className="track-title">Capstones</span>
+  <span className="track-text">Two complete services in one repository — <code>support-agent</code> and <code>checkout-api</code> — with source, tests, evals, a pinned Docker image, and the exact verified environment. Build them, break them, and reproduce every output.</span>
+  <span className="track-actions">
+    <a href="/docs/capstone/support-agent/">Start with support-agent →</a>
+    <a href="/docs/capstone/">All capstone projects</a>
+  </span>
+</div>
+
 </div>
 
 ## What's new
 
+- **[Capstone Projects](/docs/capstone/)** — Two runnable services in one repository: `support-agent` (LLMOps) and `checkout-api` (DevOps), with source, tests, an eval gate, smoke scripts, and the exact verified environment.
 - **[Securing AI Agents](/docs/security/securing-ai-agents/track-map/)** — Seven modules, 36 pages: the agent threat model, prompt injection, tool and action security, data protection, agent identity, guardrails, and the security program.
 - **[Securing the Pipeline](/docs/security/pipeline-security/)** — One page on the CI/CD system that holds the credentials: OIDC identity, provenance gates, log hygiene, and a tested break-glass plan.
 - **[LLMOps](/docs/mlops/llmops/track-map/)** — Eight modules on taking an LLM application from demo to production, all on `support-agent`.
