@@ -56,6 +56,25 @@ npm run start
 └── sidebars.js
 ```
 
+## Link checks
+
+Docusaurus fails the build on broken internal links (`onBrokenLinks: 'throw'`).
+Outbound links are checked separately against the production build:
+
+```bash
+npm run build
+npm run audit:links                              # prints a summary
+npm run audit:links -- --report link-audit.md    # also writes a Markdown report
+npm run audit:links -- --limit 10 --verbose      # quick smoke test
+```
+
+The script deduplicates every external `http(s)` URL across `build/**/*.html`,
+ignores loopback/private addresses used as examples, and separates genuinely
+broken targets from responses that need a manual look (bot protection, rate
+limits, timeouts). The monthly
+[`link-audit`](.github/workflows/link-audit.yml) workflow runs the same audit
+and opens or updates a single issue with the latest report.
+
 ## Deployment
 
 Deploy is handled by the `.opencode/skills/site-publish` skill (feature branch →
