@@ -3,6 +3,7 @@ sidebar_position: 1
 slug: /ai-tools
 title: AI Tools
 description: A curated guide to AI coding tools — OpenCode, Herdr, DeepSeek Harness, Hex, Cursor, Claude Code, and how to choose the right one for your workflow.
+image: /img/social/ai-tools.png
 ---
 
 # AI Tools

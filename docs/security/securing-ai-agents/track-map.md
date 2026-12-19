@@ -3,6 +3,7 @@ sidebar_position: 0
 slug: track-map
 title: The Securing AI Agents Track
 description: "A map of the Security track — seven modules, thirty-six pages, and one argument: reduce the authority before you add detection."
+image: /img/social/security.png
 ---
 
 # The Securing AI Agents Track

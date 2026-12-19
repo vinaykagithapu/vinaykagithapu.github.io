@@ -2,6 +2,7 @@
 sidebar_position: 1
 title: "Getting Started"
 description: "Understanding why data collection and preparation is the foundation of successful ML systems"
+image: /img/social/mlops.png
 ---
 
 # Getting Started
