@@ -3,6 +3,7 @@ sidebar_position: 2
 slug: pipeline-security
 title: Securing the Pipeline
 description: CI holds the credentials, runs code from pull requests, and can deploy. Securing it is a boundary problem, not a scanner problem.
+image: /img/social/security.png
 ---
 
 # Securing the Pipeline

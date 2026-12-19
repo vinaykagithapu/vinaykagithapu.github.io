@@ -3,6 +3,7 @@ sidebar_position: 0
 slug: track-map
 title: The LLMOps Track
 description: A map of the LLMOps track — eight modules, forty pages, and the order that makes them one system instead of eight topics.
+image: /img/social/mlops.png
 ---
 
 # The LLMOps Track

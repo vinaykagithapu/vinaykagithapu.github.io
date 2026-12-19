@@ -4,6 +4,7 @@ slug: /devops
 sidebar_label: Overview
 title: DevOps
 description: A hands-on DevOps track — the delivery loop, DORA metrics, containers, CI/CD, infrastructure as code, Kubernetes, GitOps, observability, and platform engineering.
+image: /img/social/devops.png
 ---
 
 # DevOps

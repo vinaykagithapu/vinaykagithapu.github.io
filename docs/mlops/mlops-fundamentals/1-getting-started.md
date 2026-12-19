@@ -2,6 +2,7 @@
 sidebar_position: 1
 title: "Getting Started"
 description: "An introduction to MLOps - bridging the gap between Machine Learning and Operations to deploy and maintain production ML systems reliably"
+image: /img/social/mlops.png
 ---
 
 # Getting Started

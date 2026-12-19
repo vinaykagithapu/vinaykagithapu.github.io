@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ogTitle ogDesc">
+  <title id="ogTitle">Security — Vinay Kagithapu tutorials</title>
+  <desc id="ogDesc">A social card for the Security section: a seven-module track on securing AI agents, plus the pipeline that gives them their authority.</desc>
+  <defs>
+    <style>
+      text { font-family: "InterVar", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2.4px; fill: #64748b; }
+      .title { font-size: 76px; font-weight: 780; fill: #f8fafc; letter-spacing: -1.5px; }
+      .sub { font-size: 23px; fill: #94a3b8; }
+      .chip { font-size: 15px; fill: #cbd5e1; }
+      .stat { font-size: 140px; font-weight: 800; fill: #fb7185; letter-spacing: -4px; }
+      .statl { font-size: 13px; font-weight: 700; letter-spacing: 2.6px; fill: #64748b; }
+      .foot { font-size: 15px; fill: #475569; }
+    </style>
+    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fb7185" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#fb7185" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fb7185" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#fb7185" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0b1020"/>
+  <circle cx="1080" cy="140" r="340" fill="url(#glowA)"/>
+  <circle cx="1000" cy="580" r="260" fill="url(#glowB)"/>
+  <line x1="0" y1="96" x2="1200" y2="96" stroke="#1e293b" stroke-opacity="0.5"/>
+  <line x1="0" y1="534" x2="1200" y2="534" stroke="#1e293b" stroke-opacity="0.5"/>
+
+  <rect x="72" y="140" width="5" height="396" rx="2.5" fill="#fb7185"/>
+
+  <text x="100" y="180" class="eyebrow">VINAY KAGITHAPHU · TUTORIALS</text>
+  <text x="100" y="288" class="title">Security</text>
+  <text x="100" y="348" class="sub">Securing AI agents — and the pipeline that</text>
+  <text x="100" y="382" class="sub">gives them their authority.</text>
+
+  <rect x="100" y="432" width="200" height="42" rx="21" fill="#101728" stroke="#334155"/>
+  <text x="200" y="459" class="chip" text-anchor="middle">Agent threat model</text>
+  <rect x="312" y="432" width="180" height="42" rx="21" fill="#101728" stroke="#334155"/>
+  <text x="402" y="459" class="chip" text-anchor="middle">Prompt injection</text>
+  <rect x="504" y="432" width="146" height="42" rx="21" fill="#101728" stroke="#334155"/>
+  <text x="577" y="459" class="chip" text-anchor="middle">Tool security</text>
+  <rect x="662" y="432" width="102" height="42" rx="21" fill="#101728" stroke="#334155"/>
+  <text x="713" y="459" class="chip" text-anchor="middle">Identity</text>
+
+  <text x="1120" y="300" class="stat" text-anchor="end">38</text>
+  <text x="1120" y="338" class="statl" text-anchor="end">PAGES</text>
+
+  <text x="100" y="580" class="foot">vinaykagithapu.github.io</text>
+</svg>

@@ -4,6 +4,7 @@ slug: /security
 sidebar_label: Overview
 title: Security
 description: Security for systems that can act — a seven-module track on securing AI agents, and the pipeline that gives them their authority.
+image: /img/social/security.png
 ---
 
 # Security
