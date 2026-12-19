@@ -43,7 +43,7 @@ const ProjectList = [
       'MLOps, DevOps, and Security tracks',
       'RSS + Atom feeds — subscribe and never miss a post',
     ],
-    to: '/docs/intro',
+    to: '/docs/',
     linkLabel: 'Browse ↗',
   },
 ];
@@ -107,7 +107,7 @@ export default function Projects() {
             ))}
           </div>
           <div className="site-hero-actions">
-            <Link className="button button--primary button--lg" to="/docs/intro">
+            <Link className="button button--primary button--lg" to="/docs/">
               Browse tutorials
             </Link>
             <Link
