@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 590" role="img" aria-labelledby="relTitle relDesc">
+  <title id="relTitle">Resilient model calls: retry, circuit breaker, deterministic fallback</title>
+  <desc id="relDesc">A reliability diagram for the support-agent composer. A customer question enters a ResilientLLM wrapper that calls an OpenAI-compatible primary provider with a 20 second timeout, up to 2 retries, exponential backoff of 0.25 seconds then 0.5 seconds, and a circuit breaker that opens after 5 consecutive failures for a 30 second cooldown. While the circuit is open the provider is not called. The retry sequence shows attempt 1 fails with TimeoutError and waits 0.25 seconds, attempt 2 fails and waits 0.5 seconds, attempt 3 fails, and then the wrapper uses a deterministic fallback FakeLLM that still cites evidence, returns a grounded answer, and marks the response degraded true with fallback_reason provider_error:ConnectError or circuit_open. A verified outage run with an unreachable provider shows two calls falling back with the order status answer still correct, retries_total 4, provider_failures_total 2, circuit_opens_total 1, and fallbacks_total 2. After the cooldown the circuit closes and the next request tries the provider again.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .box-h { font-size: 12px; font-weight: 700; fill: #f8fafc; }
+      .box-s { font-size: 8.8px; fill: #cbd5e1; }
+      .box-m { font-size: 8.4px; fill: #94a3b8; }
+      .eyebrow { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #22d3ee; }
+      .eyebrow-amber { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #fbbf24; }
+      .eyebrow-green { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #34d399; }
+      .panel-t { font-size: 9.2px; font-weight: 700; letter-spacing: 1.1px; fill: #94a3b8; }
+      .term { font-size: 9px; fill: #cbd5e1; }
+      .term-m { font-size: 9px; fill: #94a3b8; }
+      .good { fill: #34d399; font-weight: 700; }
+      .warn { fill: #fbbf24; font-weight: 700; }
+      .bad { fill: #fb7185; font-weight: 700; }
+      .stat-n { font-size: 16px; font-weight: 700; fill: #34d399; }
+      .stat-l { font-size: 8.2px; fill: #94a3b8; }
+      .note { font-size: 9px; fill: #64748b; }
+      .flow { stroke-dasharray: 5 6; animation: rfFlow 1.1s linear infinite; }
+      .flow-s { stroke-dasharray: 3 6; animation: rfFlow 1.2s linear infinite; }
+      .dot { animation: rfDot 1.8s ease-in-out infinite; }
+      .d1 { animation-delay: .25s; } .d2 { animation-delay: .5s; } .d3 { animation-delay: .75s; }
+      .d4 { animation-delay: 1s; }
+      .pulse { animation: rfPulse 2.2s ease-in-out infinite; }
+      @keyframes rfFlow { to { stroke-dashoffset: -22; } }
+      @keyframes rfDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+      @keyframes rfPulse { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="rfArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="rfArrowA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="rfArrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="590" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">Resilient model calls: retry, break, fall back</text>
+  <text x="32" y="62" class="sub">The agent still answers when the provider is down — and the trace says so.</text>
+
+  <!-- Row 1 -->
+  <rect x="32" y="92" width="152" height="92" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="116" class="eyebrow">REQUEST</text>
+  <text x="46" y="136" class="box-h">Question</text>
+  <text x="46" y="154" class="box-s">POST /ask</text>
+  <text x="46" y="168" class="box-m">or /ask/stream</text>
+
+  <line x1="186" y1="138" x2="206" y2="138" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#rfArrow)"/>
+  <circle cx="196" cy="138" r="2.4" fill="#22d3ee" class="dot"/>
+
+  <rect x="208" y="92" width="250" height="92" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="222" y="116" class="eyebrow">RESILIENT LLM WRAPPER</text>
+  <text x="222" y="136" class="box-h">Timeout + retries</text>
+  <text x="222" y="154" class="box-s">20s timeout · max 2 retries</text>
+  <text x="222" y="168" class="box-m">backoff 0.25s → 0.5s · transient only</text>
+
+  <line x1="460" y1="138" x2="480" y2="138" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#rfArrow)"/>
+  <circle cx="470" cy="138" r="2.4" fill="#22d3ee" class="dot d1"/>
+
+  <rect x="482" y="92" width="216" height="92" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="496" y="116" class="eyebrow">PRIMARY PROVIDER</text>
+  <text x="496" y="136" class="box-h">OpenAI-compatible</text>
+  <text x="496" y="154" class="box-s">/chat/completions</text>
+  <text x="496" y="168" class="box-m">any base URL + model name</text>
+
+  <line x1="700" y1="138" x2="720" y2="138" stroke="#fbbf24" stroke-width="1.6" class="flow-s" marker-end="url(#rfArrowA)"/>
+
+  <rect x="722" y="92" width="246" height="92" rx="10" fill="#101728" stroke="#78350f"/>
+  <text x="736" y="116" class="eyebrow-amber">CIRCUIT BREAKER</text>
+  <text x="736" y="136" class="box-h">Opens after 5 failures</text>
+  <text x="736" y="154" class="box-s">30s cooldown · no provider call</text>
+  <text x="736" y="168" class="box-m">cooldown ends → retry provider again</text>
+
+  <!-- Row 2: retry sequence -->
+  <rect x="32" y="212" width="462" height="132" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="48" y="234" class="panel-t">RETRY SEQUENCE · EACH FAILED CALL WAITS, THEN TRIES AGAIN</text>
+
+  <rect x="48" y="248" width="118" height="78" rx="8" fill="#1a1225" stroke="#78350f"/>
+  <text x="60" y="268" class="box-h">Attempt 1</text>
+  <text x="60" y="286" class="box-s bad">✕ TimeoutError</text>
+  <text x="60" y="302" class="box-m">sleep 0.25s</text>
+  <text x="60" y="315" class="box-m">retries_total += 1</text>
+
+  <line x1="168" y1="287" x2="194" y2="287" stroke="#fbbf24" stroke-width="1.4" class="flow-s" marker-end="url(#rfArrowA)"/>
+
+  <rect x="196" y="248" width="118" height="78" rx="8" fill="#1a1225" stroke="#78350f"/>
+  <text x="208" y="268" class="box-h">Attempt 2</text>
+  <text x="208" y="286" class="box-s bad">✕ TimeoutError</text>
+  <text x="208" y="302" class="box-m">sleep 0.5s</text>
+  <text x="208" y="315" class="box-m">retries_total += 2</text>
+
+  <line x1="316" y1="287" x2="342" y2="287" stroke="#fbbf24" stroke-width="1.4" class="flow-s" marker-end="url(#rfArrowA)"/>
+
+  <rect x="344" y="248" width="134" height="78" rx="8" fill="#1a1225" stroke="#78350f"/>
+  <text x="356" y="268" class="box-h">Attempt 3</text>
+  <text x="356" y="286" class="box-s bad">✕ TimeoutError</text>
+  <text x="356" y="302" class="box-m">record failure</text>
+  <text x="356" y="315" class="box-m">give up → fallback</text>
+
+  <!-- Row 2: fallback -->
+  <rect x="510" y="212" width="458" height="132" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="526" y="234" class="panel-t">WHEN IT STILL FAILS · HONEST FALLBACK, NOT A FAKE SUCCESS</text>
+  <text x="526" y="258" class="box-s">FakeLLM composes from the same evidence and still cites chunks.</text>
+
+  <rect x="526" y="272" width="426" height="54" rx="8" fill="#0b1424" stroke="#22304a"/>
+  <text x="540" y="292" class="term"><tspan class="good">degraded: true</tspan>   <tspan class="term-m">model: fake-policy-v1</tspan></text>
+  <text x="540" y="310" class="term">fallback_reason: <tspan class="warn">provider_error:ConnectError</tspan>  <tspan class="term-m">or circuit_open</tspan></text>
+
+  <!-- Verified outage run -->
+  <rect x="32" y="364" width="936" height="158" rx="12" fill="#101728" stroke="#22304a"/>
+  <text x="48" y="388" class="eyebrow-green">VERIFIED OUTAGE RUN · PROVIDER URL POINTING AT AN UNREACHABLE PORT · FAILURE THRESHOLD 2</text>
+
+  <rect x="48" y="402" width="592" height="102" rx="8" fill="#0b1424" stroke="#22304a"/>
+  <text x="62" y="422" class="term-m"># call 1 · 2 retries, then fallback · HTTP 200</text>
+  <text x="62" y="438" class="term">intent=order_status <tspan class="warn">degraded=True</tspan> reason=provider_error:ConnectError</text>
+  <text x="62" y="454" class="term">Order A-1001 (Trail Runner 2) is shipped. Carrier: BlueDart. …</text>
+  <text x="62" y="474" class="term-m"># call 2 · circuit opens after threshold 2</text>
+  <text x="62" y="490" class="term">refund $45 → drafted  <tspan class="warn">degraded=True</tspan>  answer still grounded</text>
+
+  <rect x="656" y="402" width="142" height="45" rx="8" fill="#0b1424" stroke="#22304a"/>
+  <text x="670" y="424" class="stat-n">4</text>
+  <text x="670" y="439" class="stat-l">retries_total</text>
+
+  <rect x="810" y="402" width="142" height="45" rx="8" fill="#0b1424" stroke="#22304a"/>
+  <text x="824" y="424" class="stat-n">2</text>
+  <text x="824" y="439" class="stat-l">provider_failures_total</text>
+
+  <rect x="656" y="455" width="142" height="45" rx="8" fill="#0b1424" stroke="#22304a"/>
+  <text x="670" y="477" class="stat-n">1</text>
+  <text x="670" y="492" class="stat-l">circuit_opens_total</text>
+
+  <rect x="810" y="455" width="142" height="45" rx="8" fill="#0b1424" stroke="#22304a"/>
+  <text x="824" y="477" class="stat-n">2</text>
+  <text x="824" y="492" class="stat-l">fallbacks_total</text>
+
+  <text x="48" y="538" class="note">Non-transient errors (for example a 4xx validation error) are not retried. After cooldown_s the circuit closes and the provider is tried again.</text>
+  <text x="48" y="556" class="note">degraded and fallback_reason appear in the answer, the llm.compose span, and the JSONL trace; the access log keeps the request id and replica.</text>
+</svg>

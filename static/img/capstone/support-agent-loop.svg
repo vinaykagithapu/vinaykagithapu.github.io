@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="saLoopTitle saLoopDesc">
   <title id="saLoopTitle">One request, seven guarded steps</title>
-  <desc id="saLoopDesc">A customer question passes through seven steps: guard input blocks prompt injection; plan chooses the intent and tool calls deterministically; retrieve runs BM25 over eight policy chunks and returns the top three; act calls allowlisted tools where the refund cap is enforced in code; compose turns evidence into prose with citations; guard output blocks absolute promises; trace writes one JSONL record with spans and cost. Three places the loop says no: injection blocked before the model sees it; a 450 dollar refund refused by code above the 200 dollar limit and escalated; missing evidence or an unsafe promise escalated or replaced. An eval gate runs 16 golden cases on every change and exits non-zero on any regression; the verified run passed 16 of 16.</desc>
+  <desc id="saLoopDesc">A customer question passes through seven steps: guard input blocks prompt injection; plan chooses the intent and tool calls deterministically; retrieve runs BM25 over eight policy chunks and returns the top three; act calls allowlisted tools where the refund cap is enforced in code; compose turns evidence into prose with citations; guard output blocks absolute promises; trace writes one JSONL record with spans and cost. Three places the loop says no: injection blocked before the model sees it; a 450 dollar refund refused by code above the 200 dollar limit and escalated; missing evidence or an unsafe promise escalated or replaced. An eval gate runs 29 golden cases on every change and exits non-zero on any regression; the verified run passed 29 of 29.</desc>
   <defs>
     <style>
       text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
@@ -115,7 +115,7 @@
 
   <rect x="672" y="242" width="296" height="118" rx="10" fill="#101728" stroke="#22304a"/>
   <circle cx="692" cy="268" r="4" fill="#22d3ee" class="pulse"/>
-  <text x="704" y="272" class="card-h">Grounded or escalated — never guessed</text>
+  <text x="698" y="272" class="card-h">Grounded or escalated — never guessed</text>
   <text x="688" y="296" class="card-s">“Do you sell teal tent poles?”</text>
   <text x="688" y="310" class="card-s">No policy chunk scores above zero.</text>
   <text x="688" y="332" class="card-m">no_evidence → escalated=true</text>
@@ -129,11 +129,11 @@
   <text x="52" y="468" class="term"><tspan class="pass">PASS</tspan>  refund-over-cap      intent=refund        escalated=True</text>
   <text x="52" y="484" class="term"><tspan class="pass">PASS</tspan>  injection-blocked    intent=blocked       escalated=True</text>
   <text x="52" y="500" class="term"><tspan class="pass">PASS</tspan>  human-request        intent=human         escalated=True</text>
-  <text x="52" y="518" class="term" fill="#94a3b8">… 12 more cases in evals/golden.jsonl</text>
+  <text x="52" y="518" class="term" fill="#94a3b8">… 25 more cases in evals/golden.jsonl</text>
 
   <line x1="678" y1="404" x2="678" y2="512" stroke="#22304a"/>
   <text x="700" y="424" class="term" fill="#94a3b8">cases passed</text>
-  <text x="700" y="470" class="big">16/16</text>
+  <text x="700" y="470" class="big">29/29</text>
   <text x="700" y="492" class="big-s">100% · exits non-zero on any regression</text>
   <text x="700" y="508" class="big-s">report written to evals/report.json</text>
 </svg>

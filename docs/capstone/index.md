@@ -1,128 +1,171 @@
 ---
 sidebar_position: 1
 slug: /capstone
-sidebar_label: Overview
-title: Capstone Projects
-description: Two runnable capstone projects in one repository — support-agent (LLMOps) and checkout-api (DevOps) — verified on a recorded platform and reproducible with Docker.
+sidebar_label: Start here
+title: The LLMOps Capstone
+description: One complete, production-grade capstone project — support-agent — in seven stages from first run to load-balanced production, with verified tests, evals, auth, resilience, metrics, and load numbers.
 ---
 
-# Capstone Projects
+# The LLMOps Capstone
 
-Reading a track gets you the model. A capstone makes you ship the system. Every
-project here is a real, small service with source code, tests, a Docker image,
-and a recorded environment — so you can build it, watch it behave, break it on
-purpose, and reproduce the exact run that was verified.
+One project. Seven stages. From a single customer question to a load-balanced
+service with auth, rate limits, retries, a circuit breaker, traces, metrics,
+and CI.
 
-All projects live in **one** repository:
-[`vinaykagithapu/capstones`](https://github.com/vinaykagithapu/capstones).
+The capstone is **`support-agent`**, a customer-support LLM agent for a
+fictional retailer. It answers questions about orders, delivery, refunds,
+warranty, and policy — grounded in a small policy corpus, allowed to use a
+fixed set of tools, and blocked or escalated whenever a request goes beyond
+what the code permits. It is the running example from the
+[LLMOps track](/docs/mlops/llmops/track-map/) turned into something you can
+build, test, break, and run.
+
+Everything lives in one repository:
+[`vinaykagithapu/support-agent-capstone`](https://github.com/vinaykagithapu/support-agent-capstone).
 
 <figure className="doc-map">
   <img
-    src="/img/capstone/capstone-map.svg"
-    alt="Animated map: one GitHub repository, vinaykagithapu/capstones, branches into two projects. support-agent is the LLMOps capstone with BM25 retrieval, three tools, guardrails, JSONL traces, and a 16-case eval gate, verified with 29 tests and 16/16 evals. checkout-api is the DevOps capstone with idempotent orders, no double charge, 402 retries, a shipping state machine, and Prometheus metrics, verified with 9 tests. A footer band records Ubuntu 26.04.1 LTS, Docker 29.1.3, python:3.13-slim, Python 3.13.18, FastAPI 0.168.3, Uvicorn 0.58.0, and pytest 9.2.0."
+    src="/img/capstone/roadmap.svg"
+    alt="Animated seven-stage roadmap for support-agent: Stage 1 Run it builds the pinned image and runs 46 tests and 29 evals; Stage 2 Ground it retrieves policy chunks with citations; Stage 3 Safe actions enforces the $200 refund cap in code with guardrails; Stage 4 Observe it writes JSONL traces, JSON access logs, Prometheus metrics, and feedback; Stage 5 Harden it adds API keys, rate limits, retries, a circuit breaker, and deterministic fallback; Stage 6 Scale it runs nginx and 3 stateless replicas at 162.6 requests per second; Stage 7 Ship it covers CI/CD, runbook, and production checklist. Footer records 46 tests passed, 29 of 29 evals, 6 orders, 8 policy chunks, and a 3-replica load test at 162.6 requests per second with p95 2.2 seconds."
   />
 </figure>
 
-## The projects
+## Start here: the seven stages
 
-| Project | Capstone for | What it proves | Verified run |
-|---|---|---|---|
-| **[support-agent](/docs/capstone/support-agent/)** | [MLOps / LLMOps](/docs/mlops/) | Guardrails, retrieval, tools with a code-enforced limit, traces, cost accounting, an eval gate, and an HTTP API | 29 tests · 16/16 evals · live smoke |
-| **[checkout-api](/docs/capstone/checkout-api/)** | [DevOps](/docs/devops/) | Idempotent orders and payments, a declined-card retry, a shipping state machine, JSON logs, Prometheus metrics | 9 tests · live smoke |
+Each stage builds on the last. Do them in order the first time — every stage
+ends with a working system, tests, and a verified command you can run.
 
-Both projects run **offline**. `support-agent` uses a deterministic fake model
-by default, so there is no API key to set; swap in an OpenAI-compatible endpoint
-when you want a real model in the loop. `checkout-api` keeps state in memory —
-it is built to teach the delivery and reliability behaviors, not to be a
-production payment system.
+<div className="stage-grid">
 
-## One repository, many projects
+<a className="stage-card" href="/docs/capstone/stage-1-run-it/">
+  <span className="stage-num">Stage 1 · basics</span>
+  <span className="stage-title">Run it</span>
+  <span className="stage-desc">Build the pinned Docker image, run 46 tests and the 29-case eval gate, ask a question, stream the answer, and read the first trace.</span>
+  <span className="stage-more">Start Stage 1 →</span>
+</a>
+
+<a className="stage-card" href="/docs/capstone/stage-2-ground-it/">
+  <span className="stage-num">Stage 2 · knowledge</span>
+  <span className="stage-title">Ground it</span>
+  <span className="stage-desc">How BM25 retrieval over 8 policy chunks works, why every claim carries a chunk citation, and how 29 golden cases guard the answers in CI.</span>
+  <span className="stage-more">Start Stage 2 →</span>
+</a>
+
+<a className="stage-card" href="/docs/capstone/stage-3-safe-actions/">
+  <span className="stage-num">Stage 3 · safety</span>
+  <span className="stage-title">Make actions safe</span>
+  <span className="stage-desc">Allowlisted tools, a $200 refund cap enforced in code, input injection blocks, PII redaction, output guards, and when the agent must escalate.</span>
+  <span className="stage-more">Start Stage 3 →</span>
+</a>
+
+<a className="stage-card" href="/docs/capstone/stage-4-observe-it/">
+  <span className="stage-num">Stage 4 · visibility</span>
+  <span className="stage-title">Observe it</span>
+  <span className="stage-desc">Replay a decision from JSONL traces, follow requests with IDs and structured logs, scrape Prometheus metrics, and close the loop with feedback.</span>
+  <span className="stage-more">Start Stage 4 →</span>
+</a>
+
+<a className="stage-card" href="/docs/capstone/stage-5-harden-it/">
+  <span className="stage-num">Stage 5 · reliability</span>
+  <span className="stage-title">Harden it</span>
+  <span className="stage-desc">API-key auth, per-client rate limits with 429 and Retry-After, timeouts and retries, a circuit breaker, and an honest deterministic fallback.</span>
+  <span className="stage-more">Start Stage 5 →</span>
+</a>
+
+<a className="stage-card" href="/docs/capstone/stage-6-scale-it/">
+  <span className="stage-num">Stage 6 · scale</span>
+  <span className="stage-title">Scale it</span>
+  <span className="stage-desc">Put nginx in front of 3 stateless replicas, run the load test, and read real throughput and latency numbers for 1 replica versus 3.</span>
+  <span className="stage-more">Start Stage 6 →</span>
+</a>
+
+<a className="stage-card" href="/docs/capstone/stage-7-ship-it/">
+  <span className="stage-num">Stage 7 · production</span>
+  <span className="stage-title">Ship it</span>
+  <span className="stage-desc">CI/CD gates, the full configuration reference, graceful shutdown, a runbook for the failures you will actually see, and a production checklist.</span>
+  <span className="stage-more">Start Stage 7 →</span>
+</a>
+
+</div>
+
+Also in this section: [all scenarios and use cases](/docs/capstone/scenarios/) and
+[the verified environment](/docs/capstone/environment/).
+
+## Verified at a glance
+
+Every number on these pages came from a real run recorded on 2026-12-19. The
+exact platform, image digest, package list, and outputs are in
+[ENVIRONMENT.md](https://github.com/vinaykagithapu/support-agent-capstone/blob/main/ENVIRONMENT.md)
+and on the [Environment page](/docs/capstone/environment/).
+
+| Check | Verified result |
+|---|---|
+| Unit and integration tests | **46 passed** inside the pinned `python:3.13-slim` image |
+| Eval gate (`evals/run_evals.py`) | **29/29 passed (100%)**, exits 1 on any regression |
+| Offline operation | deterministic `fake` composer, no API key needed |
+| Live HTTP smoke | order status, refund escalation, injection block, SSE stream, feedback, metrics |
+| Auth and rate limit | 401 without key, 200 with key, 429 + `Retry-After` on the third call at 2 rpm |
+| Provider outage | retries → deterministic fallback, `degraded: true`, circuit opens after threshold |
+| 3 replicas behind nginx (0.5 CPU each) | **162.6 req/s**, 400/400 HTTP 200, p95 **2.2 s**, split 122–147 per replica |
+| CI on GitHub Actions | workflow run success: tests, evals, live smoke, and 3-replica load test |
+
+## What is in the repository
 
 ```text
-capstones/
-├── ENVIRONMENT.md              # platform, digest, packages, verified output
-├── .github/workflows/ci.yml    # build → test → evals → live smoke
-└── projects/
-    ├── support-agent/          # app/ data/ evals/ tests/ scripts/
-    │   ├── Dockerfile  docker-compose.yml  Makefile  requirements.txt
-    │   └── README.md
-    └── checkout-api/           # app/ tests/ scripts/
-        ├── Dockerfile  docker-compose.yml  Makefile  requirements.txt
-        └── README.md
+support-agent-capstone/
+├── app/
+│   ├── agent.py        guard → plan → retrieve → act → compose → guard → trace
+│   ├── planner.py      deterministic intent routing and tool plan
+│   ├── retrieval.py    BM25 over data/policies.jsonl
+│   ├── guardrails.py   injection guard, PII redaction, unsafe-promise guard
+│   ├── tools.py        lookup_order, draft_refund (cap in code), escalate
+│   ├── llm.py          offline fake composer + OpenAI-compatible composer
+│   ├── resilience.py   timeout, retries, circuit breaker, fallback wrapper
+│   ├── tracing.py      spans, JSONL trace sink, feedback writer
+│   ├── metrics.py      Prometheus counters, latency histogram, uptime
+│   ├── ratelimit.py    per-client token bucket
+│   ├── server.py       FastAPI API, auth, streaming, access logs, probes
+│   ├── config.py       environment-driven configuration
+│   └── cli.py          terminal entry point (--demo, --json)
+├── data/
+│   ├── orders.json     6 orders, including one at the $200 refund cap
+│   └── policies.jsonl  8 policy chunks for retrieval
+├── evals/
+│   ├── golden.jsonl    29 golden cases
+│   └── run_evals.py    eval gate (exit 1 on regression, writes report.json)
+├── tests/              46 tests across agent, tools, guardrails, retrieval, resilience, rate limit, and HTTP server
+├── scripts/
+│   ├── smoke.sh        end-to-end HTTP smoke test
+│   └── load_test.py    async load test with latency percentiles and X-Served-By counts
+├── deploy/
+│   ├── nginx.conf      load balancer config with Docker DNS re-resolution
+│   └── compose.bench.yml  optional 0.5 CPU cap for fair laptop benchmarks
+├── Dockerfile          digest-pinned python:3.13-slim, non-root user
+├── docker-compose.yml  agent + nginx + shared traces volume
+├── Makefile            one command per stage
+├── requirements.txt    frozen package list
+├── ENVIRONMENT.md      exact platform, packages, outputs, load numbers
+└── .github/workflows/ci.yml  tests, evals, smoke, 3-replica scale-load job
 ```
 
-Each folder under `projects/` is self-contained: its own `Dockerfile`,
-`Makefile`, `requirements.txt`, tests, README, and smoke script. The root keeps
-the things that should stay consistent across projects — one CI workflow and
-one environment record.
+## How the project is built
 
-## The verified platform
+- **The planner and tools decide what is true and what is allowed.** The model
+  only turns evidence into prose. Swapping models changes wording, not
+  behavior, so the evals keep holding.
+- **Every safety rule lives in code, not in the prompt.** The refund cap is
+  checked inside `draft_refund`; injection is blocked before planning; PII is
+  redacted before storage and output.
+- **Every request is observable.** One JSONL trace per request, one structured
+  access log line, Prometheus counters, a latency histogram, and a feedback log
+  linked by `trace_id`.
+- **Every failure path is tested.** Attacks, over-cap refunds, missing
+  evidence, bad payloads, auth misses, rate limits, provider timeouts, open
+  circuits, and 500s all have assertions.
+- **The service is stateless.** One image, one process per container, no
+  session state in memory — scale out with `--scale agent=3`.
 
-These are not "should work" instructions. The runs were captured on this
-machine and container:
+## Next
 
-| Layer | Value |
-|---|---|
-| Host OS | Ubuntu 26.04.1 LTS (Resolute Raccoon), x86_64 |
-| Kernel | `7.0.0-44-generic` |
-| Container runtime | Docker 29.1.3 |
-| Base image | `python:3.13-slim` pinned by digest `sha256:cf20bb3f…0d2d` |
-| Python | 3.13.18 |
-| Packages | `fastapi==0.168.3`, `uvicorn==0.58.0`, `httpx==0.29.0`, `pytest==9.2.0` and pinned transitives |
-| Local virtualenv | `python3 -m venv .venv` (documented for machines that have `python3-venv`) |
-
-The full package list, why the verified run used Docker instead of a host
-virtualenv, and the commands and outputs are on the
-**[Environment](/docs/capstone/environment/)** page and in
-[`ENVIRONMENT.md`](https://github.com/vinaykagithapu/capstones/blob/main/ENVIRONMENT.md).
-
-## Reproduce any project
-
-You need Git and Docker. Nothing else.
-
-```bash
-git clone https://github.com/vinaykagithapu/capstones.git
-cd capstones/projects/support-agent
-
-docker build -t support-agent:1.0.0 .
-docker run --rm support-agent:1.0.0 python -m pytest -o addopts="" -q
-docker run --rm support-agent:1.0.0 python -m evals.run_evals
-docker run --rm support-agent:1.0.0 python -m app.cli --demo
-```
-
-```bash
-cd ../checkout-api
-
-docker build -t checkout-api:1.0.0 .
-docker run --rm checkout-api:1.0.0 python -m pytest -o addopts="" -q
-docker run -d --name checkout -p 8000:8000 checkout-api:1.0.0
-BASE_URL=http://127.0.0.1:8000 bash scripts/smoke.sh
-docker rm -f checkout
-```
-
-The expected output of each command is on the project pages, so you can compare
-your run against the verified one.
-
-## No Docker?
-
-Both projects include a `Makefile` and a pinned `requirements.txt`. On a machine
-with Python 3.11+ and `venv`:
-
-```bash
-python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
-python -m pytest
-```
-
-:::tip Read the code next to the track
-`support-agent` is the [LLMOps track](/docs/mlops/llmops/track-map/) made concrete:
-the eval gate is [Evals as CI](/docs/mlops/llmops/evals-as-ci/why-evals-are-ci/), the JSONL record
-is [Observability and Tracing](/docs/mlops/llmops/observability-and-tracing/why-agents-are-hard-to-observe/),
-and the refund cap is [Tools, Actions, and Guardrails](/docs/mlops/llmops/tools-actions-and-guardrails/why-tools-change-the-risk/).
-`checkout-api` turns the [DevOps delivery loop](/docs/devops/) into a service you
-can curl.
-:::
-
----
-
-**Next:** [support-agent walkthrough →](/docs/capstone/support-agent/) · [checkout-api walkthrough →](/docs/capstone/checkout-api/) · [verified environment →](/docs/capstone/environment/)
+Open [Stage 1 — Run it](/docs/capstone/stage-1-run-it/) to build the image and
+get your first answer.

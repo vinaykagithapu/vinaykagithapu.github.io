@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 565" role="img" aria-labelledby="scaleTitle scaleDesc">
+  <title id="scaleTitle">Scaling out: 3 stateless replicas behind nginx</title>
+  <desc id="scaleDesc">A scaling diagram for support-agent. A load generator running scripts/load_test.py sends 400 requests at concurrency 20 with a five-question mix into nginx on port 80. nginx round-robins to three identical stateless agent replicas on port 8000, which all share one traces volume. Measured results with 0.5 CPU per replica: 1 replica reached 38.9 requests per second with p50 4374.94 ms, p95 9764.07 ms, and p99 10193.43 ms; 3 replicas reached 162.6 requests per second with p50 986.79 ms, p95 2232.26 ms, and p99 2407.89 ms. All 400 requests returned HTTP 200. Traffic split across replicas: 131, 122, and 147 requests. Containers are capped at 0.5 CPU each in the benchmark override so the load generator, nginx, and replicas share a 4-thread laptop fairly.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .box-h { font-size: 12px; font-weight: 700; fill: #f8fafc; }
+      .box-s { font-size: 8.8px; fill: #cbd5e1; }
+      .box-m { font-size: 8.4px; fill: #94a3b8; }
+      .eyebrow { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #22d3ee; }
+      .eyebrow-p { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #818cf8; }
+      .eyebrow-g { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #34d399; }
+      .panel-t { font-size: 9.2px; font-weight: 700; letter-spacing: 1.1px; fill: #94a3b8; }
+      .th { font-size: 8.2px; font-weight: 700; letter-spacing: .7px; fill: #64748b; }
+      .row { font-size: 9.2px; fill: #cbd5e1; }
+      .val { font-size: 9.2px; fill: #94a3b8; }
+      .val-good { font-size: 9.2px; font-weight: 700; fill: #34d399; }
+      .gain { font-size: 8.2px; font-weight: 700; fill: #22d3ee; }
+      .bar-l { font-size: 8.8px; fill: #cbd5e1; }
+      .bar-n { font-size: 9px; font-weight: 700; fill: #f8fafc; }
+      .note { font-size: 9px; fill: #64748b; }
+      .flow { stroke-dasharray: 5 6; animation: scFlow 1.1s linear infinite; }
+      .flow-s { stroke-dasharray: 4 6; animation: scFlow 1.2s linear infinite; }
+      .dot { animation: scDot 1.8s ease-in-out infinite; }
+      .d1 { animation-delay: .2s; } .d2 { animation-delay: .4s; } .d3 { animation-delay: .6s; }
+      .d4 { animation-delay: .8s; } .d5 { animation-delay: 1s; }
+      .pulse { animation: scPulse 2.2s ease-in-out infinite; }
+      @keyframes scFlow { to { stroke-dashoffset: -22; } }
+      @keyframes scDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+      @keyframes scPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="scArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="scArrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="565" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">Scale out, not up: 3 stateless replicas behind nginx</text>
+  <text x="32" y="62" class="sub">Same image, same code, no session state. Add replicas with one flag.</text>
+
+  <!-- Load generator and nginx -->
+  <rect x="32" y="90" width="212" height="84" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="114" class="eyebrow">LOAD GENERATOR</text>
+  <text x="46" y="134" class="box-h">scripts/load_test.py</text>
+  <text x="46" y="151" class="box-s">400 requests · concurrency 20</text>
+  <text x="46" y="164" class="box-m">5-question mix · HTTP keep-alive</text>
+
+  <line x1="246" y1="132" x2="272" y2="132" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#scArrow)"/>
+  <circle cx="259" cy="132" r="2.4" fill="#22d3ee" class="dot"/>
+
+  <rect x="274" y="90" width="238" height="84" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="288" y="114" class="eyebrow">NGINX :80</text>
+  <text x="288" y="134" class="box-h">Round-robin load balancer</text>
+  <text x="288" y="151" class="box-s">Docker DNS re-resolved every 5s</text>
+  <text x="288" y="164" class="box-m">proxy_buffering off · access log → stdout</text>
+
+  <rect x="544" y="90" width="424" height="84" rx="10" fill="#101728" stroke="#4c1d95"/>
+  <text x="558" y="114" class="eyebrow-p">SHARED STATE</text>
+  <text x="558" y="134" class="box-h">traces volume · /app/traces</text>
+  <text x="558" y="151" class="box-s">traces.jsonl and feedback.jsonl across every replica</text>
+  <text x="558" y="164" class="box-m">no in-memory sessions, no sticky routing needed</text>
+
+  <!-- Fan-out bus -->
+  <line x1="393" y1="174" x2="393" y2="206" stroke="#22d3ee" stroke-width="1.5" class="flow-s"/>
+  <line x1="172" y1="206" x2="828" y2="206" stroke="#22d3ee" stroke-width="1.5" class="flow-s"/>
+  <line x1="172" y1="206" x2="172" y2="232" stroke="#22d3ee" stroke-width="1.5" class="flow-s" marker-end="url(#scArrow)"/>
+  <line x1="500" y1="206" x2="500" y2="232" stroke="#22d3ee" stroke-width="1.5" class="flow-s" marker-end="url(#scArrow)"/>
+  <line x1="828" y1="206" x2="828" y2="232" stroke="#22d3ee" stroke-width="1.5" class="flow-s" marker-end="url(#scArrow)"/>
+  <circle cx="300" cy="206" r="2.6" fill="#22d3ee" class="dot d1"/>
+  <circle cx="650" cy="206" r="2.6" fill="#22d3ee" class="dot d2"/>
+  <circle cx="172" cy="220" r="2.6" fill="#22d3ee" class="dot d3"/>
+  <circle cx="500" cy="220" r="2.6" fill="#22d3ee" class="dot d4"/>
+  <circle cx="828" cy="220" r="2.6" fill="#22d3ee" class="dot d5"/>
+
+  <!-- Replicas -->
+  <rect x="32" y="234" width="280" height="94" rx="10" fill="#101728" stroke="#164e63"/>
+  <circle cx="52" cy="254" r="3.5" fill="#34d399" class="pulse"/>
+  <text x="62" y="258" class="eyebrow">AGENT REPLICA 1</text>
+  <text x="48" y="278" class="box-h">uvicorn app.server:app :8000</text>
+  <text x="48" y="295" class="box-s">X-Served-By: 7ffa05a44c28</text>
+  <text x="48" y="312" class="box-m">served 131 / 400 requests</text>
+
+  <rect x="360" y="234" width="280" height="94" rx="10" fill="#101728" stroke="#164e63"/>
+  <circle cx="380" cy="254" r="3.5" fill="#34d399" class="pulse"/>
+  <text x="390" y="258" class="eyebrow">AGENT REPLICA 2</text>
+  <text x="376" y="278" class="box-h">uvicorn app.server:app :8000</text>
+  <text x="376" y="295" class="box-s">X-Served-By: cd738106bba4</text>
+  <text x="376" y="312" class="box-m">served 122 / 400 requests</text>
+
+  <rect x="688" y="234" width="280" height="94" rx="10" fill="#101728" stroke="#164e63"/>
+  <circle cx="708" cy="254" r="3.5" fill="#34d399" class="pulse"/>
+  <text x="718" y="258" class="eyebrow">AGENT REPLICA 3</text>
+  <text x="704" y="278" class="box-h">uvicorn app.server:app :8000</text>
+  <text x="704" y="295" class="box-s">X-Served-By: d93be07e28f0</text>
+  <text x="704" y="312" class="box-m">served 147 / 400 requests</text>
+
+  <!-- Replicas to shared traces -->
+  <line x1="312" y1="282" x2="340" y2="282" stroke="#818cf8" stroke-width="1.3" class="flow-s" marker-end="url(#scArrow)"/>
+  <line x1="640" y1="282" x2="668" y2="282" stroke="#818cf8" stroke-width="1.3" class="flow-s" marker-end="url(#scArrow)"/>
+  <text x="32" y="348" class="note">Arrows between replicas are omitted for clarity; all three mount the same named traces volume and expose 8000 only on the compose network.</text>
+
+  <!-- Measured scaling panel -->
+  <rect x="32" y="366" width="560" height="164" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="48" y="390" class="panel-t">MEASURED SCALING · 400 REQUESTS · CONCURRENCY 20 · 0.5 CPU PER REPLICA</text>
+  <line x1="48" y1="402" x2="576" y2="402" stroke="#1e293b"/>
+  <text x="48" y="420" class="th">METRIC</text>
+  <text x="292" y="420" class="th">1 REPLICA</text>
+  <text x="446" y="420" class="th">3 REPLICAS</text>
+
+  <text x="48" y="442" class="row">Throughput</text>
+  <text x="292" y="442" class="val">38.9 req/s</text>
+  <text x="446" y="442" class="val-good">162.6 req/s</text>
+  <text x="532" y="442" class="gain">4.2×</text>
+
+  <text x="48" y="462" class="row">Wall time</text>
+  <text x="292" y="462" class="val">10.294 s</text>
+  <text x="446" y="462" class="val-good">2.46 s</text>
+
+  <text x="48" y="482" class="row">p50 latency</text>
+  <text x="292" y="482" class="val">4,374.94 ms</text>
+  <text x="446" y="482" class="val-good">986.79 ms</text>
+
+  <text x="48" y="502" class="row">p95 / p99 latency</text>
+  <text x="292" y="502" class="val">9,764 / 10,193 ms</text>
+  <text x="446" y="502" class="val-good">2,232 / 2,408 ms</text>
+
+  <text x="48" y="520" class="note">400/400 HTTP 200 in both runs · load generator and nginx share the same 4-thread laptop</text>
+
+  <!-- Served-by panel -->
+  <rect x="608" y="366" width="360" height="164" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="624" y="390" class="panel-t">SERVED BY · X-SERVED-BY DISTRIBUTION</text>
+
+  <text x="624" y="422" class="bar-l">7ffa05a44c28</text>
+  <rect x="720" y="410" width="180" height="14" rx="4" fill="#0b1424" stroke="#1e293b"/>
+  <rect x="720" y="410" width="160" height="14" rx="4" fill="#22d3ee" opacity=".75"/>
+  <text x="912" y="422" class="bar-n">131</text>
+
+  <text x="624" y="452" class="bar-l">cd738106bba4</text>
+  <rect x="720" y="440" width="180" height="14" rx="4" fill="#0b1424" stroke="#1e293b"/>
+  <rect x="720" y="440" width="149" height="14" rx="4" fill="#818cf8" opacity=".8"/>
+  <text x="912" y="452" class="bar-n">122</text>
+
+  <text x="624" y="482" class="bar-l">d93be07e28f0</text>
+  <rect x="720" y="470" width="180" height="14" rx="4" fill="#0b1424" stroke="#1e293b"/>
+  <rect x="720" y="470" width="180" height="14" rx="4" fill="#34d399" opacity=".8"/>
+  <text x="912" y="482" class="bar-n">147</text>
+
+  <text x="624" y="512" class="note">Even split within a few requests · 400 / 400 returned HTTP 200</text>
+
+  <text x="32" y="548" class="note">Command: docker compose -f docker-compose.yml -f deploy/compose.bench.yml up -d --scale agent=3 · rate limits are per replica; share them at scale.</text>
+</svg>
