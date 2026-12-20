@@ -1,6 +1,6 @@
 ---
 sidebar_position: 9
-slug: /capstone/scenarios
+slug: /mlops/capstone/support-agent/scenarios
 title: Scenarios and use cases
 description: Every behavior the support-agent capstone covers — support answers, refund boundaries, injection, PII, provider outages, observability, scaling, and operations — with the expected result and the evidence that proves it.
 ---
@@ -213,4 +213,4 @@ A behavior that is not asserted is a behavior that will drift.
 
 ---
 
-**Next:** [The verified environment →](/docs/capstone/environment/)
+**Next:** [The verified environment →](/docs/mlops/capstone/support-agent/environment/)

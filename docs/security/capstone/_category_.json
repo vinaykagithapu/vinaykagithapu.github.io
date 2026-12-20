@@ -1,8 +1,8 @@
 {
   "label": "Capstone",
-  "position": 5,
+  "position": 4,
   "link": {
     "type": "doc",
-    "id": "capstone/index"
+    "id": "security/capstone/index"
   }
 }

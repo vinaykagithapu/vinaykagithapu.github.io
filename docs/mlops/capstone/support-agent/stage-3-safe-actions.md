@@ -1,6 +1,6 @@
 ---
 sidebar_position: 4
-slug: /capstone/stage-3-safe-actions
+slug: /mlops/capstone/support-agent/stage-3-safe-actions
 title: "Stage 3 — Make actions safe"
 description: Allowlisted tools, a $200 refund cap enforced in code, input injection blocks, PII redaction, output guards, and the escalation rules that decide when a human takes over.
 ---
@@ -247,4 +247,4 @@ over, over the balance, final sale, zero amount, and no amount supplied.
 
 ---
 
-**Next:** [Stage 4 — Observe it →](/docs/capstone/stage-4-observe-it/)
+**Next:** [Stage 4 — Observe it →](/docs/mlops/capstone/support-agent/stage-4-observe-it/)

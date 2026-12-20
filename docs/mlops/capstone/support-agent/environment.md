@@ -1,6 +1,6 @@
 ---
 sidebar_position: 10
-slug: /capstone/environment
+slug: /mlops/capstone/support-agent/environment
 title: The verified environment
 description: The exact OS, kernel, Docker and Compose versions, pinned image digests, Python and package versions, CI runs, and measured load-test numbers behind the support-agent capstone — plus how to rebuild them.
 ---
@@ -13,7 +13,7 @@ numbers so you can reproduce the result — or see exactly where your machine
 differs.
 
 The source of truth is
-[`ENVIRONMENT.md`](https://github.com/vinaykagithapu/support-agent-capstone/blob/main/ENVIRONMENT.md)
+[`ENVIRONMENT.md`](https://github.com/vinaykagithapu/capstones/blob/main/ENVIRONMENT.md)
 in the repository.
 
 ## Host platform
@@ -51,8 +51,8 @@ The repository still documents the conventional virtualenv path, which works on
 any machine with Python 3.11+ and `python3-venv`:
 
 ```bash
-git clone https://github.com/vinaykagithapu/support-agent-capstone.git
-cd support-agent-capstone
+git clone https://github.com/vinaykagithapu/capstones.git
+cd capstones/mlops/capstone/support-agent
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -267,25 +267,28 @@ Notes:
 ## CI runs
 
 The workflow is
-[`.github/workflows/ci.yml`](https://github.com/vinaykagithapu/support-agent-capstone/blob/main/.github/workflows/ci.yml).
-Two jobs run on GitHub's `ubuntu-latest`:
+[`.github/workflows/ci.yml`](https://github.com/vinaykagithapu/capstones/blob/main/.github/workflows/ci.yml).
+Three jobs run on GitHub's `ubuntu-latest` — two for `support-agent` and one
+for `checkout-api`:
 
 | Run | Commit | Result |
 |---|---|---|
-| [50580344983](https://github.com/vinaykagithapu/support-agent-capstone/actions/runs/50580344983) | `4d3cf38` — trace redaction hardening | both jobs success |
-| [50482249892](https://github.com/vinaykagithapu/support-agent-capstone/actions/runs/50482249892) | `282515c` — single-project rebuild | both jobs success |
+| [50583560412](https://github.com/vinaykagithapu/capstones/actions/runs/50583560412) | `958d2b7` — capstones organized by track folder | all three jobs success |
+| [50580344983](https://github.com/vinaykagithapu/capstones/actions/runs/50580344983) | `4d3cf38` — trace redaction hardening | support-agent jobs success |
+| [50482249892](https://github.com/vinaykagithapu/capstones/actions/runs/50482249892) | `282515c` — single-project rebuild | support-agent jobs success |
 
 `tests · evals · live smoke` builds the image, runs pytest and the eval gate,
 starts the service, and runs the smoke script. `3 replicas behind nginx + load
 test` starts the compose stack with `RATE_LIMIT_RPM=6000`, asserts traffic
 reaches at least two replicas, smoke-tests through nginx, and runs a 120-request
-load test.
+load test. `checkout-api — tests + live smoke` builds the DevOps capstone image,
+runs its 9 tests, starts the container, and runs its smoke script.
 
 ## Rebuilding this environment
 
 ```bash
-git clone https://github.com/vinaykagithapu/support-agent-capstone.git
-cd support-agent-capstone
+git clone https://github.com/vinaykagithapu/capstones.git
+cd capstones/mlops/capstone/support-agent
 
 docker pull python:3.13-slim@sha256:cf20bb3fefbf62d66eeab943c46dedc1f9258a34420d874a52e6316667b50d2d
 docker build -t support-agent:1.0.0 .
@@ -301,6 +304,6 @@ numbers will vary with CPU; pass/fail and the eval count should not.
 
 ---
 
-**Back to:** [Capstone overview](/docs/capstone/) ·
-[Scenarios and use cases](/docs/capstone/scenarios/) ·
-[Stage 1 — Run it](/docs/capstone/stage-1-run-it/)
+**Back to:** [Capstone overview](/docs/mlops/capstone/support-agent/) ·
+[Scenarios and use cases](/docs/mlops/capstone/support-agent/scenarios/) ·
+[Stage 1 — Run it](/docs/mlops/capstone/support-agent/stage-1-run-it/)

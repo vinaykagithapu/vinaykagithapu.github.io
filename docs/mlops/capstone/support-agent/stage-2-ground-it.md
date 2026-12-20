@@ -1,6 +1,6 @@
 ---
 sidebar_position: 3
-slug: /capstone/stage-2-ground-it
+slug: /mlops/capstone/support-agent/stage-2-ground-it
 title: "Stage 2 — Ground it"
 description: How support-agent retrieves policy with BM25, cites every claim by chunk id, refuses to answer without evidence, and gates changes with 29 golden eval cases in CI.
 ---
@@ -197,4 +197,4 @@ What you should carry into a larger system:
 
 ---
 
-**Next:** [Stage 3 — Make actions safe →](/docs/capstone/stage-3-safe-actions/)
+**Next:** [Stage 3 — Make actions safe →](/docs/mlops/capstone/support-agent/stage-3-safe-actions/)

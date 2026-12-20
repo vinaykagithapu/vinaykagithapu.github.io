@@ -1,6 +1,6 @@
 ---
 sidebar_position: 5
-slug: /capstone/stage-4-observe-it
+slug: /mlops/capstone/support-agent/stage-4-observe-it
 title: "Stage 4 — Observe it"
 description: Replay a support-agent decision from JSONL traces, follow requests with IDs and structured logs, scrape Prometheus metrics, and close the loop with redacted feedback.
 ---
@@ -248,4 +248,4 @@ docker rm -f sa-observe
 
 ---
 
-**Next:** [Stage 5 — Harden it →](/docs/capstone/stage-5-harden-it/)
+**Next:** [Stage 5 — Harden it →](/docs/mlops/capstone/support-agent/stage-5-harden-it/)

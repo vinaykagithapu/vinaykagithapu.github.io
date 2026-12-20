@@ -1,6 +1,6 @@
 ---
 sidebar_position: 2
-slug: /capstone/stage-1-run-it
+slug: /mlops/capstone/support-agent/stage-1-run-it
 title: "Stage 1 — Run it"
 description: Build the pinned support-agent image, run 46 tests and the 29-case eval gate, ask a question, stream the answer as Server-Sent Events, and read the first trace.
 ---
@@ -32,11 +32,11 @@ not include it.
 ## 1. Get the code
 
 ```bash
-git clone https://github.com/vinaykagithapu/support-agent-capstone.git
-cd support-agent-capstone
+git clone https://github.com/vinaykagithapu/capstones.git
+cd capstones/mlops/capstone/support-agent
 ```
 
-Everything sits at the repository root: `app/`, `data/`, `evals/`, `tests/`,
+Everything for this project sits in its folder (`mlops/capstone/support-agent/`): `app/`, `data/`, `evals/`, `tests/`,
 `scripts/`, `deploy/`, one `Dockerfile`, one `docker-compose.yml`.
 
 ## 2. Build the pinned image
@@ -48,7 +48,7 @@ docker build -t support-agent:1.0.0 .
 The `Dockerfile` starts from a **digest-pinned** `python:3.13-slim`, installs
 the frozen `requirements.txt`, and runs as a non-root user (`app`, uid 10001).
 The verified build used Python 3.13.18. The exact digest and package list are
-on the [Environment page](/docs/capstone/environment/).
+on the [Environment page](/docs/mlops/capstone/support-agent/environment/).
 
 ## 3. Run the tests
 
@@ -284,4 +284,4 @@ docker rm -f sa-run
 
 ---
 
-**Next:** [Stage 2 — Ground it →](/docs/capstone/stage-2-ground-it/)
+**Next:** [Stage 2 — Ground it →](/docs/mlops/capstone/support-agent/stage-2-ground-it/)
