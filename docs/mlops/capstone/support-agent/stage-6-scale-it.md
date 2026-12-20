@@ -1,6 +1,6 @@
 ---
 sidebar_position: 7
-slug: /capstone/stage-6-scale-it
+slug: /mlops/capstone/support-agent/stage-6-scale-it
 title: "Stage 6 — Scale it"
 description: Put nginx in front of three stateless support-agent replicas, run a real load test, and compare measured throughput and latency for 1 replica versus 3.
 ---
@@ -70,9 +70,9 @@ agent    capstones-agent-1    Up (healthy)
 nginx    capstones-nginx-1    Up
 ```
 
-The `capstones-` prefix comes from the local directory name used for the
-verified run; clone the repository as `support-agent-capstone` and your
-containers will use that prefix instead.
+The `capstones-` prefix comes from the repository directory name used for the
+verified run; the project lives at `capstones/mlops/capstone/support-agent`, so
+Compose keeps the same prefix.
 
 Check readiness through nginx:
 
@@ -265,4 +265,4 @@ docker compose down -v
 
 ---
 
-**Next:** [Stage 7 — Ship it →](/docs/capstone/stage-7-ship-it/)
+**Next:** [Stage 7 — Ship it →](/docs/mlops/capstone/support-agent/stage-7-ship-it/)

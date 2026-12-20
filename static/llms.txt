@@ -11,7 +11,7 @@ This site is organized into three main areas:
 ## Start here
 
 - [Tutorials home](https://vinaykagithapu.github.io/docs/): Entry point to all tutorial tracks — MLOps, DevOps, Security, and AI Tools.
-- [Capstone](https://vinaykagithapu.github.io/docs/capstone/): One production-grade LLMOps project, support-agent, in seven stages from first run to load-balanced production.
+- [Capstones](https://vinaykagithapu.github.io/docs/mlops/capstone/): Runnable capstone projects from one repository — LLMOps support-agent in seven stages and DevOps checkout-api — each opening with its complete system design and verified by tests, evals, smoke checks, and CI.
 - [Blog index](https://vinaykagithapu.github.io/blog/): All articles, newest first, with tags and RSS/Atom feeds.
 - [About](https://vinaykagithapu.github.io/about/): Bio, current role, previous experience, and technical focus areas.
 - [Projects](https://vinaykagithapu.github.io/projects/): Selected hands-on work with tech stacks and highlights.
@@ -56,21 +56,26 @@ A nine-part guide to DeepSeek Harness (`dsh`), DeepSeek's open-source agent harn
 - [Use Cases](https://vinaykagithapu.github.io/docs/ai-tools/deepseek-harness/use-cases/): Eight practical patterns, from repo triage to plugin products.
 - [Troubleshooting](https://vinaykagithapu.github.io/docs/ai-tools/deepseek-harness/troubleshooting/): Install, model, workspace, sandbox, plugin, and upgrade failures.
 
-## Capstone
+## Capstones
 
-One complete LLMOps project, taught from basics to production in seven stages.
+Two runnable projects in one shared repository, `vinaykagithapu/capstones`, organized as `<track>/capstone/<project>/`: `mlops/capstone/support-agent`, `devops/capstone/checkout-api`, plus reserved `security/capstone/` and `ai-tools/capstone/` folders for future projects. Each project's first page opens with its complete system design and animated diagram.
 
-- [LLMOps Capstone](https://vinaykagithapu.github.io/docs/capstone/): support-agent — a customer-support LLM agent with retrieval, tools, guardrails, traces, metrics, auth, resilience, and three-replica scaling. Overview, roadmap, and verified results.
-- [Stage 1 — Run it](https://vinaykagithapu.github.io/docs/capstone/stage-1-run-it/): Build the pinned image, run 46 tests and the 29-case eval gate, ask a question, stream the answer, and read the first trace.
-- [Stage 2 — Ground it](https://vinaykagithapu.github.io/docs/capstone/stage-2-ground-it/): BM25 retrieval over 8 policy chunks, citations on every claim, no-evidence escalation, and the golden eval gate in CI.
-- [Stage 3 — Make actions safe](https://vinaykagithapu.github.io/docs/capstone/stage-3-safe-actions/): Allowlisted tools, a $200 refund cap enforced in code, injection blocks, PII redaction, output guards, and escalation rules.
-- [Stage 4 — Observe it](https://vinaykagithapu.github.io/docs/capstone/stage-4-observe-it/): JSONL traces, request IDs, structured access logs, Prometheus metrics, and a redacted feedback loop.
-- [Stage 5 — Harden it](https://vinaykagithapu.github.io/docs/capstone/stage-5-harden-it/): API keys, per-client rate limits with 429 and Retry-After, timeouts, retries, a circuit breaker, and a deterministic degraded fallback.
-- [Stage 6 — Scale it](https://vinaykagithapu.github.io/docs/capstone/stage-6-scale-it/): nginx plus three stateless replicas, a real load test, and measured 162.6 req/s with p95 2.2 s.
-- [Stage 7 — Ship it](https://vinaykagithapu.github.io/docs/capstone/stage-7-ship-it/): CI/CD gates, configuration reference, production checklist, runbook, rollback, and key rotation.
-- [Scenarios and use cases](https://vinaykagithapu.github.io/docs/capstone/scenarios/): Every supported behavior, refusal, failure mode, and scaling scenario with its expected result and evidence.
-- [Verified environment](https://vinaykagithapu.github.io/docs/capstone/environment/): OS, kernel, Docker and Compose versions, pinned image digests, Python, packages, CI runs, and measured load numbers.
-- [support-agent-capstone repository](https://github.com/vinaykagithapu/support-agent-capstone): Source, tests, evals, scripts, and deployment files for the capstone.
+- [MLOps capstones](https://vinaykagithapu.github.io/docs/mlops/capstone/): The MLOps track's capstone folder, the one-repository layout, and how to add a project.
+- [support-agent — system design and overview](https://vinaykagithapu.github.io/docs/mlops/capstone/support-agent/): Complete system design first, then seven stages: a customer-support LLM agent with grounded retrieval, citations, allowlisted tools, a $200 refund cap in code, guardrails, traces, metrics, auth, rate limits, retries, a circuit breaker, and three load-balanced replicas.
+- [Stage 1 — Run it](https://vinaykagithapu.github.io/docs/mlops/capstone/support-agent/stage-1-run-it/): Build the pinned image, run 46 tests and the 29-case eval gate, ask a question, stream the answer, and read the first trace.
+- [Stage 2 — Ground it](https://vinaykagithapu.github.io/docs/mlops/capstone/support-agent/stage-2-ground-it/): BM25 retrieval over 8 policy chunks, citations on every claim, no-evidence escalation, and the golden eval gate in CI.
+- [Stage 3 — Make actions safe](https://vinaykagithapu.github.io/docs/mlops/capstone/support-agent/stage-3-safe-actions/): Allowlisted tools, a $200 refund cap enforced in code, injection blocks, PII redaction, output guards, and escalation rules.
+- [Stage 4 — Observe it](https://vinaykagithapu.github.io/docs/mlops/capstone/support-agent/stage-4-observe-it/): JSONL traces, request IDs, structured access logs, Prometheus metrics, and a redacted feedback loop.
+- [Stage 5 — Harden it](https://vinaykagithapu.github.io/docs/mlops/capstone/support-agent/stage-5-harden-it/): API keys, per-client rate limits with 429 and Retry-After, timeouts, retries, a circuit breaker, and a deterministic degraded fallback.
+- [Stage 6 — Scale it](https://vinaykagithapu.github.io/docs/mlops/capstone/support-agent/stage-6-scale-it/): nginx plus three stateless replicas, a real load test, and measured 162.6 req/s with p95 2.2 s.
+- [Stage 7 — Ship it](https://vinaykagithapu.github.io/docs/mlops/capstone/support-agent/stage-7-ship-it/): CI/CD gates, configuration reference, production checklist, runbook, rollback, and key rotation.
+- [Scenarios and use cases](https://vinaykagithapu.github.io/docs/mlops/capstone/support-agent/scenarios/): Every supported behavior, refusal, failure mode, and scaling scenario with its expected result and evidence.
+- [Verified environment](https://vinaykagithapu.github.io/docs/mlops/capstone/support-agent/environment/): OS, kernel, Docker and Compose versions, pinned image digests, Python, packages, CI runs, and measured load numbers.
+- [DevOps capstones](https://vinaykagithapu.github.io/docs/devops/capstone/): The DevOps track's capstone folder and its project list.
+- [checkout-api — system design and overview](https://vinaykagithapu.github.io/docs/devops/capstone/checkout-api/): Complete system design first, then an idempotent checkout service with retry-safe payments, a guarded order state machine, JSON access logs, Prometheus metrics, 9 tests, and a verified live smoke test.
+- [Security capstones](https://vinaykagithapu.github.io/docs/security/capstone/): Security hardening of support-agent and the checkout-api pipeline, and where future Security capstone projects go.
+- [AI Tools capstones](https://vinaykagithapu.github.io/docs/ai-tools/capstone/): Where future AI Tools capstone projects go in the shared repository.
+- [capstones repository](https://github.com/vinaykagithapu/capstones): Source, tests, evals, scripts, deployment files, CI workflow, and ENVIRONMENT.md for every project.
 
 ## MLOps
 

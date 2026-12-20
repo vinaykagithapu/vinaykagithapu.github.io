@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" role="img" aria-labelledby="saSysTitle saSysDesc">
+  <title id="saSysTitle">support-agent — complete system design at a glance</title>
+  <desc id="saSysDesc">High-level system design for support-agent. A client calls nginx on port 80, which load-balances across stateless FastAPI agent replicas. Inside each replica every request follows a fixed guarded pipeline: input guard and planner block injection, redact PII, and choose an intent and allowlisted tools; retrieval runs BM25 over 8 policy chunks with citations; tools lookup orders and draft refunds with the 200 dollar cap enforced in code; compose calls the LLM with timeout, retries, circuit breaker, and deterministic fallback; output guard blocks absolute promises, redacts PII, and returns citations and a trace id. Grounding data is policies.jsonl and orders.json. Every replica enforces API keys, per-client rate limits, structured JSON access logs, JSONL traces, Prometheus metrics, and feedback linked by trace id. A footer records 46 tests, 29 of 29 evals, and 3 replicas at 162.6 requests per second. Animated packets flow from client through nginx, replicas, and the pipeline.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .box-h { font-size: 12px; font-weight: 700; fill: #f8fafc; }
+      .box-s { font-size: 9.3px; fill: #cbd5e1; }
+      .box-m { font-size: 8.8px; fill: #94a3b8; }
+      .eyebrow { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #22d3ee; }
+      .eyebrow-i { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #818cf8; }
+      .eyebrow-g { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #34d399; }
+      .panel-t { font-size: 9.2px; font-weight: 700; letter-spacing: 1.2px; fill: #94a3b8; }
+      .note { font-size: 8.8px; fill: #64748b; }
+      .band { font-size: 10px; fill: #cbd5e1; }
+      .flow { stroke-dasharray: 5 6; animation: saFlow 1.1s linear infinite; }
+      .dot { animation: saDot 1.8s ease-in-out infinite; }
+      .d1 { animation-delay: .25s; } .d2 { animation-delay: .5s; } .d3 { animation-delay: .75s; } .d4 { animation-delay: 1s; }
+      .pulse { animation: saPulse 2.4s ease-in-out infinite; }
+      @keyframes saFlow { to { stroke-dashoffset: -22; } }
+      @keyframes saDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+      @keyframes saPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="saArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="saArrowI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+    </marker>
+    <marker id="saArrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="580" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">support-agent — system design</text>
+  <text x="32" y="62" class="sub">A stateless guarded agent behind nginx. Grounded in policy, capped in code, traced on every request.</text>
+
+  <!-- Ingress row -->
+  <rect x="32" y="86" width="168" height="88" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="48" y="112" class="box-h">Client</text>
+  <text x="48" y="132" class="box-s">web · curl · load test</text>
+  <text x="48" y="148" class="box-s">X-API-Key if enabled</text>
+
+  <line x1="202" y1="130" x2="232" y2="130" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#saArrow)"/>
+  <circle cx="217" cy="130" r="2.4" fill="#22d3ee" class="dot"/>
+
+  <rect x="238" y="86" width="206" height="88" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="252" y="112" class="box-h">nginx :80</text>
+  <text x="252" y="132" class="box-s">round-robin load balancer</text>
+  <text x="252" y="148" class="box-s">streams SSE answers</text>
+  <text x="252" y="162" class="box-m">no buffering</text>
+
+  <line x1="446" y1="130" x2="478" y2="130" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#saArrow)"/>
+  <circle cx="462" cy="130" r="2.4" fill="#22d3ee" class="dot d1"/>
+
+  <rect x="484" y="86" width="484" height="88" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="500" y="112" class="box-h">Agent replicas · stateless FastAPI :8000</text>
+  <text x="500" y="132" class="box-s">API-key auth · per-client rate limit → 429 + Retry-After</text>
+  <text x="500" y="148" class="box-s">X-Request-ID · X-Served-By · structured JSON access log</text>
+  <text x="500" y="162" class="box-m">no session state in memory → add replicas behind nginx</text>
+
+  <line x1="726" y1="174" x2="726" y2="194" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#saArrow)"/>
+  <text x="738" y="190" class="note">one request, fixed order</text>
+
+  <!-- Request pipeline -->
+  <rect x="32" y="198" width="936" height="172" rx="12" fill="#101728" stroke="#22304a"/>
+  <text x="48" y="222" class="panel-t">REQUEST PIPELINE · DETERMINISTIC ORDER; THE MODEL ONLY WRITES PROSE</text>
+
+  <rect x="48" y="236" width="164" height="80" rx="9" fill="#0f1a2e" stroke="#164e63"/>
+  <text x="60" y="256" class="eyebrow">01 · INPUT + PLAN</text>
+  <text x="60" y="276" class="box-h">Guard, then plan</text>
+  <text x="60" y="293" class="box-s">blocks injection · redacts PII</text>
+  <text x="60" y="307" class="box-m">deterministic intent + tools</text>
+
+  <line x1="213" y1="276" x2="230" y2="276" stroke="#22d3ee" stroke-width="1.5" class="flow" marker-end="url(#saArrow)"/>
+
+  <rect x="233" y="236" width="164" height="80" rx="9" fill="#0f1a2e" stroke="#164e63"/>
+  <text x="245" y="256" class="eyebrow">02 · RETRIEVE</text>
+  <text x="245" y="276" class="box-h">BM25 · 8 chunks</text>
+  <text x="245" y="293" class="box-s">top 3 cited policies</text>
+  <text x="245" y="307" class="box-m">no evidence → escalate</text>
+
+  <line x1="398" y1="276" x2="415" y2="276" stroke="#22d3ee" stroke-width="1.5" class="flow" marker-end="url(#saArrow)"/>
+
+  <rect x="418" y="236" width="164" height="80" rx="9" fill="#0f1a2e" stroke="#164e63"/>
+  <text x="430" y="256" class="eyebrow">03 · SAFE TOOLS</text>
+  <text x="430" y="276" class="box-h">Lookup · refund</text>
+  <text x="430" y="293" class="box-s">$200 cap enforced in code</text>
+  <text x="430" y="307" class="box-m">allowlisted tools only</text>
+
+  <line x1="583" y1="276" x2="600" y2="276" stroke="#22d3ee" stroke-width="1.5" class="flow" marker-end="url(#saArrow)"/>
+
+  <rect x="603" y="236" width="164" height="80" rx="9" fill="#0f1a2e" stroke="#4c1d95"/>
+  <text x="615" y="256" class="eyebrow-i">04 · COMPOSE</text>
+  <text x="615" y="276" class="box-h">LLM + fallback</text>
+  <text x="615" y="293" class="box-s">timeout · retries · breaker</text>
+  <text x="615" y="307" class="box-m">deterministic when offline</text>
+
+  <line x1="768" y1="276" x2="785" y2="276" stroke="#818cf8" stroke-width="1.5" class="flow" marker-end="url(#saArrowI)"/>
+
+  <rect x="788" y="236" width="164" height="80" rx="9" fill="#0f1a2e" stroke="#065f46"/>
+  <text x="800" y="256" class="eyebrow-g">05 · ANSWER + TRACE</text>
+  <text x="800" y="276" class="box-h">Citations + trace</text>
+  <text x="800" y="293" class="box-s">guard output · redact PII</text>
+  <text x="800" y="307" class="box-m">trace id · cost · degraded</text>
+
+  <text x="48" y="344" class="note">The planner, retrieval, tools, and guards are code. The model turns evidence into prose — swap models without loosening a single rule.</text>
+
+  <!-- Grounding and telemetry -->
+  <line x1="179" y1="394" x2="179" y2="374" stroke="#22d3ee" stroke-width="1.5" class="flow" marker-end="url(#saArrow)"/>
+  <line x1="817" y1="374" x2="817" y2="390" stroke="#34d399" stroke-width="1.5" class="flow" marker-end="url(#saArrowG)"/>
+
+  <rect x="32" y="394" width="294" height="108" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="416" class="eyebrow-g">GROUNDING + TOOLS DATA</text>
+  <text x="46" y="438" class="box-s">policies.jsonl · 8 policy chunks</text>
+  <text x="46" y="454" class="box-s">orders.json · 6 orders</text>
+  <text x="46" y="470" class="box-s">refunds over $200 refused in code</text>
+  <text x="46" y="486" class="box-m">offline by design: no external DB</text>
+
+  <rect x="346" y="394" width="300" height="108" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="360" y="416" class="eyebrow-i">BUILT INTO EVERY REPLICA</text>
+  <text x="360" y="438" class="box-s">API keys · per-client rate limit</text>
+  <text x="360" y="454" class="box-s">429 + Retry-After when throttled</text>
+  <text x="360" y="470" class="box-s">timeout · retries · circuit breaker</text>
+  <text x="360" y="486" class="box-s">deterministic fallback → degraded</text>
+
+  <rect x="666" y="394" width="302" height="108" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="680" y="416" class="eyebrow">EVERY REQUEST RECORDED</text>
+  <text x="680" y="438" class="box-s">JSONL trace: spans, decisions, cost</text>
+  <text x="680" y="454" class="box-s">request id + structured access log</text>
+  <text x="680" y="470" class="box-s">Prometheus counters + latency</text>
+  <text x="680" y="486" class="box-s">feedback linked to a trace_id</text>
+
+  <!-- Verified band -->
+  <rect x="32" y="524" width="936" height="40" rx="10" fill="#101728" stroke="#22304a"/>
+  <circle cx="54" cy="544" r="4" fill="#22d3ee" class="pulse"/>
+  <text x="68" y="548" class="band">Verified · 46 tests · 29/29 evals · 3 replicas at 162.6 req/s · CI: tests, evals, live smoke, scale load</text>
+</svg>

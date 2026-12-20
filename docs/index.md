@@ -3,31 +3,31 @@ sidebar_position: 0
 slug: /
 sidebar_label: Start Here
 title: Tutorials
-description: "A production-grade syllabus across MLOps, DevOps, Security, and AI Tools — 175 pages, four tracks, and one real system behind each."
+description: "A production-grade syllabus across MLOps, DevOps, Security, and AI Tools — 192 pages, four tracks, and runnable capstone projects from one repository."
 image: /img/social/tutorials.png
 hide_title: true
 ---
 
 <div className="site-hero site-hero--docs">
 
-<p className="site-eyebrow">Tutorials · 4 sections · 175 pages</p>
+<p className="site-eyebrow">Tutorials · 4 sections · 192 pages</p>
 
 <h1 className="site-hero-title">Learn by building <span className="site-gradient-text">the real system</span></h1>
 
 <p className="site-hero-lead">Four connected sections — <strong>MLOps</strong>, <strong>DevOps</strong>, <strong>Security</strong>, and <strong>AI Tools</strong> — written from production practice. Every track runs on one real system, starts from the failure it prevents, draws the model, and ends with something you can run — then the capstones give you the code.</p>
 
 <div className="site-hero-chips" aria-label="Sections and page counts">
-  <span className="site-hero-chip">MLOps · 56 pages</span>
-  <span className="site-hero-chip">DevOps · 45 pages</span>
-  <span className="site-hero-chip">Security · 38 pages</span>
-  <span className="site-hero-chip">AI Tools · 36 pages</span>
-  <span className="site-hero-chip">Capstone · 1 project · 7 stages</span>
+  <span className="site-hero-chip">MLOps · 68 pages</span>
+  <span className="site-hero-chip">DevOps · 47 pages</span>
+  <span className="site-hero-chip">Security · 39 pages</span>
+  <span className="site-hero-chip">AI Tools · 37 pages</span>
+  <span className="site-hero-chip">Capstones · 4 tracks · 2 projects</span>
 </div>
 
 <div className="site-hero-actions">
   <a className="button button--primary button--lg" href="#start-by-role">Start by role</a>
   <a className="button button--secondary button--lg" href="#the-curriculum-map">See the curriculum map</a>
-  <a className="button button--secondary button--lg" href="/docs/capstone/">Run the capstone</a>
+  <a className="button button--secondary button--lg" href="/docs/mlops/capstone/support-agent/">Run the capstone</a>
 </div>
 
 </div>
@@ -126,11 +126,12 @@ Pick the card that sounds like your job. Each one links to the first page of the
     </svg>
   </span>
   <span className="track-kicker">Hands-on builder</span>
-  <span className="track-title">Capstone</span>
-  <span className="track-text">One complete LLMOps project, <code>support-agent</code>, in seven stages from first run to load-balanced production — source, 46 tests, a 29-case eval gate, traces, auth, resilience, metrics, and the exact verified environment.</span>
+  <span className="track-title">Capstones</span>
+  <span className="track-text">Two runnable projects from one repository, each opening with its complete system design: LLMOps <code>support-agent</code> in seven stages, and DevOps <code>checkout-api</code> with retry-safe payments, a state machine, and live smoke tests. Security and AI Tools capstone folders are ready for the next projects.</span>
   <span className="track-actions">
-    <a href="/docs/capstone/stage-1-run-it/">Run the capstone →</a>
-    <a href="/docs/capstone/">Capstone overview</a>
+    <a href="/docs/mlops/capstone/support-agent/">Start support-agent →</a>
+    <a href="/docs/devops/capstone/checkout-api/">DevOps capstone</a>
+    <a href="/docs/mlops/capstone/">All capstones</a>
   </span>
 </div>
 
@@ -138,7 +139,7 @@ Pick the card that sounds like your job. Each one links to the first page of the
 
 ## What's new
 
-- **[LLMOps Capstone](/docs/capstone/)** — One production-grade project in seven stages: build `support-agent`, ground it with citations and a 29-case eval gate, enforce a refund cap in code, observe every decision, survive a provider outage, scale to three replicas at 162.6 req/s, and ship it with CI, a runbook, and a rollback plan.
+- **[Capstones](/docs/mlops/capstone/)** — All capstone projects now live in one repository, `vinaykagithapu/capstones`, organized as `<track>/capstone/<project>/`. Each project's first page opens with its complete system design and animated diagram: [support-agent](/docs/mlops/capstone/support-agent/) (LLMOps, seven stages, 46 tests, 29/29 evals, 162.6 req/s at three replicas) and [checkout-api](/docs/devops/capstone/checkout-api/) (DevOps, idempotent payments, 9 tests, live smoke). [Security](/docs/security/capstone/) and [AI Tools](/docs/ai-tools/capstone/) capstone folders are ready for the next projects.
 - **[Securing AI Agents](/docs/security/securing-ai-agents/track-map/)** — Seven modules, 36 pages: the agent threat model, prompt injection, tool and action security, data protection, agent identity, guardrails, and the security program.
 - **[Securing the Pipeline](/docs/security/pipeline-security/)** — One page on the CI/CD system that holds the credentials: OIDC identity, provenance gates, log hygiene, and a tested break-glass plan.
 - **[LLMOps](/docs/mlops/llmops/track-map/)** — Eight modules on taking an LLM application from demo to production, all on `support-agent`.

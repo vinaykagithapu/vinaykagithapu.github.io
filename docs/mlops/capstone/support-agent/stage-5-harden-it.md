@@ -1,6 +1,6 @@
 ---
 sidebar_position: 6
-slug: /capstone/stage-5-harden-it
+slug: /mlops/capstone/support-agent/stage-5-harden-it
 title: "Stage 5 — Harden it"
 description: Add API-key auth, per-client rate limits with 429 and Retry-After, provider timeouts and retries, a circuit breaker, a deterministic fallback, and graceful shutdown to support-agent.
 ---
@@ -298,4 +298,4 @@ and the metrics counters. No network is required for any of them.
 
 ---
 
-**Next:** [Stage 6 — Scale it →](/docs/capstone/stage-6-scale-it/)
+**Next:** [Stage 6 — Scale it →](/docs/mlops/capstone/support-agent/stage-6-scale-it/)

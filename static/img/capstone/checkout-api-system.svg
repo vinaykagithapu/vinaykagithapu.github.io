@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="casTitle casDesc">
+  <title id="casTitle">checkout-api — complete system design at a glance</title>
+  <desc id="casDesc">High-level system design for checkout-api. A client with an Idempotency-Key header calls the FastAPI service on port 8000. The API validates JSON payloads, exposes order, pay, ship, health, readiness, and metrics endpoints, writes a JSON access log per request, and reads and writes a thread-safe in-memory order store. The store maps idempotency keys to orders and runs a state machine: pending to paid to shipped, with failed as a retryable branch. Repeat requests return the same order instead of creating a second order or a second charge. The left panel lists guarantees: POST /orders returns 201 once and 200 on replay with the same id; POST pay pays once and replays the same order; a tok_fail token returns 402 card_declined and can be retried with a good token; shipping an unpaid order returns 409 not_paid and paying a shipped order returns 409 already_shipped; invalid money returns a 422 validation error. The right panel lists how it is built and operated: a digest-pinned non-root container with healthcheck, 9 pytest cases, a live smoke script, a CI pipeline, and JSON access logs plus Prometheus metrics. A footer records the verified live smoke counters and 9 passing tests. Animated packets flow from client through the API to the store.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .box-h { font-size: 12px; font-weight: 700; fill: #f8fafc; }
+      .box-s { font-size: 9.3px; fill: #cbd5e1; }
+      .box-m { font-size: 8.8px; fill: #94a3b8; }
+      .eyebrow { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #22d3ee; }
+      .panel-t { font-size: 9.2px; font-weight: 700; letter-spacing: 1.2px; fill: #94a3b8; }
+      .status { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #34d399; }
+      .row-h { font-size: 10px; font-weight: 700; fill: #e5e7eb; }
+      .row-s { font-size: 9px; fill: #94a3b8; }
+      .note { font-size: 8.8px; fill: #64748b; }
+      .band { font-size: 10px; fill: #cbd5e1; }
+      .flow { stroke-dasharray: 5 6; animation: casFlow 1.1s linear infinite; }
+      .dot { animation: casDot 1.8s ease-in-out infinite; }
+      .d1 { animation-delay: .25s; } .d2 { animation-delay: .5s; } .d3 { animation-delay: .75s; } .d4 { animation-delay: 1s; }
+      .pulse { animation: casPulse 2.4s ease-in-out infinite; }
+      @keyframes casFlow { to { stroke-dashoffset: -22; } }
+      @keyframes casDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+      @keyframes casPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="casArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="520" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">checkout-api — system design</text>
+  <text x="32" y="62" class="sub">A stateless HTTP service where retries are safe: idempotent writes, a guarded state machine, metrics built in.</text>
+
+  <!-- Request path -->
+  <rect x="32" y="88" width="186" height="104" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="114" class="box-h">Client</text>
+  <text x="46" y="134" class="box-s">web · retrying caller</text>
+  <text x="46" y="148" class="box-s">Idempotency-Key header</text>
+  <text x="46" y="164" class="box-m">same key → same order</text>
+
+  <line x1="220" y1="138" x2="250" y2="138" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#casArrow)"/>
+  <circle cx="235" cy="138" r="2.4" fill="#22d3ee" class="dot"/>
+
+  <rect x="256" y="88" width="286" height="104" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="270" y="114" class="box-h">checkout-api · FastAPI :8000</text>
+  <text x="270" y="134" class="box-s">POST /orders · /pay · /ship</text>
+  <text x="270" y="148" class="box-s">validates every payload (422)</text>
+  <text x="270" y="162" class="box-s">JSON access log per request</text>
+  <text x="270" y="176" class="box-m">/healthz · /readyz · /metrics</text>
+
+  <line x1="544" y1="138" x2="574" y2="138" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#casArrow)"/>
+  <circle cx="559" cy="138" r="2.4" fill="#22d3ee" class="dot d1"/>
+
+  <rect x="580" y="88" width="388" height="104" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="594" y="114" class="box-h">Order store · thread-safe, in memory</text>
+  <text x="594" y="134" class="box-s">orders + idempotency key map</text>
+  <text x="594" y="148" class="box-s">state machine: pending → paid → shipped</text>
+  <text x="594" y="162" class="box-s">a decline moves to failed; retry succeeds</text>
+  <text x="594" y="176" class="box-m">retry returns the same result, never a second charge</text>
+
+  <line x1="398" y1="192" x2="398" y2="214" stroke="#22d3ee" stroke-width="1.5" class="flow" marker-end="url(#casArrow)"/>
+  <line x1="774" y1="192" x2="774" y2="214" stroke="#22d3ee" stroke-width="1.5" class="flow" marker-end="url(#casArrow)"/>
+
+  <!-- Guarantees panel -->
+  <rect x="32" y="218" width="462" height="200" rx="12" fill="#101728" stroke="#22304a"/>
+  <text x="48" y="242" class="panel-t">WHAT THE API GUARANTEES</text>
+  <text x="48" y="274" class="row-h">POST /orders</text>
+  <text x="232" y="274" class="row-s">201 once · 200 replay, same id</text>
+  <text x="48" y="302" class="row-h">POST /orders/{id}/pay</text>
+  <text x="232" y="302" class="row-s">paid once · same order on replay</text>
+  <text x="48" y="330" class="row-h">tok_fail → 402</text>
+  <text x="232" y="330" class="row-s">failed; retry with a good token succeeds</text>
+  <text x="48" y="358" class="row-h">POST /ship guard</text>
+  <text x="232" y="358" class="row-s">unpaid 409 not_paid · shipped → pay 409</text>
+  <text x="48" y="386" class="row-h">bad amount</text>
+  <text x="232" y="386" class="row-s">422 validation, never a 500</text>
+
+  <!-- Operations panel -->
+  <rect x="512" y="218" width="456" height="200" rx="12" fill="#101728" stroke="#22304a"/>
+  <text x="528" y="242" class="panel-t">HOW IT IS BUILT AND OPERATED</text>
+  <text x="528" y="274" class="row-h">Container</text>
+  <text x="702" y="274" class="row-s">digest-pinned Python · non-root · healthcheck</text>
+  <text x="528" y="302" class="row-h">Tests</text>
+  <text x="702" y="302" class="row-s">9 pytest cases · retries, states, metrics</text>
+  <text x="528" y="330" class="row-h">Smoke</text>
+  <text x="702" y="330" class="row-s">scripts/smoke.sh drives the live container</text>
+  <text x="528" y="358" class="row-h">CI</text>
+  <text x="702" y="358" class="row-s">build → pytest → start → smoke</text>
+  <text x="528" y="386" class="row-h">Telemetry</text>
+  <text x="702" y="386" class="row-s">JSON access logs + Prometheus metrics</text>
+
+  <!-- Verified band -->
+  <rect x="32" y="444" width="936" height="44" rx="10" fill="#101728" stroke="#22304a"/>
+  <circle cx="54" cy="466" r="4" fill="#22d3ee" class="pulse"/>
+  <text x="68" y="463" class="eyebrow">VERIFIED LIVE SMOKE · checkout-api:1.0.0</text>
+  <text x="68" y="478" class="box-s">orders_created 1 · payments_paid 1 · payments_failed 1 · payment_retries 1 · errors 2 · requests 11 · 9 tests passed</text>
+  <text x="950" y="470" class="status" text-anchor="end">SMOKE PASSED</text>
+</svg>

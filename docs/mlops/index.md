@@ -43,6 +43,17 @@ The first two parts are the foundation. The third is the full track: why LLMOps 
 
 All three parts are complete. Read them in order, or jump to the part that matches the problem in front of you.
 
+## Capstone
+
+The capstone folder for this track is `mlops/capstone/` in the shared
+[`vinaykagithapu/capstones`](https://github.com/vinaykagithapu/capstones)
+repository. Its project, [`support-agent`](/docs/mlops/capstone/support-agent/),
+turns everything above into a production system in seven stages — with a
+complete system design, 46 tests, a 29-case eval gate, live HTTP smoke, and a
+verified three-replica load test.
+
+[Open the MLOps capstones →](/docs/mlops/capstone/)
+
 ## Start here
 
 | If you… | Start at |

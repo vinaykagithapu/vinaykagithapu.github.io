@@ -47,6 +47,18 @@ You should be comfortable with a terminal, Git, and one programming language. Yo
 
 All nine modules are complete and self-contained. Read them in order, or jump to the one that matches the problem in front of you.
 
+## Capstone
+
+The capstone folder for this track is `devops/capstone/` in the shared
+[`vinaykagithapu/capstones`](https://github.com/vinaykagithapu/capstones)
+repository. Its project,
+[`checkout-api`](/docs/devops/capstone/checkout-api/), puts the delivery loop
+to work in a small service with a complete system design, idempotent payments,
+a guarded state machine, JSON access logs, Prometheus metrics, 9 tests, and a
+verified live smoke test.
+
+[Open the DevOps capstones →](/docs/devops/capstone/)
+
 ## How each module works
 
 1. **The problem** — the failure mode the practice prevents, described concretely.

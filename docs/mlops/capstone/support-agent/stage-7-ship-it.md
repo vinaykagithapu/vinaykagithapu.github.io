@@ -1,6 +1,6 @@
 ---
 sidebar_position: 8
-slug: /capstone/stage-7-ship-it
+slug: /mlops/capstone/support-agent/stage-7-ship-it
 title: "Stage 7 — Ship it"
 description: The CI/CD gates, full configuration reference, production checklist, runbook, rollback, and key-rotation procedure that turn support-agent from a working service into an operable one.
 ---
@@ -20,21 +20,23 @@ read, a checklist you can audit, and a runbook someone else can follow.
 ## 1. The CI gates
 
 `.github/workflows/ci.yml` runs on every push to `main`, every pull request, and
-on demand. Two jobs:
+on demand. Three jobs:
 
 | Job | What it does | Why it is a gate |
 |---|---|---|
-| `tests · evals · live smoke` | Builds the image, runs pytest, runs the eval gate, starts the service, runs `scripts/smoke.sh` | Unit tests can pass while the container is broken; the live smoke proves the deployed artifact |
-| `3 replicas behind nginx + load test` | Starts nginx plus three replicas, waits for `/readyz`, asserts traffic reaches at least two replicas, runs the smoke test through nginx, then a 120-request load test | The scaling story is tested, not just documented |
+| `support-agent — tests · evals · live smoke` | Builds the image, runs pytest, runs the eval gate, starts the service, runs `scripts/smoke.sh` | Unit tests can pass while the container is broken; the live smoke proves the deployed artifact |
+| `support-agent — 3 replicas behind nginx + load test` | Starts nginx plus three replicas, waits for `/readyz`, asserts traffic reaches at least two replicas, runs the smoke test through nginx, then a 120-request load test | The scaling story is tested, not just documented |
+| `checkout-api — tests + live smoke` | Builds the DevOps capstone image, runs its 9 tests, starts the container, and runs its smoke script | The second project in the shared repository stays green in the same workflow |
 
 The workflow uses `permissions: contents: read` and no secrets. Every check runs
 offline against the deterministic composer, so a pull request from a fork costs
 nothing and leaks nothing.
 
 The verified run for the current `main` is
-[50580344983](https://github.com/vinaykagithapu/support-agent-capstone/actions/runs/50580344983):
-both jobs completed successfully. The run before the trace-redaction fix was
-[50482249892](https://github.com/vinaykagithapu/support-agent-capstone/actions/runs/50482249892),
+[50583560412](https://github.com/vinaykagithapu/capstones/actions/runs/50583560412):
+all three jobs completed successfully after the repository was organized by
+track folder. The run before the restructure was
+[50580344983](https://github.com/vinaykagithapu/capstones/actions/runs/50580344983),
 also green — which is the point of rerunning after a change instead of assuming.
 
 The load-test job sets `RATE_LIMIT_RPM=6000`, because a CI load test from one IP
@@ -247,6 +249,6 @@ harden it, scale it, and ship it so someone else can run it.
 
 ---
 
-**Back to:** [Capstone overview](/docs/capstone/) ·
-[All scenarios](/docs/capstone/scenarios/) ·
-[Verified environment](/docs/capstone/environment/)
+**Back to:** [Capstone overview](/docs/mlops/capstone/support-agent/) ·
+[All scenarios](/docs/mlops/capstone/support-agent/scenarios/) ·
+[Verified environment](/docs/mlops/capstone/support-agent/environment/)

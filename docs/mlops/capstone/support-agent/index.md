@@ -1,6 +1,6 @@
 ---
 sidebar_position: 1
-slug: /capstone
+slug: /mlops/capstone/support-agent
 sidebar_label: Start here
 title: The LLMOps Capstone
 description: One complete, production-grade capstone project — support-agent — in seven stages from first run to load-balanced production, with verified tests, evals, auth, resilience, metrics, and load numbers.
@@ -20,8 +20,43 @@ what the code permits. It is the running example from the
 [LLMOps track](/docs/mlops/llmops/track-map/) turned into something you can
 build, test, break, and run.
 
-Everything lives in one repository:
-[`vinaykagithapu/support-agent-capstone`](https://github.com/vinaykagithapu/support-agent-capstone).
+Everything lives in one shared repository,
+[`vinaykagithapu/capstones`](https://github.com/vinaykagithapu/capstones), under
+`mlops/capstone/support-agent/` — next to the DevOps project and the reserved
+Security and AI Tools capstone folders.
+
+## System design at a glance
+
+<figure className="doc-map">
+  <img
+    src="/img/capstone/support-agent-system.svg"
+    alt="Animated complete system design of support-agent. A client calls nginx on port 80, which load-balances to stateless FastAPI replicas. Inside a replica a fixed order runs: guard input and plan, retrieve via BM25 over 8 policy chunks, call allowlisted tools with a $200 refund cap in code, compose with an LLM that has timeout, retries, circuit breaker, and deterministic fallback, then guard output and return citations with a trace id. Grounding data is orders and policies; every replica emits JSON access logs, JSONL traces, Prometheus metrics, and feedback linked by trace id. A footer lists 46 tests, 29/29 evals, and 3 replicas at 162.6 requests per second."
+  />
+</figure>
+
+Read it in one minute:
+
+- **Edge:** clients call nginx on port 80. It round-robins to stateless FastAPI
+  replicas and streams SSE answers without buffering.
+- **Grounded, then allowed:** input guard blocks injection and redacts PII; the
+  planner chooses intent and allowlisted tools; BM25 retrieves top policy
+  chunks with citations; tools read the order data and enforce the $200 refund
+  cap in code.
+- **Safe model call:** the LLM only writes prose from evidence. Timeouts,
+  retries, a circuit breaker, and a deterministic fallback keep answers coming
+  when the provider fails.
+- **Bounded output, full visibility:** output guard blocks absolute promises
+  and redacts PII. Every request writes a trace, a structured access log, and
+  metrics; feedback links back to the trace.
+
+Later stages take each box apart:
+[Stage 2](/docs/mlops/capstone/support-agent/stage-2-ground-it/) retrieval,
+[Stage 3](/docs/mlops/capstone/support-agent/stage-3-safe-actions/) tools and guardrails,
+[Stage 4](/docs/mlops/capstone/support-agent/stage-4-observe-it/) observability,
+[Stage 5](/docs/mlops/capstone/support-agent/stage-5-harden-it/) resilience, and
+[Stage 6](/docs/mlops/capstone/support-agent/stage-6-scale-it/) nginx and replicas.
+
+## The seven stages in order
 
 <figure className="doc-map">
   <img
@@ -37,49 +72,49 @@ ends with a working system, tests, and a verified command you can run.
 
 <div className="stage-grid">
 
-<a className="stage-card" href="/docs/capstone/stage-1-run-it/">
+<a className="stage-card" href="/docs/mlops/capstone/support-agent/stage-1-run-it/">
   <span className="stage-num">Stage 1 · basics</span>
   <span className="stage-title">Run it</span>
   <span className="stage-desc">Build the pinned Docker image, run 46 tests and the 29-case eval gate, ask a question, stream the answer, and read the first trace.</span>
   <span className="stage-more">Start Stage 1 →</span>
 </a>
 
-<a className="stage-card" href="/docs/capstone/stage-2-ground-it/">
+<a className="stage-card" href="/docs/mlops/capstone/support-agent/stage-2-ground-it/">
   <span className="stage-num">Stage 2 · knowledge</span>
   <span className="stage-title">Ground it</span>
   <span className="stage-desc">How BM25 retrieval over 8 policy chunks works, why every claim carries a chunk citation, and how 29 golden cases guard the answers in CI.</span>
   <span className="stage-more">Start Stage 2 →</span>
 </a>
 
-<a className="stage-card" href="/docs/capstone/stage-3-safe-actions/">
+<a className="stage-card" href="/docs/mlops/capstone/support-agent/stage-3-safe-actions/">
   <span className="stage-num">Stage 3 · safety</span>
   <span className="stage-title">Make actions safe</span>
   <span className="stage-desc">Allowlisted tools, a $200 refund cap enforced in code, input injection blocks, PII redaction, output guards, and when the agent must escalate.</span>
   <span className="stage-more">Start Stage 3 →</span>
 </a>
 
-<a className="stage-card" href="/docs/capstone/stage-4-observe-it/">
+<a className="stage-card" href="/docs/mlops/capstone/support-agent/stage-4-observe-it/">
   <span className="stage-num">Stage 4 · visibility</span>
   <span className="stage-title">Observe it</span>
   <span className="stage-desc">Replay a decision from JSONL traces, follow requests with IDs and structured logs, scrape Prometheus metrics, and close the loop with feedback.</span>
   <span className="stage-more">Start Stage 4 →</span>
 </a>
 
-<a className="stage-card" href="/docs/capstone/stage-5-harden-it/">
+<a className="stage-card" href="/docs/mlops/capstone/support-agent/stage-5-harden-it/">
   <span className="stage-num">Stage 5 · reliability</span>
   <span className="stage-title">Harden it</span>
   <span className="stage-desc">API-key auth, per-client rate limits with 429 and Retry-After, timeouts and retries, a circuit breaker, and an honest deterministic fallback.</span>
   <span className="stage-more">Start Stage 5 →</span>
 </a>
 
-<a className="stage-card" href="/docs/capstone/stage-6-scale-it/">
+<a className="stage-card" href="/docs/mlops/capstone/support-agent/stage-6-scale-it/">
   <span className="stage-num">Stage 6 · scale</span>
   <span className="stage-title">Scale it</span>
   <span className="stage-desc">Put nginx in front of 3 stateless replicas, run the load test, and read real throughput and latency numbers for 1 replica versus 3.</span>
   <span className="stage-more">Start Stage 6 →</span>
 </a>
 
-<a className="stage-card" href="/docs/capstone/stage-7-ship-it/">
+<a className="stage-card" href="/docs/mlops/capstone/support-agent/stage-7-ship-it/">
   <span className="stage-num">Stage 7 · production</span>
   <span className="stage-title">Ship it</span>
   <span className="stage-desc">CI/CD gates, the full configuration reference, graceful shutdown, a runbook for the failures you will actually see, and a production checklist.</span>
@@ -88,15 +123,15 @@ ends with a working system, tests, and a verified command you can run.
 
 </div>
 
-Also in this section: [all scenarios and use cases](/docs/capstone/scenarios/) and
-[the verified environment](/docs/capstone/environment/).
+Also in this section: [all scenarios and use cases](/docs/mlops/capstone/support-agent/scenarios/) and
+[the verified environment](/docs/mlops/capstone/support-agent/environment/).
 
 ## Verified at a glance
 
 Every number on these pages came from a real run recorded on 2026-12-19. The
 exact platform, image digest, package list, and outputs are in
-[ENVIRONMENT.md](https://github.com/vinaykagithapu/support-agent-capstone/blob/main/ENVIRONMENT.md)
-and on the [Environment page](/docs/capstone/environment/).
+[ENVIRONMENT.md](https://github.com/vinaykagithapu/capstones/blob/main/ENVIRONMENT.md)
+and on the [Environment page](/docs/mlops/capstone/support-agent/environment/).
 
 | Check | Verified result |
 |---|---|
@@ -107,12 +142,12 @@ and on the [Environment page](/docs/capstone/environment/).
 | Auth and rate limit | 401 without key, 200 with key, 429 + `Retry-After` on the third call at 2 rpm |
 | Provider outage | retries → deterministic fallback, `degraded: true`, circuit opens after threshold |
 | 3 replicas behind nginx (0.5 CPU each) | **162.6 req/s**, 400/400 HTTP 200, p95 **2.2 s**, split 122–147 per replica |
-| CI on GitHub Actions | workflow run success: tests, evals, live smoke, and 3-replica load test |
+| CI on GitHub Actions | all three jobs green: support-agent tests/evals/smoke, 3-replica scale load, checkout-api tests/smoke |
 
-## What is in the repository
+## What is in the project folder
 
 ```text
-support-agent-capstone/
+capstones/mlops/capstone/support-agent/
 ├── app/
 │   ├── agent.py        guard → plan → retrieve → act → compose → guard → trace
 │   ├── planner.py      deterministic intent routing and tool plan
@@ -144,9 +179,14 @@ support-agent-capstone/
 ├── docker-compose.yml  agent + nginx + shared traces volume
 ├── Makefile            one command per stage
 ├── requirements.txt    frozen package list
-├── ENVIRONMENT.md      exact platform, packages, outputs, load numbers
-└── .github/workflows/ci.yml  tests, evals, smoke, 3-replica scale-load job
+└── README.md           project guide and quick start
 ```
+
+The repository root holds the shared
+[`ENVIRONMENT.md`](https://github.com/vinaykagithapu/capstones/blob/main/ENVIRONMENT.md)
+and [`.github/workflows/ci.yml`](https://github.com/vinaykagithapu/capstones/blob/main/.github/workflows/ci.yml),
+which also builds and smoke-tests
+[`devops/capstone/checkout-api`](/docs/devops/capstone/checkout-api/).
 
 ## How the project is built
 
@@ -167,5 +207,5 @@ support-agent-capstone/
 
 ## Next
 
-Open [Stage 1 — Run it](/docs/capstone/stage-1-run-it/) to build the image and
+Open [Stage 1 — Run it](/docs/mlops/capstone/support-agent/stage-1-run-it/) to build the image and
 get your first answer.

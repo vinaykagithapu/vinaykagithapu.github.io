@@ -89,6 +89,15 @@ Hex is the input layer of an AI workflow: dictate the intent into OpenCode or Cl
 
 OpenCode, Cursor, and Claude Code all write, edit, and run code. OpenCode is the fully open-source, model-agnostic one — the default recommendation on this site. Herdr is the complement: put OpenCode, Claude Code, and Codex side by side in one persistent, agent-aware workspace. DeepSeek Harness goes one level deeper: it exposes the harness itself, so you can change the tools, the loop, the log, and the sandbox without forking anything. Hex covers the input side: it turns speech into text locally, so the prompt, the issue, or the standup note arrives without typing.
 
+## Capstone
+
+The `ai-tools/capstone/` folder in the shared
+[`vinaykagithapu/capstones`](https://github.com/vinaykagithapu/capstones)
+repository is reserved for future AI Tools capstone projects. No project is
+published there yet.
+
+[Open the AI Tools capstones →](/docs/ai-tools/capstone/)
+
 ---
 
 > **Next:** Pick a tool above, or dive into the full [OpenCode guide](/docs/ai-tools/opencode/what-is-opencode), the [Herdr guide](/docs/ai-tools/herdr), the [DeepSeek Harness guide](/docs/ai-tools/deepseek-harness), or the [Hex guide](/docs/ai-tools/hex).

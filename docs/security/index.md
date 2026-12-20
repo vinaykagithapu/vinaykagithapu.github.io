@@ -53,6 +53,16 @@ One agent appears throughout — `support-agent`, the customer support assistant
 Do not read it as a list of threats. For each control, ask three questions: *what does it decide, what happens when it is uncertain, and what would have to change for it to stop being true?* The last one is what separates a control from a memory.
 :::
 
+## Capstone
+
+Security capstone work lives in the shared capstones repository. The
+`security/capstone/` folder is reserved for future standalone Security projects,
+while the track's current hardening work applies to the published projects:
+[`support-agent`](/docs/mlops/capstone/support-agent/) and the
+[checkout-api pipeline](/docs/security/pipeline-security/).
+
+[Open the Security capstones →](/docs/security/capstone/)
+
 ---
 
 **Related:** [DevOps](/docs/devops) builds the delivery path this section secures; [Pipeline Hardening](/docs/devops/ci-cd/pipeline-hardening) and [Registries and the Supply Chain](/docs/devops/containers/registries-and-supply-chain) cover the mechanics; [LLMOps](/docs/mlops/llmops/track-map) is where `support-agent` comes from.
