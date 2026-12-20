@@ -14,8 +14,8 @@ design, Mermaid diagrams, and RSS/Atom feeds. Deployed to GitHub Pages from the
 | Section | Path | Notes |
 | --- | --- | --- |
 | Homepage / About / Projects | `src/pages/` | React pages (`index.js`, `about.md`, `projects.js`) |
-| Tutorials | `docs/` | MLOps, DevOps, Security, AI Tools, Capstones |
-| Capstone projects | [`vinaykagithapu/capstones`](https://github.com/vinaykagithapu/capstones) | Runnable services (`support-agent`, `checkout-api`) referenced from `docs/capstone/` |
+| Tutorials | `docs/` | MLOps, DevOps, Security, AI Tools, Capstone |
+| Capstone | [`vinaykagithapu/support-agent-capstone`](https://github.com/vinaykagithapu/support-agent-capstone) | One production-grade LLMOps project, `support-agent`, taught in seven stages from `docs/capstone/` |
 | Blog | `blog/` | Folder-per-post (`YYYY-MM-DD-slug/index.md`), tags in `blog/tags.yml` |
 | Design system | `src/css/custom.css` | Colors, typography, components — edit here |
 | Navbar brand override | `src/theme/Logo/` | Swizzled: a11y label + homepage active indicator |

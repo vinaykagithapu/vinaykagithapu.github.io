@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="capRoadTitle capRoadDesc">
+  <title id="capRoadTitle">One capstone, seven stages</title>
+  <desc id="capRoadDesc">A seven-stage learning path for the support-agent LLMOps capstone, from basics on the left to production on the right. Stage 1 Run it: build the pinned image, run 46 tests and the 29-case eval gate, call the API. Stage 2 Ground it: BM25 retrieval over 8 policy chunks with citations. Stage 3 Safe actions: allowlisted tools with the 200 dollar refund cap enforced in code, plus input, output, and PII guardrails. Stage 4 Observe it: JSONL traces, structured access logs, Prometheus metrics, feedback. Stage 5 Harden it: API keys, per-client rate limits, timeouts, retries, circuit breaker, deterministic fallback. Stage 6 Scale it: nginx load balancer and 3 stateless replicas, 162.6 requests per second. Stage 7 Ship it: CI/CD, runbook, configuration, production checklist. A footer records 46 tests passed, 29 of 29 evals, 6 orders and 8 policies, and a verified 3-replica run at 162.6 requests per second with p95 2.2 seconds.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .eyebrow { font-size: 9.5px; font-weight: 700; letter-spacing: 1.3px; fill: #22d3ee; }
+      .num { font-size: 10px; font-weight: 700; letter-spacing: .8px; fill: #22d3ee; }
+      .name { font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .detail { font-size: 8.9px; fill: #94a3b8; }
+      .stat { font-size: 18px; font-weight: 700; fill: #34d399; }
+      .stat-s { font-size: 9.2px; fill: #cbd5e1; }
+      .stat-m { font-size: 8.6px; fill: #94a3b8; }
+      .note { font-size: 9px; fill: #64748b; }
+      .flow { stroke-dasharray: 3 7; animation: crFlow 1s linear infinite; }
+      .dot { animation: crDot 1.8s ease-in-out infinite; }
+      .d1 { animation-delay: .2s; } .d2 { animation-delay: .4s; } .d3 { animation-delay: .6s; }
+      .d4 { animation-delay: .8s; } .d5 { animation-delay: 1.0s; } .d6 { animation-delay: 1.2s; }
+      .d7 { animation-delay: 1.4s; }
+      .pulse { animation: crPulse 2.4s ease-in-out infinite; }
+      @keyframes crFlow { to { stroke-dashoffset: -20; } }
+      @keyframes crDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+      @keyframes crPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="crArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <linearGradient id="crLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.55" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="470" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">One capstone, seven stages</text>
+  <text x="32" y="62" class="sub">Start with a single question. Finish with a load-balanced, observable service.</text>
+
+  <!-- Progress rail -->
+  <line x1="95" y1="98" x2="905" y2="98" stroke="url(#crLine)" stroke-width="2.2" class="flow"/>
+  <circle cx="95" cy="98" r="3" fill="#22d3ee" class="dot"/>
+  <circle cx="230" cy="98" r="3" fill="#22d3ee" class="dot d1"/>
+  <circle cx="365" cy="98" r="3" fill="#818cf8" class="dot d2"/>
+  <circle cx="500" cy="98" r="3" fill="#818cf8" class="dot d3"/>
+  <circle cx="635" cy="98" r="3" fill="#818cf8" class="dot d4"/>
+  <circle cx="770" cy="98" r="3" fill="#818cf8" class="dot d5"/>
+  <circle cx="905" cy="98" r="3" fill="#34d399" class="dot d6"/>
+  <text x="32" y="86" class="note">BASICS</text>
+  <text x="928" y="86" class="note" text-anchor="end">PRODUCTION</text>
+
+  <!-- Stage cards: x = 32 + i*135, width 126 -->
+  <g>
+    <rect x="32" y="116" width="126" height="186" rx="9" fill="#101728" stroke="#164e63"/>
+    <circle cx="48" cy="136" r="3.5" fill="#22d3ee" class="pulse"/>
+    <text x="58" y="140" class="num">STAGE 01</text>
+    <text x="44" y="162" class="name">Run it</text>
+    <text x="44" y="182" class="detail">Build the pinned</text>
+    <text x="44" y="194" class="detail">image. Run 46</text>
+    <text x="44" y="206" class="detail">tests and the</text>
+    <text x="44" y="218" class="detail">29-case eval gate.</text>
+    <text x="44" y="232" class="detail">Call /ask and</text>
+    <text x="44" y="244" class="detail">/ask/stream.</text>
+
+    <rect x="167" y="116" width="126" height="186" rx="9" fill="#101728" stroke="#164e63"/>
+    <circle cx="183" cy="136" r="3.5" fill="#22d3ee" class="pulse"/>
+    <text x="193" y="140" class="num">STAGE 02</text>
+    <text x="179" y="162" class="name">Ground it</text>
+    <text x="179" y="182" class="detail">BM25 over 8</text>
+    <text x="179" y="194" class="detail">policy chunks.</text>
+    <text x="179" y="206" class="detail">Every claim cites</text>
+    <text x="179" y="218" class="detail">a chunk id.</text>
+    <text x="179" y="232" class="detail">Evals fail the</text>
+    <text x="179" y="244" class="detail">build on drift.</text>
+
+    <rect x="302" y="116" width="126" height="186" rx="9" fill="#101728" stroke="#164e63"/>
+    <circle cx="318" cy="136" r="3.5" fill="#22d3ee" class="pulse"/>
+    <text x="328" y="140" class="num">STAGE 03</text>
+    <text x="314" y="162" class="name">Safe actions</text>
+    <text x="314" y="182" class="detail">Tools look up an</text>
+    <text x="314" y="194" class="detail">order and draft</text>
+    <text x="314" y="206" class="detail">a refund. The</text>
+    <text x="314" y="218" class="detail">$200 cap lives</text>
+    <text x="314" y="232" class="detail">in code. Guard</text>
+    <text x="314" y="244" class="detail">in and out.</text>
+
+    <rect x="437" y="116" width="126" height="186" rx="9" fill="#101728" stroke="#164e63"/>
+    <circle cx="453" cy="136" r="3.5" fill="#818cf8" class="pulse"/>
+    <text x="463" y="140" class="num" fill="#818cf8">STAGE 04</text>
+    <text x="449" y="162" class="name">Observe it</text>
+    <text x="449" y="182" class="detail">One JSONL trace</text>
+    <text x="449" y="194" class="detail">per request with</text>
+    <text x="449" y="206" class="detail">spans and cost.</text>
+    <text x="449" y="218" class="detail">JSON access log,</text>
+    <text x="449" y="232" class="detail">Prometheus</text>
+    <text x="449" y="244" class="detail">metrics, feedback.</text>
+
+    <rect x="572" y="116" width="126" height="186" rx="9" fill="#101728" stroke="#4c1d95"/>
+    <circle cx="588" cy="136" r="3.5" fill="#818cf8" class="pulse"/>
+    <text x="598" y="140" class="num" fill="#818cf8">STAGE 05</text>
+    <text x="584" y="162" class="name">Harden it</text>
+    <text x="584" y="182" class="detail">API keys, rate</text>
+    <text x="584" y="194" class="detail">limits (429 +</text>
+    <text x="584" y="206" class="detail">Retry-After).</text>
+    <text x="584" y="218" class="detail">Retries, circuit</text>
+    <text x="584" y="232" class="detail">breaker, honest</text>
+    <text x="584" y="244" class="detail">fallback.</text>
+
+    <rect x="707" y="116" width="126" height="186" rx="9" fill="#101728" stroke="#4c1d95"/>
+    <circle cx="723" cy="136" r="3.5" fill="#818cf8" class="pulse"/>
+    <text x="733" y="140" class="num" fill="#818cf8">STAGE 06</text>
+    <text x="719" y="162" class="name">Scale it</text>
+    <text x="719" y="182" class="detail">nginx in front,</text>
+    <text x="719" y="194" class="detail">3 stateless</text>
+    <text x="719" y="206" class="detail">replicas.</text>
+    <text x="719" y="218" class="detail">Load test:</text>
+    <text x="719" y="232" class="detail">162.6 req/s,</text>
+    <text x="719" y="244" class="detail">p95 2.2s.</text>
+
+    <rect x="842" y="116" width="126" height="186" rx="9" fill="#101728" stroke="#065f46"/>
+    <circle cx="858" cy="136" r="3.5" fill="#34d399" class="pulse"/>
+    <text x="868" y="140" class="num" fill="#34d399">STAGE 07</text>
+    <text x="854" y="162" class="name">Ship it</text>
+    <text x="854" y="182" class="detail">CI/CD gates,</text>
+    <text x="854" y="194" class="detail">runbook, config,</text>
+    <text x="854" y="206" class="detail">probes, graceful</text>
+    <text x="854" y="218" class="detail">shutdown, and</text>
+    <text x="854" y="232" class="detail">a production</text>
+    <text x="854" y="244" class="detail">checklist.</text>
+  </g>
+
+  <!-- connectors between cards -->
+  <line x1="159" y1="292" x2="165" y2="292" stroke="#22d3ee" stroke-width="1.4" class="flow" marker-end="url(#crArrow)"/>
+  <line x1="294" y1="292" x2="300" y2="292" stroke="#22d3ee" stroke-width="1.4" class="flow" marker-end="url(#crArrow)"/>
+  <line x1="429" y1="292" x2="435" y2="292" stroke="#22d3ee" stroke-width="1.4" class="flow" marker-end="url(#crArrow)"/>
+  <line x1="564" y1="292" x2="570" y2="292" stroke="#818cf8" stroke-width="1.4" class="flow" marker-end="url(#crArrow)"/>
+  <line x1="699" y1="292" x2="705" y2="292" stroke="#818cf8" stroke-width="1.4" class="flow" marker-end="url(#crArrow)"/>
+  <line x1="834" y1="292" x2="840" y2="292" stroke="#34d399" stroke-width="1.4" class="flow" marker-end="url(#crArrow)"/>
+
+  <!-- Verified footer stats -->
+  <rect x="32" y="324" width="222" height="96" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="48" y="348" class="eyebrow">TESTS</text>
+  <text x="48" y="380" class="stat">46 passed</text>
+  <text x="48" y="400" class="stat-s">unit · integration · API</text>
+  <text x="48" y="412" class="stat-m">resilience · rate limit · server</text>
+
+  <rect x="270" y="324" width="222" height="96" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="286" y="348" class="eyebrow">EVAL GATE</text>
+  <text x="286" y="380" class="stat">29 / 29</text>
+  <text x="286" y="400" class="stat-s">100% on golden.jsonl</text>
+  <text x="286" y="412" class="stat-m">exits 1 on any regression</text>
+
+  <rect x="508" y="324" width="222" height="96" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="524" y="348" class="eyebrow">DATA</text>
+  <text x="524" y="380" class="stat">6 orders</text>
+  <text x="524" y="400" class="stat-s">8 policy chunks · BM25</text>
+  <text x="524" y="412" class="stat-m">refund cap $200 in code</text>
+
+  <rect x="746" y="324" width="222" height="96" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="762" y="348" class="eyebrow" fill="#34d399">LOAD TEST</text>
+  <text x="762" y="380" class="stat">162.6 req/s</text>
+  <text x="762" y="400" class="stat-s">3 replicas · 0.5 CPU each</text>
+  <text x="762" y="412" class="stat-m">400/400 HTTP 200 · p95 2.2s</text>
+
+  <text x="32" y="450" class="note">support-agent-capstone · verified 2026-12-19 · Docker 29.1.3 · python:3.13-slim · Python 3.13.18</text>
+</svg>

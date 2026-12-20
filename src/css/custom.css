@@ -333,6 +333,120 @@ a {
 }
 
 /* ------------------------------------------------------------------ */
+/* Capstone — stage cards and per-page stage banner                    */
+/* ------------------------------------------------------------------ */
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2.25rem;
+}
+
+.stage-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.25rem 1.3rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: var(--ifm-card-border-radius);
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--site-card-shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.stage-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--site-card-shadow-hover);
+  border-color: var(--ifm-color-primary-darkest);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Seven stages: let the last card fill the final row on 2- or 3-column
+   grids so the overview never ends with a lone orphan card. */
+@media screen and (min-width: 997px) {
+  .stage-grid > .stage-card:last-child:nth-child(3n + 1) {
+    grid-column: span 2;
+  }
+}
+
+.stage-num {
+  margin-bottom: 0.45rem;
+  color: var(--ifm-color-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.stage-title {
+  margin-bottom: 0.4rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.stage-desc {
+  flex: 1;
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.stage-more {
+  margin-top: 0.9rem;
+  color: var(--ifm-color-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.stage-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.85rem;
+  margin: 1rem 0 1.5rem;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-left: 3px solid var(--ifm-color-primary);
+  border-radius: 0.6rem;
+  background: var(--site-gradient-soft);
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.94rem;
+}
+
+.stage-step {
+  color: var(--ifm-color-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 576px) {
+  .stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-card {
+    padding: 1.1rem 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-card {
+    transition: none;
+  }
+
+  .stage-card:hover {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* Tables, admonitions, blockquotes, code                             */
 /* ------------------------------------------------------------------ */
 table {
