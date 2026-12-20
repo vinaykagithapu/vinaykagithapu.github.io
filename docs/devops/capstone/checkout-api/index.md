@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 slug: /devops/capstone/checkout-api
-sidebar_label: Start here
+sidebar_label: checkout-api
 title: "checkout-api — DevOps capstone"
 description: Build, test, and run a production-grade DevOps capstone — idempotent checkout, retry-safe payments, a guarded state machine, JSON access logs, Prometheus metrics, and a verified live smoke test.
 ---
