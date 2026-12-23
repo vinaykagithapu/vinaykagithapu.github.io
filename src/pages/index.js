@@ -6,7 +6,6 @@ import HomepageFeatures from '@site/src/components/HomepageFeatures';
 
 import Heading from '@theme/Heading';
 import styles from './index.module.css';
-import profilePhoto from './pp2.png';
 
 const TechChips = [
   'Kubernetes',
@@ -69,9 +68,14 @@ function HomepageHeader() {
           <div className={styles.profileSection}>
             <div className={styles.profileImageWrapper}>
               <img
-                src={profilePhoto}
+                src="/img/profile.webp"
                 alt="Vinay Kagithapu"
                 className={styles.profileImage}
+                width={500}
+                height={500}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
               />
             </div>
           </div>

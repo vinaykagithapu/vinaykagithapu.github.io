@@ -6,11 +6,18 @@ description: "A map of the Security track — seven modules, thirty-six pages, a
 image: /img/social/security.png
 ---
 
+import {TrackProgress} from '@site/src/components/Progress';
+
 # The Securing AI Agents Track
 
 This track is about one thing: an agent is software with authority, and authority is what gets you breached.
 
 Not capabilities. Not the model. The permission to move money, read a customer's history, call an internal API, and send something outbound. Seven modules, thirty-six pages, one running example, and one order of operations.
+
+<TrackProgress
+  prefix="/docs/security/securing-ai-agents"
+  label="Securing AI Agents progress"
+/>
 
 ![Three phases. Frame the risk holds the threat model. Reduce the authority holds prompt injection, tool and action security, data protection, and agent identity. Contain and govern holds guardrails and human oversight, then the program itself. A footer reads: the order is the argument — authority first, detection second, process last.](/img/devsecops/security-track-map.svg)
 

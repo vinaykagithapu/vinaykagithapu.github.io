@@ -8,6 +8,8 @@ image: /img/social/tutorials.png
 hide_title: true
 ---
 
+import {TrackProgress} from '@site/src/components/Progress';
+
 <div className="site-hero site-hero--docs">
 
 <p className="site-eyebrow">Tutorials · 4 sections · 192 pages</p>
@@ -31,6 +33,8 @@ hide_title: true
 </div>
 
 </div>
+
+<TrackProgress prefix="/docs" label="Overall progress" showReset />
 
 ## The curriculum map
 
@@ -62,6 +66,7 @@ Pick the card that sounds like your job. Each one links to the first page of the
   <span className="track-kicker">Platform &amp; ML engineer</span>
   <span className="track-title">MLOps</span>
   <span className="track-text">You own the model lifecycle and the LLM application in production. Cover the fundamentals and the data pipeline, then the eight-module LLMOps track — evals as CI, context, tools, observability, cost, rollout, and research on the open web.</span>
+  <TrackProgress track="mlops" compact />
   <span className="track-actions">
     <a href="/docs/mlops/mlops-fundamentals/getting-started/">Start MLOps Fundamentals →</a>
     <a href="/docs/mlops/">Track overview</a>
@@ -78,6 +83,7 @@ Pick the card that sounds like your job. Each one links to the first page of the
   <span className="track-kicker">DevOps &amp; SRE</span>
   <span className="track-title">DevOps</span>
   <span className="track-text">You own the path from commit to production. Nine modules walk <code>checkout-api</code> through the delivery loop and DORA metrics, containers, CI/CD, infrastructure as code, Kubernetes, GitOps, observability, reliability, and platform engineering.</span>
+  <TrackProgress track="devops" compact />
   <span className="track-actions">
     <a href="/docs/devops/foundations/what-is-devops/">Start DevOps Foundations →</a>
     <a href="/docs/devops/">Track overview</a>
@@ -95,6 +101,7 @@ Pick the card that sounds like your job. Each one links to the first page of the
   <span className="track-kicker">Security engineer</span>
   <span className="track-title">Security</span>
   <span className="track-text">You secure systems that act. The agent track starts from what an agent can do, then removes authority across injection, tools, data, and identity before adding guardrails. The pipeline page covers the system that hands agents their credentials.</span>
+  <TrackProgress track="security" compact />
   <span className="track-actions">
     <a href="/docs/security/securing-ai-agents/the-agent-threat-model/what-changes-when-software-has-agency/">Start the threat model →</a>
     <a href="/docs/security/pipeline-security/">Securing the Pipeline</a>
@@ -111,6 +118,7 @@ Pick the card that sounds like your job. Each one links to the first page of the
   <span className="track-kicker">Developer &amp; AI power user</span>
   <span className="track-title">AI Tools</span>
   <span className="track-text">You want agents working in your terminal today. Start with OpenCode, run several agents in parallel with Herdr, take a runtime apart with DeepSeek Harness, and dictate anywhere with Hex — plus Cursor and Claude Code for comparison.</span>
+  <TrackProgress track="ai-tools" compact />
   <span className="track-actions">
     <a href="/docs/ai-tools/opencode/what-is-opencode/">Start with OpenCode →</a>
     <a href="/docs/ai-tools/">Compare the tools</a>

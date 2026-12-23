@@ -12,7 +12,8 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "audit:links": "node scripts/audit-external-links.mjs"
+    "audit:links": "node scripts/audit-external-links.mjs",
+    "audit:lighthouse": "node scripts/audit-lighthouse.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
@@ -29,7 +30,9 @@
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "3.10.2",
-    "@docusaurus/types": "3.10.2"
+    "@docusaurus/types": "3.10.2",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.9.1"
   },
   "browserslist": {
     "production": [

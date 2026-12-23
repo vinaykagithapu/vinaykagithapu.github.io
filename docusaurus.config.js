@@ -124,6 +124,9 @@ const config = {
       ({
         docs: {
           sidebarPath: './sidebars.js',
+          // Show git-derived "Last updated" timestamps in the doc footer.
+          // CI checks out full history (fetch-depth: 0) so the metadata exists.
+          showLastUpdateTime: true,
           editUrl:
             'https://github.com/vinaykagithapu/vinaykagithapu.github.io/tree/main/',
         },
@@ -164,6 +167,8 @@ const config = {
         logo: {
           alt: 'Vinay Kagithapu Logo',
           src: 'img/logo.svg',
+          width: 32,
+          height: 32,
         },
         items: [
           { to: '/about', label: 'About', position: 'left' },

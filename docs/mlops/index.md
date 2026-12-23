@@ -7,11 +7,15 @@ description: A hands-on MLOps track — model lifecycles, teams, data pipelines,
 image: /img/social/mlops.png
 ---
 
+import {TrackProgress} from '@site/src/components/Progress';
+
 # MLOps
 
 **MLOps** is how a model or an LLM application gets from a notebook to a system that people depend on. The interesting part is not the model file; it is everything around it — the data that feeds it, the pipeline that evaluates it, the loop that keeps it useful after launch, and the team that owns it when it breaks at 2 a.m.
 
 This section builds that system in three parts, all on one running example.
+
+<TrackProgress track="mlops" label="MLOps progress" />
 
 ![Animated map of the MLOps section: MLOps Fundamentals (8 pages) feeds Data Preparation (7 pages), which feeds LLMOps (41 pages, 8 modules). All three use the running example support-agent, shared with Securing AI Agents.](/img/mlops/mlops-overview.svg)
 

@@ -6,11 +6,19 @@ description: A map of the LLMOps track — eight modules, forty pages, and the o
 image: /img/social/mlops.png
 ---
 
+import {TrackProgress} from '@site/src/components/Progress';
+
 # The LLMOps Track
 
 This track is about one thing: taking an LLM application from a demo that works once to a system that works for everyone, at a cost the business accepts, and tells you when it breaks.
 
 Eight modules. Forty pages. One running example.
+
+<TrackProgress
+  prefix="/docs/mlops/llmops"
+  exclude={['/docs/mlops/llmops/track-map']}
+  label="LLMOps module progress"
+/>
 
 ![The track has three phases. Know the system covers why LLMOps exists and how context works. Control it covers evals, tools and guardrails, and observability. Operate it covers cost and reliability, rollout and improvement, and research over the open web. Each module is five pages.](/img/mlops/track-map.svg)
 

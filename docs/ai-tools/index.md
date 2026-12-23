@@ -6,9 +6,13 @@ description: A curated guide to AI coding tools — OpenCode, Herdr, DeepSeek Ha
 image: /img/social/ai-tools.png
 ---
 
+import {TrackProgress} from '@site/src/components/Progress';
+
 # AI Tools
 
 AI coding tools have moved from autocomplete to **autonomous agents** that can read your repo, run commands, and ship reviewed pull requests. This section is a practical guide to the AI tools I use and recommend, with a focus on terminal-native, open, and model-flexible options.
+
+<TrackProgress track="ai-tools" label="AI Tools progress" />
 
 ## At a glance
 

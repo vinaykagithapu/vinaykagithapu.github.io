@@ -65,7 +65,7 @@ function Feature({icon, title, description}) {
         <div className={styles.iconTile} aria-hidden="true">
           {icon}
         </div>
-        <Heading as="h3" className={styles.featureTitle}>
+        <Heading as="h2" className={styles.featureTitle}>
           {title}
         </Heading>
         <p className={styles.featureText}>{description}</p>

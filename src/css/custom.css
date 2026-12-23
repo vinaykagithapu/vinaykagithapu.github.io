@@ -838,3 +838,185 @@ code {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Reading progress + per-page completion                              */
+/* ------------------------------------------------------------------ */
+.track-progress {
+  margin: 1.25rem 0 1.75rem;
+  padding: 0.9rem 1.05rem 0.95rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: var(--ifm-card-border-radius);
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--site-card-shadow);
+}
+
+.track-progress__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.track-progress__label {
+  color: var(--ifm-color-content);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.track-progress__count {
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.track-progress__bar {
+  position: relative;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ifm-color-emphasis-200);
+}
+
+.track-progress__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--site-gradient);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.track-progress__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.8rem;
+}
+
+.track-progress__note {
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.8rem;
+}
+
+.track-progress__reset {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--ifm-color-primary-darkest);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-theme='dark'] .track-progress__reset {
+  color: var(--ifm-color-primary);
+}
+
+.track-progress__reset:hover:not(:disabled) {
+  border-color: var(--ifm-color-primary);
+  background: var(--site-gradient-soft);
+}
+
+.track-progress__reset:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.track-progress__reset:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.track-progress--compact {
+  margin: 0.95rem 0 0;
+  padding: 0.7rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.track-progress--compact .track-progress__header {
+  margin-bottom: 0.4rem;
+}
+
+.track-progress--compact .track-progress__label {
+  color: var(--ifm-color-primary-darkest);
+  font-size: 0.68rem;
+}
+
+[data-theme='dark'] .track-progress--compact .track-progress__label {
+  color: var(--ifm-color-primary);
+}
+
+.track-progress--compact .track-progress__count {
+  font-size: 0.78rem;
+}
+
+.track-progress--compact .track-progress__bar {
+  height: 0.35rem;
+}
+
+.mark-complete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.mark-complete__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.mark-complete__button:disabled {
+  cursor: default;
+}
+
+.mark-complete__icon {
+  flex: none;
+  opacity: 0.55;
+}
+
+.mark-complete--done .mark-complete__icon {
+  opacity: 1;
+}
+
+.mark-complete__hint {
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.84rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track-progress__fill {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Inline link distinction (WCAG 1.4.1)                                */
+/* ------------------------------------------------------------------ */
+/* Content links need a non-colour cue; buttons, cards, and heading
+   anchor links keep their existing treatments. */
+.markdown
+  :where(
+    a[href]:not(.button):not(.track-card):not(.stage-card):not(.hash-link)
+  ) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
