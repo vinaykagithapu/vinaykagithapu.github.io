@@ -6,6 +6,8 @@ title: "checkout-api — DevOps capstone"
 description: Build, test, and run a production-grade DevOps capstone — idempotent checkout, retry-safe payments, a guarded state machine, JSON access logs, Prometheus metrics, and a verified live smoke test.
 ---
 
+import RequestFlow from '@site/src/components/RequestFlow';
+
 # checkout-api — DevOps capstone
 
 **Source:** [`devops/capstone/checkout-api`](https://github.com/vinaykagithapu/capstones/tree/main/devops/capstone/checkout-api)
@@ -34,6 +36,8 @@ delivery and reliability behavior, not about being a payment processor.
     alt="Animated high-level system design of checkout-api. A client sends requests with an Idempotency-Key header to the FastAPI service on port 8000. The API validates payloads, serves orders, pay, ship, health, readiness, and metrics endpoints, writes a JSON access log per request, and reads and writes a thread-safe in-memory order store. The store maps idempotency keys to orders and runs a state machine pending to paid to shipped, with failed as a retryable branch. Panels list what the API guarantees and how it is built and operated. Packets animate from client to API to store. A footer shows the verified live smoke counters and 9 passing tests."
   />
 </figure>
+
+<RequestFlow flow="checkout-api" />
 
 Read it left to right:
 

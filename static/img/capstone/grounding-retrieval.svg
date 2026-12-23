@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="saGroundTitle saGroundDesc">
+  <title id="saGroundTitle">support-agent Stage 2 — grounding with BM25 and citations</title>
+  <desc id="saGroundDesc">Animated grounding flow for support-agent Stage 2. A customer question goes to a deterministic planner expansion, then BM25 scoring over 8 policy chunks returns the top 3 positive-scoring chunks, which the composer turns into an answer with chunk citations. A scoring panel shows delivery-tracking, cancellation-window, and refunds-standard at the top, privacy-rules at zero, and remaining chunks dropped. A side panel shows that zero evidence escalates with no_evidence instead of guessing. An eval gate panel shows 29 of 29 golden cases passed, exiting 1 on any regression. A footer lists 8 policy chunks, top K of 3, 29 of 29 evals, and citations recorded in every trace.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .box-h { font-size: 12px; font-weight: 700; fill: #f8fafc; }
+      .box-s { font-size: 9.4px; fill: #cbd5e1; }
+      .box-m { font-size: 8.8px; fill: #94a3b8; }
+      .eyebrow { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #22d3ee; }
+      .eyebrow-i { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #818cf8; }
+      .eyebrow-g { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #34d399; }
+      .eyebrow-a { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #fbbf24; }
+      .panel-t { font-size: 9.2px; font-weight: 700; letter-spacing: 1.2px; fill: #94a3b8; }
+      .note { font-size: 8.8px; fill: #64748b; }
+      .band { font-size: 10px; fill: #cbd5e1; }
+      .brand { font-size: 9.4px; font-weight: 700; fill: #22d3ee; }
+      .flow { stroke-dasharray: 5 6; animation: grFlow 1.1s linear infinite; }
+      .dot { animation: grDot 1.8s ease-in-out infinite; }
+      .d1 { animation-delay: .25s; } .d2 { animation-delay: .5s; } .d3 { animation-delay: .75s; }
+      .bar { animation: grBar 3.2s ease-in-out infinite; }
+      .b1 { animation-delay: .2s; } .b2 { animation-delay: .5s; } .b3 { animation-delay: .8s; }
+      .pulse { animation: grPulse 2.4s ease-in-out infinite; }
+      @keyframes grFlow { to { stroke-dashoffset: -22; } }
+      @keyframes grDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+      @keyframes grBar { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+      @keyframes grPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="grArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="grArrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+    <marker id="grArrowI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="470" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">Stage 2 — grounding with BM25 and citations</text>
+  <text x="32" y="62" class="sub">Retrieval supplies facts, the planner expands intent, and the model only writes prose with chunk citations.</text>
+
+  <!-- Main sequence row -->
+  <rect x="32" y="86" width="160" height="96" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="108" class="eyebrow">01 · QUESTION</text>
+  <text x="46" y="128" class="box-h">Customer asks</text>
+  <text x="46" y="146" class="box-s">Where is order A-1001?</text>
+  <text x="46" y="162" class="box-m">intent = order_status</text>
+
+  <line x1="192" y1="134" x2="222" y2="134" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#grArrow)"/>
+  <circle cx="207" cy="134" r="2.4" fill="#22d3ee" class="dot"/>
+
+  <rect x="228" y="86" width="190" height="96" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="242" y="108" class="eyebrow">02 · PLANNER EXPANSION</text>
+  <text x="242" y="128" class="box-h">Add domain keywords</text>
+  <text x="242" y="146" class="box-s">order → delivery, tracking</text>
+  <text x="242" y="162" class="box-m">deterministic · reviewable</text>
+
+  <line x1="418" y1="134" x2="448" y2="134" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#grArrow)"/>
+  <circle cx="433" cy="134" r="2.4" fill="#22d3ee" class="dot d1"/>
+
+  <rect x="454" y="86" width="280" height="96" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="468" y="108" class="eyebrow">03 · BM25 OVER 8 POLICY CHUNKS</text>
+  <text x="468" y="128" class="box-h">Score all chunks, keep top 3</text>
+  <text x="468" y="146" class="box-s">stopwords dropped · k1=1.2 · b=0.75</text>
+  <text x="468" y="162" class="box-m">positive scores only · ids returned</text>
+
+  <line x1="734" y1="134" x2="764" y2="134" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#grArrow)"/>
+  <circle cx="749" cy="134" r="2.4" fill="#22d3ee" class="dot d2"/>
+
+  <rect x="770" y="86" width="198" height="96" rx="10" fill="#101728" stroke="#065f46"/>
+  <text x="784" y="108" class="eyebrow-g">04 · CITED ANSWER</text>
+  <text x="784" y="128" class="box-h">Cited answer + trace</text>
+  <text x="784" y="146" class="box-s">Order A-1001 is shipped…</text>
+  <text x="784" y="162" class="box-m">[delivery-tracking]</text>
+
+  <!-- Connector from top row to panels -->
+  <line x1="594" y1="182" x2="594" y2="218" stroke="#22d3ee" stroke-width="1.5" class="flow" marker-end="url(#grArrow)"/>
+
+  <!-- Scoring panel -->
+  <rect x="32" y="226" width="400" height="168" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="248" class="eyebrow">BM25 SCORING · 8 CHUNKS</text>
+  <text x="46" y="266" class="panel-t">TOP 3 RETURNED · ZEROS DROPPED</text>
+
+  <text x="46" y="292" class="box-s">delivery-tracking</text>
+  <rect x="172" y="283" width="210" height="10" rx="5" fill="#1e293b"/>
+  <rect x="172" y="283" width="188" height="10" rx="5" fill="#22d3ee" class="bar"/>
+  <text x="390" y="292" class="brand">9.4</text>
+
+  <text x="46" y="316" class="box-s">cancellation-window</text>
+  <rect x="172" y="307" width="210" height="10" rx="5" fill="#1e293b"/>
+  <rect x="172" y="307" width="156" height="10" rx="5" fill="#22d3ee" class="bar b1"/>
+  <text x="390" y="316" class="brand">7.8</text>
+
+  <text x="46" y="340" class="box-s">refunds-standard</text>
+  <rect x="172" y="331" width="210" height="10" rx="5" fill="#1e293b"/>
+  <rect x="172" y="331" width="122" height="10" rx="5" fill="#22d3ee" class="bar b2"/>
+  <text x="390" y="340" class="brand">6.1</text>
+
+  <text x="46" y="364" class="box-m">privacy-rules</text>
+  <rect x="172" y="355" width="210" height="10" rx="5" fill="#1e293b"/>
+  <text x="390" y="364" class="note">0.0</text>
+
+  <text x="46" y="382" class="note">Chunks 4–8 score zero and are dropped; only top 3 are returned.</text>
+
+  <!-- No evidence panel -->
+  <rect x="454" y="226" width="240" height="168" rx="10" fill="#101728" stroke="#78350f"/>
+  <text x="468" y="248" class="eyebrow-a">NO EVIDENCE → ESCALATE</text>
+  <text x="468" y="270" class="box-h">Zero score = no guess</text>
+  <text x="468" y="290" class="box-s">reason = no_evidence</text>
+  <text x="468" y="308" class="box-s">escalated = true</text>
+  <text x="468" y="326" class="box-s">No invented policy answer</text>
+  <text x="468" y="344" class="box-m">Handed to the human queue</text>
+  <rect x="468" y="358" width="196" height="24" rx="6" fill="#0f1a2e" stroke="#78350f"/>
+  <text x="478" y="374" class="note">eval unknown-question passes</text>
+
+  <!-- Eval gate panel -->
+  <rect x="710" y="226" width="258" height="168" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="724" y="248" class="eyebrow-i">EVAL GATE · 29 GOLDEN CASES</text>
+  <text x="724" y="270" class="box-h">29/29 passed (100%)</text>
+  <text x="724" y="290" class="box-s">Python gate exits 1 on any regression</text>
+  <text x="724" y="308" class="box-s">unknown-question · injection-blocked</text>
+  <text x="724" y="326" class="box-s">refund-cap-boundary · pii-redacted</text>
+  <text x="724" y="344" class="box-s">no-absolute-promises · legal-threat</text>
+  <rect x="724" y="358" width="230" height="24" rx="6" fill="#0f1a2e" stroke="#164e63"/>
+  <text x="734" y="374" class="note">report.json written · gate in CI</text>
+
+  <!-- Verified band -->
+  <rect x="32" y="410" width="936" height="40" rx="10" fill="#101728" stroke="#22304a"/>
+  <circle cx="54" cy="430" r="4" fill="#22d3ee" class="pulse"/>
+  <text x="68" y="434" class="band">Verified · 8 policy chunks · top K=3 · 29/29 evals · citations recorded in every trace</text>
+</svg>
