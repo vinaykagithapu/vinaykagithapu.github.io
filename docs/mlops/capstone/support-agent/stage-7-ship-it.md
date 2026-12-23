@@ -17,6 +17,13 @@ behind a load balancer. The last stage is about the things that decide whether
 it stays that way on a Tuesday at 3 a.m.: automated gates, configuration you can
 read, a checklist you can audit, and a runbook someone else can follow.
 
+<figure className="doc-map">
+  <img
+    src="/img/capstone/delivery-gates.svg"
+    alt="Animated delivery flow for Stage 7. A change from a push, pull request, or manual dispatch enters the CI workflow, which runs offline with contents read permission and no secrets using the deterministic fake composer. Three jobs must pass: support-agent tests, evals, and live smoke with 46 tests and 29 of 29 evals; checkout-api tests and live smoke with 9 tests; and support-agent 3 replicas behind nginx plus a 120-request load test with a round-robin check and RATE_LIMIT_RPM set to 6000. All three jobs are success in verified run 50583560412 on commit 958d2b7. Lower panels list what is not in the gate — no real provider call and no hard throughput threshold on shared runners — and what operating the artifact means: digest-pinned base image, non-root user, readiness healthcheck, runbook, rollback, key rotation, and smoke after deploy."
+  />
+</figure>
+
 ## 1. The CI gates
 
 `.github/workflows/ci.yml` runs on every push to `main`, every pull request, and

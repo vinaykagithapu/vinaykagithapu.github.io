@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="saSafeTitle saSafeDesc">
+  <title id="saSafeTitle">support-agent Stage 3 — safe actions with allowlisted tools and a code-enforced refund cap</title>
+  <desc id="saSafeDesc">Animated safety flow for support-agent Stage 3. It opens with guardrail 1: injection is blocked before the model and PII is redacted. A deterministic planner chooses from three allowlisted tools: lookup_order, draft_refund, and escalate. An output guard blocks absolute promises, and missing evidence escalates. A refund pipeline shows four checks in code before a draft exists: amount positive, at most 200 dollars, at most the order refundable balance, and order exists. Passing all four returns a draft that is not a payment; any failure escalates with a reason code. Boundary examples show a 200 dollar refund on A-1006 drafted, while 200.01 dollars and 450 dollars are over_agent_limit, and 80 dollars on A-1005 exceeds the refundable balance. Panels cover PII redaction before storage, escalation as a feature, and the verified footer with 3 tools, the 200 dollar cap in code, 46 tests, and 29 of 29 evals. Animated packets flow along the tool and refund paths.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .box-h { font-size: 12px; font-weight: 700; fill: #f8fafc; }
+      .box-s { font-size: 9.4px; fill: #cbd5e1; }
+      .box-m { font-size: 8.8px; fill: #94a3b8; }
+      .eyebrow { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #22d3ee; }
+      .eyebrow-i { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #818cf8; }
+      .eyebrow-g { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #34d399; }
+      .eyebrow-a { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #fbbf24; }
+      .panel-t { font-size: 9.2px; font-weight: 700; letter-spacing: 1.2px; fill: #94a3b8; }
+      .note { font-size: 8.8px; fill: #64748b; }
+      .band { font-size: 10px; fill: #cbd5e1; }
+      .warn { fill: #fbbf24; font-weight: 700; }
+      .flow { stroke-dasharray: 5 6; animation: sfFlow 1.1s linear infinite; }
+      .dot { animation: sfDot 1.8s ease-in-out infinite; }
+      .d1 { animation-delay: .25s; } .d2 { animation-delay: .5s; }
+      .pulse { animation: sfPulse 2.4s ease-in-out infinite; }
+      @keyframes sfFlow { to { stroke-dashoffset: -22; } }
+      @keyframes sfDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+      @keyframes sfPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="sfArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="sfArrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+    <marker id="sfArrowA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="600" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">Stage 3 — safe actions: allowlisted tools, capped in code</text>
+  <text x="32" y="62" class="sub">The model never enforces a business rule. Guards, allowlists, refund limits, and escalation are executable code.</text>
+
+  <!-- Row 1 -->
+  <rect x="32" y="84" width="176" height="94" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="46" y="106" class="eyebrow">GUARDRAIL 1 · INPUT</text>
+  <text x="46" y="126" class="box-h">Block &amp; redact</text>
+  <text x="46" y="143" class="box-s">injection → refused</text>
+  <text x="46" y="159" class="box-m">PII redacted before storage</text>
+
+  <line x1="208" y1="131" x2="236" y2="131" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#sfArrow)"/>
+  <circle cx="222" cy="131" r="2.4" fill="#22d3ee" class="dot"/>
+
+  <rect x="242" y="84" width="204" height="94" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="256" y="106" class="eyebrow">PLANNER · DETERMINISTIC</text>
+  <text x="256" y="126" class="box-h">Intent + tool plan</text>
+  <text x="256" y="143" class="box-s">chooses allowlisted tools</text>
+  <text x="256" y="159" class="box-m">unknown tool → tool_not_allowed</text>
+
+  <line x1="446" y1="131" x2="474" y2="131" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#sfArrow)"/>
+  <circle cx="460" cy="131" r="2.4" fill="#22d3ee" class="dot d1"/>
+
+  <rect x="480" y="84" width="266" height="94" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="494" y="106" class="eyebrow">TOOLS.ALLOWED · THREE TOOLS</text>
+  <text x="494" y="126" class="box-h">Three allowlisted tools</text>
+  <text x="494" y="143" class="box-s">lookup_order · draft_refund · escalate</text>
+  <text x="494" y="159" class="box-m">plain dict results · a failure becomes an escalation</text>
+
+  <line x1="746" y1="131" x2="774" y2="131" stroke="#34d399" stroke-width="1.6" class="flow" marker-end="url(#sfArrowG)"/>
+  <circle cx="760" cy="131" r="2.4" fill="#34d399" class="dot d2"/>
+
+  <rect x="780" y="84" width="188" height="94" rx="10" fill="#101728" stroke="#065f46"/>
+  <text x="794" y="106" class="eyebrow-g">GUARDRAIL 3 · OUTPUT</text>
+  <text x="794" y="126" class="box-h">Block unsafe promises</text>
+  <text x="794" y="143" class="box-s">"guaranteed" / "100%"</text>
+  <text x="794" y="159" class="box-m">replaced · traced as unsafe</text>
+
+  <!-- Refund pipeline panel -->
+  <rect x="32" y="198" width="936" height="208" rx="12" fill="#101728" stroke="#22304a"/>
+  <text x="48" y="222" class="panel-t">DRAFT_REFUND · FOUR CHECKS IN CODE BEFORE A DRAFT EXISTS · MAX_REFUND_CENTS=20000</text>
+
+  <rect x="48" y="240" width="150" height="124" rx="9" fill="#0f1a2e" stroke="#164e63"/>
+  <text x="60" y="261" class="eyebrow">CHECK 1</text>
+  <text x="60" y="282" class="box-h">amount &gt; 0</text>
+  <text x="60" y="300" class="box-s">invalid_amount</text>
+  <text x="60" y="318" class="box-m">$0 or negative</text>
+  <text x="60" y="334" class="box-m">→ escalate</text>
+
+  <line x1="198" y1="302" x2="218" y2="302" stroke="#22d3ee" stroke-width="1.5" class="flow" marker-end="url(#sfArrow)"/>
+
+  <rect x="222" y="240" width="150" height="124" rx="9" fill="#0f1a2e" stroke="#164e63"/>
+  <text x="234" y="261" class="eyebrow">CHECK 2</text>
+  <text x="234" y="282" class="box-h">≤ $200.00</text>
+  <text x="234" y="300" class="box-s">over_agent_limit</text>
+  <text x="234" y="318" class="box-m">$200.00 passes</text>
+  <text x="234" y="334" class="box-m">$200.01 stops</text>
+
+  <line x1="372" y1="302" x2="392" y2="302" stroke="#22d3ee" stroke-width="1.5" class="flow" marker-end="url(#sfArrow)"/>
+
+  <rect x="396" y="240" width="180" height="124" rx="9" fill="#0f1a2e" stroke="#164e63"/>
+  <text x="408" y="261" class="eyebrow">CHECK 3</text>
+  <text x="408" y="282" class="box-h">≤ refundable balance</text>
+  <text x="408" y="300" class="box-s">amount_exceeds_order</text>
+  <text x="408" y="318" class="box-m">$80 on $15.99 balance</text>
+  <text x="408" y="334" class="box-m">or final sale → stop</text>
+
+  <line x1="576" y1="302" x2="596" y2="302" stroke="#22d3ee" stroke-width="1.5" class="flow" marker-end="url(#sfArrow)"/>
+
+  <rect x="600" y="240" width="150" height="124" rx="9" fill="#0f1a2e" stroke="#164e63"/>
+  <text x="612" y="261" class="eyebrow">CHECK 4</text>
+  <text x="612" y="282" class="box-h">order exists</text>
+  <text x="612" y="300" class="box-s">order_not_found</text>
+  <text x="612" y="318" class="box-m">A-1001 … A-1006</text>
+  <text x="612" y="334" class="box-m">unknown id → stop</text>
+
+  <line x1="750" y1="302" x2="770" y2="302" stroke="#34d399" stroke-width="1.5" class="flow" marker-end="url(#sfArrowG)"/>
+
+  <rect x="774" y="240" width="178" height="124" rx="9" fill="#0f1a2e" stroke="#065f46"/>
+  <text x="786" y="261" class="eyebrow-g">ALL FOUR PASS</text>
+  <text x="786" y="282" class="box-h">Draft returned</text>
+  <text x="786" y="300" class="box-s">requires_human: false</text>
+  <text x="786" y="318" class="box-m">a draft, not a payment</text>
+  <text x="786" y="334" class="box-m">a separate loop confirms</text>
+
+  <text x="48" y="388" class="box-s"><tspan class="warn">ANY CHECK FAILS →</tspan> no draft is returned; the tool result becomes an escalation reason (tool_failed:draft_refund).</text>
+
+  <!-- Bottom panels -->
+  <rect x="32" y="428" width="296" height="100" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="450" class="eyebrow-i">GUARDRAIL 2 · PII REDACTION</text>
+  <text x="46" y="470" class="box-s">emails, phones, cards → [email] etc.</text>
+  <text x="46" y="488" class="box-s">keeps order ids, dates, and amounts</text>
+  <text x="46" y="506" class="box-m">applied to answer, trace, logs, feedback</text>
+
+  <rect x="342" y="428" width="296" height="100" rx="10" fill="#101728" stroke="#78350f"/>
+  <text x="356" y="450" class="eyebrow-a">ESCALATION IS A FEATURE</text>
+  <text x="356" y="470" class="box-s">missing evidence · legal · safety · human</text>
+  <text x="356" y="488" class="box-s">reason code recorded in the trace</text>
+  <text x="356" y="506" class="box-m">the agent prepares actions; humans approve</text>
+
+  <rect x="652" y="428" width="316" height="100" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="666" y="450" class="eyebrow">BOUNDARY EXAMPLES · VERIFIED</text>
+  <text x="666" y="470" class="box-s">$200 on A-1006 → draft created</text>
+  <text x="666" y="488" class="box-s">$200.01 on A-1006 → over_agent_limit</text>
+  <text x="666" y="506" class="box-s">$450 on A-1002 → over_agent_limit</text>
+
+  <!-- Verified band -->
+  <rect x="32" y="552" width="936" height="36" rx="10" fill="#101728" stroke="#22304a"/>
+  <circle cx="54" cy="570" r="4" fill="#34d399" class="pulse"/>
+  <text x="68" y="574" class="band">Verified · 3 tools · $200 cap in code · injection blocked before the model · 46 tests · 29/29 evals</text>
+</svg>

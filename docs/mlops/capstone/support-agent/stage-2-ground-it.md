@@ -20,6 +20,13 @@ The design rule is simple: **retrieval supplies the facts, the planner supplies
 the action, and the model only writes prose.** The model cannot invent a policy
 because it is handed the policy and asked to cite it.
 
+<figure className="doc-map">
+  <img
+    src="/img/capstone/grounding-retrieval.svg"
+    alt="Animated grounding flow for Stage 2. A customer question goes to deterministic planner expansion, then BM25 scoring over 8 policy chunks returns the top 3 positive-scoring chunks, which the composer turns into an answer with chunk citations. A scoring panel shows delivery-tracking, cancellation-window, and refunds-standard at the top, privacy-rules at zero, and remaining chunks dropped. Zero evidence escalates with no_evidence instead of guessing. An eval gate panel shows 29 of 29 golden cases passed, exiting 1 on any regression. A footer lists 8 policy chunks, top K of 3, 29 of 29 evals, and citations recorded in every trace."
+  />
+</figure>
+
 ## The corpus
 
 Eight policy chunks live in `data/policies.jsonl`:

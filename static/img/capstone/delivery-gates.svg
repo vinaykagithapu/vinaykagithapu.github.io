@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="saShipTitle saShipDesc">
+  <title id="saShipTitle">support-agent Stage 7 — shipping through CI gates</title>
+  <desc id="saShipDesc">Animated delivery flow for support-agent Stage 7. A change from a push, pull request, or manual dispatch enters the CI workflow, which runs offline with contents read permission and no secrets using the deterministic fake composer. Three jobs are shown and all must pass: support-agent tests, evals, and live smoke with 46 tests and 29 of 29 evals; checkout-api tests and live smoke with 9 tests; and support-agent three replicas behind nginx plus a 120-request load test with a round-robin check and RATE_LIMIT_RPM set to 6000. All three are green in verified run 50583560412 on commit 958d2b7. Lower panels list what is not in the gate — no real provider call and no hard throughput threshold on shared runners — and what operating the artifact means: digest-pinned base image, non-root user, readiness healthcheck, runbook, rollback, key rotation, and smoke after deploy. A footer repeats that the same gates apply to every project in the repository.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .box-h { font-size: 12px; font-weight: 700; fill: #f8fafc; }
+      .box-s { font-size: 9.4px; fill: #cbd5e1; }
+      .box-m { font-size: 8.8px; fill: #94a3b8; }
+      .eyebrow { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #22d3ee; }
+      .eyebrow-i { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #818cf8; }
+      .eyebrow-g { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #34d399; }
+      .eyebrow-a { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #fbbf24; }
+      .panel-t { font-size: 9.2px; font-weight: 700; letter-spacing: 1.2px; fill: #94a3b8; }
+      .note { font-size: 8.8px; fill: #64748b; }
+      .band { font-size: 10px; fill: #cbd5e1; }
+      .green { fill: #34d399; font-weight: 700; }
+      .flow { stroke-dasharray: 5 6; animation: shipFlow 1.1s linear infinite; }
+      .dot { animation: shipDot 1.8s ease-in-out infinite; }
+      .d1 { animation-delay: .25s; } .d2 { animation-delay: .5s; } .d3 { animation-delay: .75s; }
+      .pulse { animation: shipPulse 2.4s ease-in-out infinite; }
+      .check { animation: shipPulse 2.2s ease-in-out infinite; }
+      @keyframes shipFlow { to { stroke-dashoffset: -22; } }
+      @keyframes shipDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+      @keyframes shipPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="shipArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="shipArrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+    <marker id="shipArrowI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="560" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">Stage 7 — shipping through gates, not hope</text>
+  <text x="32" y="62" class="sub">Every push runs the same workflow offline with no secrets. All three jobs must be green before a change ships.</text>
+
+  <!-- Top row -->
+  <rect x="32" y="86" width="196" height="96" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="108" class="eyebrow">01 · CHANGE</text>
+  <text x="46" y="128" class="box-h">Push · PR · dispatch</text>
+  <text x="46" y="146" class="box-s">main or develop</text>
+  <text x="46" y="162" class="box-m">same gates on every path</text>
+
+  <line x1="228" y1="134" x2="264" y2="134" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#shipArrow)"/>
+  <circle cx="246" cy="134" r="2.4" fill="#22d3ee" class="dot"/>
+
+  <rect x="270" y="86" width="410" height="96" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="284" y="108" class="eyebrow">02 · WORKFLOW · .github/workflows/ci.yml</text>
+  <text x="284" y="128" class="box-h">Three gates in one workflow</text>
+  <text x="284" y="146" class="box-s">permissions: contents: read · no secrets</text>
+  <text x="284" y="162" class="box-m">offline fake composer · fork PRs cost nothing and leak nothing</text>
+
+  <line x1="680" y1="134" x2="716" y2="134" stroke="#34d399" stroke-width="1.6" class="flow" marker-end="url(#shipArrowG)"/>
+  <circle cx="698" cy="134" r="2.4" fill="#34d399" class="dot d1"/>
+
+  <rect x="722" y="86" width="246" height="96" rx="10" fill="#101728" stroke="#065f46"/>
+  <text x="736" y="108" class="eyebrow-g">03 · VERIFIED RUN</text>
+  <text x="736" y="128" class="box-h">All 3 jobs success</text>
+  <text x="736" y="146" class="box-s">run 50583560412 · commit 958d2b7</text>
+  <text x="736" y="162" class="box-m">the same gate runs on every project</text>
+
+  <!-- Connector from workflow to jobs -->
+  <line x1="475" y1="182" x2="475" y2="202" stroke="#22d3ee" stroke-width="1.5" class="flow"/>
+  <line x1="180" y1="202" x2="820" y2="202" stroke="#22d3ee" stroke-width="1.2" opacity=".55"/>
+  <line x1="180" y1="202" x2="180" y2="232" stroke="#22d3ee" stroke-width="1.5" class="flow" marker-end="url(#shipArrow)"/>
+  <line x1="500" y1="202" x2="500" y2="232" stroke="#22d3ee" stroke-width="1.5" class="flow" marker-end="url(#shipArrow)"/>
+  <line x1="820" y1="202" x2="820" y2="232" stroke="#22d3ee" stroke-width="1.5" class="flow" marker-end="url(#shipArrow)"/>
+
+  <!-- Job cards -->
+  <rect x="32" y="238" width="296" height="148" rx="10" fill="#101728" stroke="#22304a"/>
+  <circle cx="54" cy="262" r="8" fill="#064e3b" stroke="#34d399" class="check"/>
+  <text x="70" y="266" class="eyebrow-g">JOB 1 · SUPPORT-AGENT</text>
+  <text x="46" y="292" class="box-h">tests · evals · live smoke</text>
+  <text x="46" y="312" class="box-s">46 tests passed · 29/29 evals</text>
+  <text x="46" y="330" class="box-s">smoke.sh against the built image</text>
+  <text x="46" y="348" class="box-s">order status · escalation · injection</text>
+  <text x="46" y="366" class="box-m">SSE stream · feedback · metrics</text>
+
+  <rect x="352" y="238" width="296" height="148" rx="10" fill="#101728" stroke="#22304a"/>
+  <circle cx="374" cy="262" r="8" fill="#064e3b" stroke="#34d399" class="check"/>
+  <text x="390" y="266" class="eyebrow-g">JOB 2 · CHECKOUT-API</text>
+  <text x="366" y="292" class="box-h">tests + live smoke</text>
+  <text x="366" y="312" class="box-s">9 tests passed</text>
+  <text x="366" y="330" class="box-s">idempotent create · no double charge</text>
+  <text x="366" y="348" class="box-s">402 retry · 409 shipped</text>
+  <text x="366" y="366" class="box-m">verified smoke counters in CI</text>
+
+  <rect x="672" y="238" width="296" height="148" rx="10" fill="#101728" stroke="#22304a"/>
+  <circle cx="694" cy="262" r="8" fill="#064e3b" stroke="#34d399" class="check"/>
+  <text x="710" y="266" class="eyebrow-g">JOB 3 · SUPPORT-AGENT SCALE</text>
+  <text x="686" y="292" class="box-h">3 replicas behind nginx + load</text>
+  <text x="686" y="312" class="box-s">nginx + 3 stateless replicas</text>
+  <text x="686" y="330" class="box-s">traffic reaches at least 2 replicas</text>
+  <text x="686" y="348" class="box-s">smoke through nginx · 120 requests</text>
+  <text x="686" y="366" class="box-m">RATE_LIMIT_RPM=6000 so load is measured</text>
+
+  <!-- Bottom panels -->
+  <rect x="32" y="414" width="440" height="94" rx="10" fill="#101728" stroke="#78350f"/>
+  <text x="46" y="436" class="eyebrow-a">WHAT IS NOT IN THE GATE</text>
+  <text x="46" y="456" class="box-s">No real provider call — slow, flaky, costs money, needs a secret</text>
+  <text x="46" y="474" class="box-s">No hard throughput threshold — shared CI runners vary too much</text>
+  <text x="46" y="492" class="box-m">both belong on a schedule or a dashboard, not a merge gate</text>
+
+  <rect x="486" y="414" width="482" height="94" rx="10" fill="#101728" stroke="#065f46"/>
+  <text x="500" y="436" class="eyebrow-g">OPERATE WHAT SHIPS</text>
+  <text x="500" y="456" class="box-s">digest-pinned python:3.13-slim · non-root user · /readyz healthcheck</text>
+  <text x="500" y="474" class="box-s">deploy → verify /readyz + smoke → documented rollback</text>
+  <text x="500" y="492" class="box-s">runbook for real failures · API key rotation procedure</text>
+
+  <!-- Verified band -->
+  <rect x="32" y="522" width="936" height="26" rx="8" fill="#101728" stroke="#22304a"/>
+  <circle cx="52" cy="535" r="4" fill="#34d399" class="pulse"/>
+  <text x="64" y="539" class="band">Verified run 50583560412 · all 3 jobs success · offline, no secrets · same gates for every project</text>
+</svg>

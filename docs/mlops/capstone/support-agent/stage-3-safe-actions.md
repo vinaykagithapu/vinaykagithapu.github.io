@@ -21,6 +21,13 @@ The core rule: **the model never enforces a business rule.** A prompt can say
 "never refund more than $200"; code can refuse. Only one of those survives a
 clever sentence.
 
+<figure className="doc-map">
+  <img
+    src="/img/capstone/safe-actions.svg"
+    alt="Animated safety flow for Stage 3. Guardrail 1 blocks prompt injection and redacts PII before the model. A deterministic planner chooses from three allowlisted tools: lookup_order, draft_refund, and escalate. An output guard blocks absolute promises, and missing evidence escalates. A refund pipeline shows four code checks before a draft exists: amount positive, at most 200 dollars, at most the order refundable balance, and order exists. Passing all four returns a draft that is not a payment; any failure escalates with a reason code. Boundary examples show 200 dollars on A-1006 drafted, while 200.01 and 450 dollars are over_agent_limit, and 80 dollars on A-1005 exceeds the refundable balance. Panels cover PII redaction before storage, escalation as a feature, and a footer with 3 tools, the 200 dollar cap in code, 46 tests, and 29 of 29 evals."
+  />
+</figure>
+
 ## The tool surface
 
 `app/tools.py` exposes exactly three tools:

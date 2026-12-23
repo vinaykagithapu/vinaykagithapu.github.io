@@ -6,6 +6,8 @@ title: The LLMOps Capstone
 description: One complete, production-grade capstone project — support-agent — in seven stages from first run to load-balanced production, with verified tests, evals, auth, resilience, metrics, and load numbers.
 ---
 
+import RequestFlow from '@site/src/components/RequestFlow';
+
 # The LLMOps Capstone
 
 One project. Seven stages. From a single customer question to a load-balanced
@@ -33,6 +35,8 @@ Security and AI Tools capstone folders.
     alt="Animated complete system design of support-agent. A client calls nginx on port 80, which load-balances to stateless FastAPI replicas. Inside a replica a fixed order runs: guard input and plan, retrieve via BM25 over 8 policy chunks, call allowlisted tools with a $200 refund cap in code, compose with an LLM that has timeout, retries, circuit breaker, and deterministic fallback, then guard output and return citations with a trace id. Grounding data is orders and policies; every replica emits JSON access logs, JSONL traces, Prometheus metrics, and feedback linked by trace id. A footer lists 46 tests, 29/29 evals, and 3 replicas at 162.6 requests per second."
   />
 </figure>
+
+<RequestFlow flow="support-agent" />
 
 Read it in one minute:
 
