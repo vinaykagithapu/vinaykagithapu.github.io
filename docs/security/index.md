@@ -7,11 +7,15 @@ description: Security for systems that can act — a seven-module track on secur
 image: /img/social/security.png
 ---
 
+import {TrackProgress} from '@site/src/components/Progress';
+
 # Security
 
 Most security material is about systems that *store* things: a database, a bucket, a cluster. This section is about systems that *do* things — agents that call tools with someone's credentials, and the delivery pipeline that builds them and hands them those credentials.
 
 That distinction drives everything here. An agent's blast radius is decided by what it can do, not by how clever the model is. A pipeline's blast radius is decided by what its jobs can reach, not by how many scanners it runs.
+
+<TrackProgress track="security" label="Security progress" />
 
 ## Two strands
 

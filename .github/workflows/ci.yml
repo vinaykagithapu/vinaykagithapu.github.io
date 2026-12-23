@@ -31,7 +31,11 @@ jobs:
       group: build-${{ github.ref }}
       cancel-in-progress: true
     steps:
+      # Full history is needed for docs lastUpdatedAt timestamps
+      # (showLastUpdateTime: true); a shallow clone only sees one commit.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -45,6 +49,10 @@ jobs:
       # `onBrokenLinks: throw` in docusaurus.config.js makes the build itself
       # the link check.
       - run: npm run build
+
+      # Serve build/ locally and enforce Lighthouse accessibility, SEO,
+      # best-practices, and mobile performance thresholds on key templates.
+      - run: npm run audit:lighthouse
 
       # include-hidden-files: true keeps build/.nojekyll, which preserves
       # parity with the previously deployed artifact (and would tell GitHub

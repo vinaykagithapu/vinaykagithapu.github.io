@@ -7,11 +7,15 @@ description: A hands-on DevOps track — the delivery loop, DORA metrics, contai
 image: /img/social/devops.png
 ---
 
+import {TrackProgress} from '@site/src/components/Progress';
+
 # DevOps
 
 **DevOps** is the practice of shortening the path from an idea to running software — and keeping that path safe enough to use every day. It is not a team you hire or a tool you install; it is a set of technical and organisational decisions that make small, frequent, reversible changes the normal way to work.
 
 This track builds those decisions up in order, using one running example from first commit to production incident.
+
+<TrackProgress track="devops" label="DevOps progress" />
 
 ![Animated loop: plan, code, build, test, release, deploy, operate, and monitor around one value stream, with feedback returning to plan](/img/devops/devops-loop.svg)
 
