@@ -13,7 +13,7 @@ Production asks a harder set: can it work for everyone, on inputs nobody chose, 
 
 The model can be identical on both sides. Everything around it is not.
 
-![A demo on the left with one happy path and production on the right with thousands of paths; quality, safety, cost, and reliability sit between them, and LLMOps is the bridge](/img/mlops/demo-to-production.svg)
+<img src="/img/mlops/demo-to-production.svg" width="800" height="480" loading="eager" decoding="async" alt="A demo on the left with one happy path and production on the right with thousands of paths; quality, safety, cost, and reliability sit between them, and LLMOps is the bridge" />
 
 ## What changed
 

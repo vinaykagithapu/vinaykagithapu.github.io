@@ -4,12 +4,15 @@
  *
  * Serves build/ on an ephemeral localhost port (with gzip for text assets,
  * mirroring GitHub Pages), runs Lighthouse in mobile mode against key page
- * templates, writes JSON reports to .tmp/lighthouse/, and fails if any
- * category falls below its threshold.
+ * templates, takes the median category scores across repeated runs (CPU
+ * variance on shared CI runners is large), writes JSON reports to
+ * .tmp/lighthouse/, and fails if any category falls below its threshold.
  *
  * Usage:
  *   npm run build
  *   npm run audit:lighthouse
+ *
+ * Set LIGHTHOUSE_RUNS to change the number of samples per page (default 3).
  *
  * Chrome discovery order: CHROME_PATH env, common system Chrome/Chromium
  * paths, then a local Playwright Chromium cache (developer convenience).
@@ -25,6 +28,7 @@ import zlib from 'node:zlib';
 const ROOT = process.cwd();
 const BUILD_DIR = path.resolve(ROOT, process.env.LIGHTHOUSE_BUILD_DIR || 'build');
 const REPORT_DIR = path.resolve(ROOT, '.tmp/lighthouse');
+const RUNS = Math.max(1, Number.parseInt(process.env.LIGHTHOUSE_RUNS || '3', 10) || 3);
 
 // Representative templates: marketing home, tutorials hub, a track map,
 // a standard lesson (with footer timestamp + mark complete), and the
@@ -158,6 +162,15 @@ function createStaticServer() {
   return server;
 }
 
+
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2
+    ? sorted[mid]
+    : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
 function findChrome() {
   const candidates = [];
   if (process.env.CHROME_PATH) {
@@ -249,6 +262,7 @@ async function main() {
     timestamp: new Date().toISOString(),
     chrome: chromePath,
     thresholds: THRESHOLDS,
+    runs: RUNS,
     pages: [],
   };
   let failed = false;
@@ -264,33 +278,57 @@ async function main() {
       logLevel: 'error',
     });
 
-    console.log(`Lighthouse gate — ${PAGES.length} pages, mobile mode`);
+    console.log(
+      `Lighthouse gate — ${PAGES.length} pages, ${RUNS} run${RUNS === 1 ? '' : 's'} each (median), mobile mode`,
+    );
     for (const page of PAGES) {
       const url = `http://127.0.0.1:${port}${page.path}`;
-      const result = await lighthouse(url, {
-        port: chrome.port,
-        output: 'json',
-        logLevel: 'error',
-        onlyCategories: Object.keys(THRESHOLDS),
-      });
-      if (!result || !result.lhr) {
-        throw new Error(`Lighthouse returned no result for ${page.path}`);
+      const samples = [];
+      for (let run = 0; run < RUNS; run += 1) {
+        const result = await lighthouse(url, {
+          port: chrome.port,
+          output: 'json',
+          logLevel: 'error',
+          onlyCategories: Object.keys(THRESHOLDS),
+        });
+        if (!result || !result.lhr) {
+          throw new Error(`Lighthouse returned no result for ${page.path}`);
+        }
+        const lhr = result.lhr;
+        const sampleScores = {};
+        for (const category of Object.keys(THRESHOLDS)) {
+          sampleScores[category] = lhr.categories[category]?.score;
+        }
+        samples.push({lhr, scores: sampleScores});
       }
-      const lhr = result.lhr;
       const scores = {};
       const failures = {};
+      const representative = [...samples].sort(
+        (a, b) => (a.scores.performance ?? 0) - (b.scores.performance ?? 0),
+      )[Math.floor(samples.length / 2)];
       for (const [category, threshold] of Object.entries(THRESHOLDS)) {
-        const score = lhr.categories[category]?.score;
+        const values = samples.map((sample) => sample.scores[category]);
+        const score = values.every((value) => typeof value === 'number')
+          ? median(values)
+          : null;
         scores[category] = score;
         if (typeof score !== 'number' || score < threshold) {
           failed = true;
-          failures[category] = failingCategoryAudits(lhr, category);
+          failures[category] = failingCategoryAudits(representative.lhr, category);
         }
       }
       summary.pages.push({
         name: page.name,
         path: page.path,
         url,
+        runs: samples.map((sample) =>
+          Object.fromEntries(
+            Object.entries(sample.scores).map(([key, value]) => [
+              key,
+              typeof value === 'number' ? Number(value.toFixed(2)) : null,
+            ]),
+          ),
+        ),
         scores,
         display: Object.fromEntries(
           Object.entries(scores).map(([key, value]) => [key, formatScore(value)]),
@@ -299,7 +337,7 @@ async function main() {
       });
       await fsp.writeFile(
         path.join(REPORT_DIR, `${page.name}.report.json`),
-        JSON.stringify(lhr, null, 2),
+        JSON.stringify(representative.lhr, null, 2),
       );
       console.log(
         `${page.name.padEnd(14)} perf ${formatScore(scores.performance).padStart(3)} · a11y ${formatScore(scores.accessibility).padStart(3)} · best-practices ${formatScore(scores['best-practices']).padStart(3)} · seo ${formatScore(scores.seo).padStart(3)}`,
