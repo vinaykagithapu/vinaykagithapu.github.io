@@ -40,6 +40,7 @@ const PAGES = [
   {name: 'lesson', path: '/docs/mlops/llmops/why-llmops/'},
   {name: 'capstone', path: '/docs/mlops/capstone/support-agent/'},
   {name: 'toolgate', path: '/docs/security/capstone/toolgate/'},
+  {name: 'modelmux', path: '/docs/ai-tools/capstone/modelmux/'},
 ];
 
 // Mobile Lighthouse category floors. Accessibility, Best Practices, and SEO

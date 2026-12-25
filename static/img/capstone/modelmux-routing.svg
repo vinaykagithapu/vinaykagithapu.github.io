@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="mmRouteTitle mmRouteDesc">
+  <title id="mmRouteTitle">modelmux — decision gates, routing, and recorded smoke</title>
+  <desc id="mmRouteDesc">Animated decision-gate diagram for modelmux. Every chat request passes five gates in a fixed order. Gate one authenticates the hashed Bearer or X-API-Key key and applies the per-identity token bucket: a missing or wrong key returns 401 unauthorized, an alias outside the key scope returns 403 model_scope_denied, and an exhausted bucket returns 429 rate_limited with Retry-After. Gate two validates the body strictly: over 64 KiB returns 413 payload_too_large, bad JSON, NaN, deep nesting or unsupported parameters return 400 invalid_json or invalid_request. Gate three checks the deterministic response cache for non-streaming temperature zero requests, keyed by identity, alias and canonical request: a hit returns 200 at zero cost, while streaming, non-zero temperature or X-ModelMux-No-Cache bypass it. Gate four reserves worst-case integer cents across all route candidates under a lock: an exhausted daily budget returns 402 budget_exceeded with a budget snapshot, while zero-price calls stay allowed at zero budget. Gate five routes through ordered candidates, skipping open provider circuits and falling back on retryable timeouts and server errors but stopping on non-retryable 4xx; all failed returns 503 all_providers_failed, all unavailable returns 503 all_providers_unavailable. A lower left panel lists the alias route table with per-million-token prices: coding orbit-pro 300/1500 to tessera-reason 500/2500 to local-small 0/0; fast orbit-lite 25/125 to local-small; reasoning tessera-reason to orbit-pro; local local-small. A lower right panel records the live smoke: 401 missing key, edge models only local, coding to orbit-pro at 1 cent, cache hit 0 cents, no-cache bypass 1 cent, fallback to local in 2 attempts, streaming 6 chunks plus final usage, 403 scope, 400 validation, probe budget 1 of 1 then 402, trace detail with prompt SHA-256, and three local failures opening the local circuit so fast returns 503 all_providers_unavailable. A footer records 129 tests, 15 of 15 eval cases, a concurrency test where 10 of 40 threads reserve a 10-cent budget, and 120 of 120 load requests at 400.9 requests per second with 120 cents spent and 120 trace events.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .gate-h { font-size: 11px; font-weight: 700; fill: #f8fafc; }
+      .gate-n { font-size: 8.8px; font-weight: 700; letter-spacing: 1px; fill: #22d3ee; }
+      .box-s { font-size: 9px; fill: #cbd5e1; }
+      .gate-m { font-size: 8.5px; fill: #94a3b8; }
+      .deny { font-size: 8.5px; font-weight: 700; fill: #fbbf24; }
+      .ok { font-size: 8.5px; font-weight: 700; fill: #34d399; }
+      .panel-t { font-size: 9px; font-weight: 700; letter-spacing: 1.1px; fill: #94a3b8; }
+      .row-h { font-size: 9.4px; font-weight: 700; fill: #e5e7eb; }
+      .row-s { font-size: 8.8px; fill: #94a3b8; }
+      .band { font-size: 9.6px; fill: #cbd5e1; }
+      .eyebrow { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #22d3ee; }
+      .flow { stroke-dasharray: 5 6; animation: mmrFlow 1.1s linear infinite; }
+      .dot { animation: mmrDot 1.8s ease-in-out infinite; }
+      .d1 { animation-delay: .3s; } .d2 { animation-delay: .6s; } .d3 { animation-delay: .9s; }
+      .pulse { animation: mmrPulse 2.4s ease-in-out infinite; }
+      @keyframes mmrFlow { to { stroke-dashoffset: -22; } }
+      @keyframes mmrDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+      @keyframes mmrPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="mmrArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="560" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">modelmux — decision gates</text>
+  <text x="32" y="62" class="sub">One chat request, five gates in a fixed order. Each gate can stop the call; nothing skips a gate.</text>
+
+  <!-- Gate 1 -->
+  <rect x="32" y="84" width="174" height="168" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="46" y="106" class="gate-n">GATE 01 · AUTH + LIMIT</text>
+  <text x="46" y="127" class="gate-h">Hashed key</text>
+  <text x="46" y="145" class="box-s">SHA-256 digest + hmac</text>
+  <text x="46" y="160" class="box-s">alias allowlist per key</text>
+  <text x="46" y="175" class="box-s">token bucket 60 rpm</text>
+  <line x1="46" y1="188" x2="192" y2="188" stroke="#1e293b"/>
+  <text x="46" y="207" class="deny">401 unauthorized</text>
+  <text x="46" y="222" class="deny">403 model_scope_denied</text>
+  <text x="46" y="237" class="deny">429 rate_limited</text>
+  <text x="46" y="250" class="gate-m">Retry-After + remaining</text>
+
+  <line x1="208" y1="168" x2="226" y2="168" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#mmrArrow)"/>
+  <circle cx="217" cy="168" r="2.4" fill="#22d3ee" class="dot"/>
+
+  <!-- Gate 2 -->
+  <rect x="232" y="84" width="174" height="168" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="246" y="106" class="gate-n">GATE 02 · VALIDATE</text>
+  <text x="246" y="127" class="gate-h">Strict JSON</text>
+  <text x="246" y="145" class="box-s">body ≤ 64 KiB · depth 8</text>
+  <text x="246" y="160" class="box-s">string-only messages</text>
+  <text x="246" y="175" class="box-s">parameter allowlist</text>
+  <line x1="246" y1="188" x2="392" y2="188" stroke="#1e293b"/>
+  <text x="246" y="207" class="deny">413 payload_too_large</text>
+  <text x="246" y="222" class="deny">400 invalid_json</text>
+  <text x="246" y="237" class="deny">400 invalid_request</text>
+  <text x="246" y="250" class="gate-m">reject NaN · extra keys</text>
+
+  <line x1="408" y1="168" x2="426" y2="168" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#mmrArrow)"/>
+  <circle cx="417" cy="168" r="2.4" fill="#22d3ee" class="dot d1"/>
+
+  <!-- Gate 3 -->
+  <rect x="432" y="84" width="174" height="168" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="446" y="106" class="gate-n">GATE 03 · CACHE</text>
+  <text x="446" y="127" class="gate-h">Exact response</text>
+  <text x="446" y="145" class="box-s">temp == 0 · non-stream</text>
+  <text x="446" y="160" class="box-s">identity + alias + body</text>
+  <text x="446" y="175" class="box-s">TTL 300 s · LRU 256</text>
+  <line x1="446" y1="188" x2="592" y2="188" stroke="#1e293b"/>
+  <text x="446" y="207" class="ok">hit → 200 · 0 cents</text>
+  <text x="446" y="222" class="gate-m">miss → reserve + call</text>
+  <text x="446" y="237" class="gate-m">X-ModelMux-No-Cache bypass</text>
+  <text x="446" y="250" class="gate-m">cross-identity isolated</text>
+
+  <line x1="608" y1="168" x2="626" y2="168" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#mmrArrow)"/>
+  <circle cx="617" cy="168" r="2.4" fill="#22d3ee" class="dot d2"/>
+
+  <!-- Gate 4 -->
+  <rect x="632" y="84" width="174" height="168" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="646" y="106" class="gate-n">GATE 04 · BUDGET</text>
+  <text x="646" y="127" class="gate-h">Reserve in code</text>
+  <text x="646" y="145" class="box-s">daily integer cents</text>
+  <text x="646" y="160" class="box-s">worst-case candidate</text>
+  <text x="646" y="175" class="box-s">atomic under a lock</text>
+  <line x1="646" y1="188" x2="792" y2="188" stroke="#1e293b"/>
+  <text x="646" y="207" class="deny">402 budget_exceeded</text>
+  <text x="646" y="222" class="ok">free call at zero budget</text>
+  <text x="646" y="237" class="gate-m">reconcile or release</text>
+  <text x="646" y="250" class="gate-m">UTC midnight reset</text>
+
+  <line x1="808" y1="168" x2="826" y2="168" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#mmrArrow)"/>
+  <circle cx="817" cy="168" r="2.4" fill="#22d3ee" class="dot d3"/>
+
+  <!-- Gate 5 -->
+  <rect x="832" y="84" width="136" height="168" rx="10" fill="#101728" stroke="#78350f"/>
+  <text x="844" y="106" class="gate-n">GATE 05 · ROUTE</text>
+  <text x="844" y="127" class="gate-h">Fallback</text>
+  <text x="844" y="145" class="box-s">ordered route</text>
+  <text x="844" y="160" class="box-s">skip open circuit</text>
+  <text x="844" y="175" class="box-s">next on timeout/5xx</text>
+  <line x1="844" y1="188" x2="956" y2="188" stroke="#1e293b"/>
+  <text x="844" y="207" class="ok">200 fallback + meta</text>
+  <text x="844" y="222" class="deny">503 all_providers_failed</text>
+  <text x="844" y="237" class="deny">503 all_unavailable</text>
+  <text x="844" y="250" class="gate-m">4xx stops fallback</text>
+
+  <!-- Route table panel -->
+  <rect x="32" y="272" width="462" height="200" rx="12" fill="#101728" stroke="#22304a"/>
+  <text x="48" y="296" class="panel-t">ALIAS ROUTES · ORDERED CANDIDATES, CENTS / 1M TOKENS</text>
+  <text x="48" y="319" class="row-h">coding</text>
+  <text x="140" y="319" class="row-s">orbit/orbit-pro 300/1500 → tessera/tessera-reason 500/2500 → local/local-small 0/0</text>
+  <line x1="48" y1="330" x2="478" y2="330" stroke="#1e293b"/>
+  <text x="48" y="349" class="row-h">fast</text>
+  <text x="140" y="349" class="row-s">orbit/orbit-lite 25/125 → local/local-small 0/0</text>
+  <line x1="48" y1="360" x2="478" y2="360" stroke="#1e293b"/>
+  <text x="48" y="379" class="row-h">reasoning</text>
+  <text x="140" y="379" class="row-s">tessera/tessera-reason 500/2500 → orbit/orbit-pro 300/1500</text>
+  <line x1="48" y1="390" x2="478" y2="390" stroke="#1e293b"/>
+  <text x="48" y="409" class="row-h">local</text>
+  <text x="140" y="409" class="row-s">local/local-small 0/0 · private + free</text>
+  <text x="48" y="434" class="row-h">Cache key</text>
+  <text x="150" y="434" class="row-s">identity + alias + canonical request fields</text>
+  <text x="48" y="454" class="row-h">Bypass</text>
+  <text x="150" y="454" class="row-s">X-ModelMux-No-Cache: 1 · stream true · temp != 0</text>
+  <text x="48" y="474" class="gate-m">Demo keys: builder (coding/fast/reasoning, 500c) · edge (local, 100c) · probe (fast, 1c)</text>
+
+  <!-- Recorded smoke panel -->
+  <rect x="510" y="272" width="458" height="200" rx="12" fill="#101728" stroke="#22304a"/>
+  <text x="526" y="296" class="panel-t">RECORDED LIVE SMOKE · modelmux:1.0.0</text>
+  <text x="526" y="319" class="row-s"><tspan class="deny">401</tspan> missing key → OpenAI error envelope + request_id</text>
+  <text x="526" y="337" class="row-s"><tspan class="ok">200</tspan> coding → orbit/orbit-pro · 1 cent · 1 attempt</text>
+  <text x="526" y="355" class="row-s"><tspan class="ok">200</tspan> identical temp-0 call → cache hit · 0 cents</text>
+  <text x="526" y="373" class="row-s"><tspan class="ok">200</tspan> X-ModelMux-No-Cache → bypass · 1 cent</text>
+  <text x="526" y="391" class="row-s"><tspan class="ok">200</tspan> [[fail:orbit]] → local/local-small · 2 attempts</text>
+  <text x="526" y="409" class="row-s"><tspan class="ok">200</tspan> stream: 6 chunks + usage chunk · SSE no buffering</text>
+  <text x="526" y="427" class="row-s"><tspan class="deny">403</tspan> scope · <tspan class="deny">400</tspan> unsupported param · <tspan class="deny">402</tspan> probe 1/1 cents</text>
+  <text x="526" y="445" class="row-s"><tspan class="deny">503</tspan> 3 local failures → circuit open → fast unavailable</text>
+  <text x="526" y="463" class="row-s">smoke: 25 requests · 1 cache hit · 1 fallback · 1 budget denial</text>
+
+  <!-- Verified band -->
+  <rect x="32" y="488" width="936" height="44" rx="10" fill="#101728" stroke="#22304a"/>
+  <circle cx="54" cy="510" r="4" fill="#22d3ee" class="pulse"/>
+  <text x="68" y="507" class="eyebrow">VERIFIED · 129 TESTS · 15/15 EVALS · CONCURRENCY · LOAD</text>
+  <text x="68" y="522" class="box-s">40 threads reserve 1 cent against 10 cents: exactly 10 succeed, spent 10, reserved 0 · 120/120 load, 400.9 req/s, 120 cents spent, 120 trace events</text>
+</svg>

@@ -38,7 +38,8 @@ capstones/
 │   └── checkout-api/       ← this track
 ├── security/capstone/
 │   └── toolgate/           # Security policy gateway
-└── ai-tools/capstone/      ← future projects
+└── ai-tools/capstone/
+    └── modelmux/           # AI Tools model gateway
 ```
 
 Each project folder is self-contained: application code, tests, a pinned
@@ -54,5 +55,5 @@ Browse the repository:
 
 - [MLOps capstones](/docs/mlops/capstone/) — `support-agent`
 - [Security capstones](/docs/security/capstone/) — `toolgate`
-- [AI Tools capstones](/docs/ai-tools/capstone/)
+- [AI Tools capstones](/docs/ai-tools/capstone/) — `modelmux`
 - [The DevOps track overview](/docs/devops/)

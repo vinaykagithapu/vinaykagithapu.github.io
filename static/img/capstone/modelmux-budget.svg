@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="mmBudgetTitle mmBudgetDesc">
+  <title id="mmBudgetTitle">modelmux — budget reservation, reconciliation, and prompt-hash trace lifecycle</title>
+  <desc id="mmBudgetDesc">Animated sequence diagram for one budgeted chat completion. An agent sends POST /v1/chat/completions for alias coding with temperature zero and a Bearer key. modelmux authenticates the key, checks the cache, computes the worst-case cost across all route candidates, and reserves those integer cents atomically in the daily budget ledger under a lock. The gateway then routes to orbit/orbit-pro, which returns a completion with usage of 10 prompt and 10 completion tokens. modelmux reconciles the reservation to the ceilinged actual cost of 1 cent, releases the hold, and credits spent cents; it writes one JSONL trace containing metadata and prompt_sha256 only, never prompt text, and updates Prometheus counters. The response carries the OpenAI-compatible body, modelmux metadata, cost in cents, and request id headers, while /v1/usage and /v1/requests show the ledger and trace to the owning identity. A cache entry is stored for 300 seconds, so an identical retry is served from cache at zero cost and reserves nothing. Alternate outcomes are shown in a lower panel: an exhausted budget returns 402 budget_exceeded before any provider call, provider failures release the reservation, an interrupted stream releases the reservation, records stream_error, and counts a provider failure, zero-price local calls are allowed even at zero budget, and admin keys may inspect other identities. A verified band records the live smoke where the probe key with a 1-cent budget gets 200 then 402 with 1 cent spent and 0 remaining, the 120-request load test spent 120 of 500 cents with 0 reserved and 120 trace events, and the 40-thread concurrency test allowed exactly 10 one-cent reservations against a 10-cent budget.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .lane-h { font-size: 11px; font-weight: 700; fill: #f8fafc; }
+      .lane-s { font-size: 8.6px; fill: #94a3b8; }
+      .msg { font-size: 9px; fill: #cbd5e1; }
+      .msg-ok { font-size: 9px; font-weight: 700; fill: #34d399; }
+      .msg-warn { font-size: 9px; font-weight: 700; fill: #fbbf24; }
+      .alt { font-size: 8.8px; fill: #cbd5e1; }
+      .eyebrow { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #22d3ee; }
+      .flow { stroke-dasharray: 5 6; animation: mmbFlow 1.2s linear infinite; }
+      .dot { animation: mmbDot 1.9s ease-in-out infinite; }
+      .d1 { animation-delay: .3s; } .d2 { animation-delay: .6s; } .d3 { animation-delay: .9s; }
+      .pulse { animation: mmbPulse 2.4s ease-in-out infinite; }
+      @keyframes mmbFlow { to { stroke-dashoffset: -22; } }
+      @keyframes mmbDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+      @keyframes mmbPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="mmbArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="mmbArrowW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="mmbArrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="470" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">modelmux — budget, cache, and trace lifecycle</text>
+  <text x="32" y="62" class="sub">Reserve worst-case cents before the call, reconcile to actual ceilinged cents, and trace metadata without prompts.</text>
+
+  <!-- Lanes -->
+  <rect x="32" y="82" width="190" height="42" rx="9" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="101" class="lane-h">Agent</text>
+  <text x="46" y="116" class="lane-s">Bearer key · alias coding · temp 0</text>
+  <line x1="127" y1="124" x2="127" y2="334" stroke="#1e293b" stroke-dasharray="4 5"/>
+
+  <rect x="280" y="82" width="190" height="42" rx="9" fill="#101728" stroke="#164e63"/>
+  <text x="294" y="101" class="lane-h">modelmux</text>
+  <text x="294" y="116" class="lane-s">auth · cache · route · settle</text>
+  <line x1="375" y1="124" x2="375" y2="334" stroke="#1e293b" stroke-dasharray="4 5"/>
+
+  <rect x="540" y="82" width="190" height="42" rx="9" fill="#101728" stroke="#22304a"/>
+  <text x="554" y="101" class="lane-h">Budget ledger</text>
+  <text x="554" y="116" class="lane-s">builder · 500 cents/day</text>
+  <line x1="635" y1="124" x2="635" y2="334" stroke="#1e293b" stroke-dasharray="4 5"/>
+
+  <rect x="790" y="82" width="178" height="42" rx="9" fill="#101728" stroke="#78350f"/>
+  <text x="804" y="101" class="lane-h">Route + trace</text>
+  <text x="804" y="116" class="lane-s">orbit-pro → fallback · JSONL</text>
+  <line x1="879" y1="124" x2="879" y2="334" stroke="#1e293b" stroke-dasharray="4 5"/>
+
+  <!-- Message 1 -->
+  <text x="138" y="148" class="msg">1 POST /v1/chat/completions · coding · temp 0</text>
+  <line x1="127" y1="156" x2="365" y2="156" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#mmbArrow)"/>
+  <circle cx="250" cy="156" r="2.4" fill="#22d3ee" class="dot"/>
+
+  <!-- Message 2 -->
+  <text x="386" y="180" class="msg">2 reserve worst-case cents under lock</text>
+  <line x1="375" y1="188" x2="625" y2="188" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#mmbArrow)"/>
+  <circle cx="500" cy="188" r="2.4" fill="#22d3ee" class="dot d1"/>
+
+  <!-- Message 3 -->
+  <text x="386" y="212" class="msg">3 route orbit/orbit-pro · usage 10+10 tokens</text>
+  <line x1="375" y1="220" x2="869" y2="220" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#mmbArrow)"/>
+  <circle cx="620" cy="220" r="2.4" fill="#22d3ee" class="dot d2"/>
+
+  <!-- Message 4 -->
+  <text x="646" y="244" class="msg-warn">4 reconcile 1 cent · release hold</text>
+  <line x1="375" y1="252" x2="625" y2="252" stroke="#fbbf24" stroke-width="1.6" class="flow" marker-end="url(#mmbArrowW)"/>
+  <circle cx="500" cy="252" r="2.4" fill="#fbbf24" class="dot d3"/>
+  <text x="648" y="267" class="lane-s">spent_cents += ceil(actual)</text>
+
+  <!-- Message 5 -->
+  <text x="386" y="286" class="msg">5 trace: prompt_sha256 only · metrics · cache 300 s</text>
+  <line x1="375" y1="294" x2="869" y2="294" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#mmbArrow)"/>
+  <circle cx="620" cy="294" r="2.4" fill="#22d3ee" class="dot"/>
+
+  <!-- Message 6 -->
+  <text x="150" y="318" class="msg-ok">6 200 · cost_cents 1 · headers · /v1/usage shows 1/500</text>
+  <line x1="375" y1="326" x2="137" y2="326" stroke="#34d399" stroke-width="1.6" class="flow" marker-end="url(#mmbArrowG)"/>
+  <circle cx="250" cy="326" r="2.4" fill="#34d399" class="dot d1"/>
+
+  <!-- Alternates -->
+  <rect x="32" y="348" width="936" height="66" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="48" y="368" class="eyebrow">ALTERNATE OUTCOMES · EVERY ONE TRACED AND COUNTED</text>
+  <text x="48" y="386" class="alt"><tspan class="msg-warn">402 budget_exceeded</tspan> + budget snapshot before any provider call · zero-price local calls stay allowed at zero budget</text>
+  <text x="48" y="403" class="alt">provider failure or timeout → reservation released · interrupted stream → release, stream_error, circuit failure · cache hit → <tspan class="msg-ok">0 cents, zero reservation</tspan> · identical retry hits cache</text>
+  <text x="700" y="368" class="alt">prompts never stored; prompt_sha256 only.</text>
+
+  <!-- Verified band -->
+  <rect x="32" y="426" width="936" height="30" rx="8" fill="#101728" stroke="#22304a"/>
+  <circle cx="54" cy="441" r="4" fill="#22d3ee" class="pulse"/>
+  <text x="68" y="445" class="alt">Verified: smoke probe 1-cent budget 200 then 402 (spent 1, remaining 0) · 120/120 load, 120/500 cents, 0 reserved, 120 traces · 40 threads: exactly 10 reserve 10 cents</text>
+</svg>

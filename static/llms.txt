@@ -11,7 +11,7 @@ This site is organized into three main areas:
 ## Start here
 
 - [Tutorials home](https://vinaykagithapu.github.io/docs/): Entry point to all tutorial tracks — MLOps, DevOps, Security, and AI Tools.
-- [Capstones](https://vinaykagithapu.github.io/docs/mlops/capstone/): Runnable capstone projects from one repository — LLMOps support-agent in seven stages and DevOps checkout-api — each opening with its complete system design and verified by tests, evals, smoke checks, and CI.
+- [Capstones](https://vinaykagithapu.github.io/docs/mlops/capstone/): Runnable capstone projects from one repository — LLMOps support-agent in seven stages, DevOps checkout-api, Security toolgate, and AI Tools modelmux — each opening with its complete system design and verified by tests, evals, smoke checks, and CI.
 - [Blog index](https://vinaykagithapu.github.io/blog/): All articles, newest first, with tags and RSS/Atom feeds.
 - [About](https://vinaykagithapu.github.io/about/): Bio, current role, previous experience, and technical focus areas.
 - [Projects](https://vinaykagithapu.github.io/projects/): Selected hands-on work with tech stacks and highlights.
@@ -58,7 +58,7 @@ A nine-part guide to DeepSeek Harness (`dsh`), DeepSeek's open-source agent harn
 
 ## Capstones
 
-Three runnable projects in one shared repository, `vinaykagithapu/capstones`, organized as `<track>/capstone/<project>/`: `mlops/capstone/support-agent`, `devops/capstone/checkout-api`, and `security/capstone/toolgate`, plus a reserved `ai-tools/capstone/` folder for future projects. Each project's first page opens with its complete system design and animated diagram.
+Four runnable projects in one shared repository, `vinaykagithapu/capstones`, organized as `<track>/capstone/<project>/`: `mlops/capstone/support-agent`, `devops/capstone/checkout-api`, `security/capstone/toolgate`, and `ai-tools/capstone/modelmux`. Each project's first page opens with its complete system design and animated diagram.
 
 - [MLOps capstones](https://vinaykagithapu.github.io/docs/mlops/capstone/): The MLOps track's capstone folder, the one-repository layout, and how to add a project.
 - [support-agent — system design and overview](https://vinaykagithapu.github.io/docs/mlops/capstone/support-agent/): Complete system design first, then seven stages: a customer-support LLM agent with grounded retrieval, citations, allowlisted tools, a $200 refund cap in code, guardrails, traces, metrics, auth, rate limits, retries, a circuit breaker, and three load-balanced replicas.
@@ -76,7 +76,9 @@ Three runnable projects in one shared repository, `vinaykagithapu/capstones`, or
 - [Security capstones](https://vinaykagithapu.github.io/docs/security/capstone/): The Security track's capstone folder — toolgate, plus the hardening work on support-agent and the checkout-api pipeline, and where future Security projects go.
 - [toolgate — system design and overview](https://vinaykagithapu.github.io/docs/security/capstone/toolgate/): Complete system design first, then an interactive sequence: a FastAPI policy gateway for agent tool calls with hashed API keys, scopes, default-deny allowlist, recursive injection scanning, strict schemas, a $200 auto-refund cap in code, human approval with a separate key above the cap, idempotency, PII redaction, and a hash-chained audit log.
 - [toolgate — runbook and production boundary](https://vinaykagithapu.github.io/docs/security/capstone/toolgate/runbook/): Build, test, smoke, Compose, and load commands with observed outputs; API and configuration reference; the verified environment; and what the single-container capstone does not solve.
-- [AI Tools capstones](https://vinaykagithapu.github.io/docs/ai-tools/capstone/): Where future AI Tools capstone projects go in the shared repository.
+- [AI Tools capstones](https://vinaykagithapu.github.io/docs/ai-tools/capstone/): The AI Tools track's capstone folder and its project, modelmux.
+- [modelmux — system design and overview](https://vinaykagithapu.github.io/docs/ai-tools/capstone/modelmux/): Complete system design first, then an interactive sequence: an OpenAI-compatible model gateway for agents with hashed API keys and alias scopes, ordered provider fallbacks, a per-provider circuit breaker, integer-cent daily budgets with atomic reservations, a bounded TTL/LRU cache for temperature-0 requests, SSE streaming, prompt-hash-only traces, Prometheus metrics, and an operator CLI.
+- [modelmux — runbook and production boundary](https://vinaykagithapu.github.io/docs/ai-tools/capstone/modelmux/runbook/): Build, test, eval, smoke, Compose, and load commands with observed outputs; API, routing, and configuration reference; cost model; troubleshooting; and what the single-container capstone does not solve.
 - [capstones repository](https://github.com/vinaykagithapu/capstones): Source, tests, evals, scripts, deployment files, CI workflow, and ENVIRONMENT.md for every project.
 
 ## MLOps
