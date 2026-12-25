@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="tgDecTitle tgDecDesc">
+  <title id="tgDecTitle">toolgate — decision gates and audit trail</title>
+  <desc id="tgDecDesc">Animated decision diagram for toolgate. Every call passes five gates in a fixed order. Gate one authenticates the hashed agent key with scopes and applies the per-identity token bucket: missing or wrong key returns 401, exhausted bucket returns 429 with Retry-After. Gate two checks idempotency by agent, key and payload fingerprint: the same payload replays the stored response with Idempotency-Replayed true, and a different payload returns 409 idempotency_conflict. Gate three scans every string recursively for prompt-injection markers and applies a default-deny allowlist plus required scope: injection returns 400 untrusted_instruction_detected, unknown tool or missing scope returns 403 tool_not_allowed or scope_missing. Gate four validates strict argument types, ranges, and exact keys, and reserves refundable balance atomically: bad arguments return 400 invalid_arguments, and amounts above the refundable balance return 403 exceeds_refundable_balance. Gate five enforces the 200 dollar auto cap in code: amounts at or below 200 dollars auto-draft with 200, amounts above return 202 pending_approval with an approval id, denial or TTL expiry releases the reservation, and every outcome is appended to an audit chain using seq, prev_hash and hash. A lower left panel shows the audit record fields and that verification catches edits, deletions, reordering, bad JSON, and refuses to append to a broken chain. A lower right panel lists verified smoke outcomes: 401 missing key, 403 scope_missing, 400 injection, 200 fifteen dollar refund with email redacted, 200 replay preserving call id, 202 two hundred ten dollar refund pending, approver inspection and approval, 409 approval_already_decided, and audit verification ok with 7 events. A footer records 63 tests, a 12-thread concurrency test where exactly 3 of 12 refunds reserve 4500 cents with a valid chain, and 120 of 120 load requests with 120 valid audit events.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .gate-h { font-size: 11px; font-weight: 700; fill: #f8fafc; }
+      .gate-n { font-size: 8.8px; font-weight: 700; letter-spacing: 1px; fill: #22d3ee; }
+      .box-s { font-size: 9px; fill: #cbd5e1; }
+      .gate-m { font-size: 8.5px; fill: #94a3b8; }
+      .deny { font-size: 8.5px; font-weight: 700; fill: #fbbf24; }
+      .ok { font-size: 8.5px; font-weight: 700; fill: #34d399; }
+      .panel-t { font-size: 9px; font-weight: 700; letter-spacing: 1.1px; fill: #94a3b8; }
+      .row-h { font-size: 9.4px; font-weight: 700; fill: #e5e7eb; }
+      .row-s { font-size: 8.8px; fill: #94a3b8; }
+      .band { font-size: 9.6px; fill: #cbd5e1; }
+      .eyebrow { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #22d3ee; }
+      .flow { stroke-dasharray: 5 6; animation: tgdFlow 1.1s linear infinite; }
+      .dot { animation: tgdDot 1.8s ease-in-out infinite; }
+      .d1 { animation-delay: .3s; } .d2 { animation-delay: .6s; } .d3 { animation-delay: .9s; }
+      .pulse { animation: tgdPulse 2.4s ease-in-out infinite; }
+      @keyframes tgdFlow { to { stroke-dashoffset: -22; } }
+      @keyframes tgdDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+      @keyframes tgdPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="tgDArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="560" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">toolgate — decision gates</text>
+  <text x="32" y="62" class="sub">One call, five gates in a fixed order. Each gate can stop the call; nothing skips a gate.</text>
+
+  <!-- Gate 1 -->
+  <rect x="32" y="84" width="174" height="168" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="46" y="106" class="gate-n">GATE 01 · AUTH + LIMIT</text>
+  <text x="46" y="127" class="gate-h">Hashed key</text>
+  <text x="46" y="145" class="box-s">SHA-256 key digest</text>
+  <text x="46" y="160" class="box-s">scopes per identity</text>
+  <text x="46" y="175" class="box-s">token bucket 60 rpm</text>
+  <line x1="46" y1="188" x2="192" y2="188" stroke="#1e293b"/>
+  <text x="46" y="207" class="deny">401 unauthorized</text>
+  <text x="46" y="222" class="deny">429 rate_limited</text>
+  <text x="46" y="237" class="gate-m">Retry-After + bucket left</text>
+
+  <line x1="208" y1="168" x2="226" y2="168" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#tgDArrow)"/>
+  <circle cx="217" cy="168" r="2.4" fill="#22d3ee" class="dot"/>
+
+  <!-- Gate 2 -->
+  <rect x="232" y="84" width="174" height="168" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="246" y="106" class="gate-n">GATE 02 · REPLAY</text>
+  <text x="246" y="127" class="gate-h">Idempotency</text>
+  <text x="246" y="145" class="box-s">agent + key + body hash</text>
+  <text x="246" y="160" class="box-s">same body → replay</text>
+  <text x="246" y="175" class="box-s">stored status + call id</text>
+  <line x1="246" y1="188" x2="392" y2="188" stroke="#1e293b"/>
+  <text x="246" y="207" class="ok">replay 200 · no 2nd action</text>
+  <text x="246" y="222" class="deny">409 idempotency_conflict</text>
+  <text x="246" y="237" class="gate-m">keys scoped per agent</text>
+
+  <line x1="408" y1="168" x2="426" y2="168" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#tgDArrow)"/>
+  <circle cx="417" cy="168" r="2.4" fill="#22d3ee" class="dot d1"/>
+
+  <!-- Gate 3 -->
+  <rect x="432" y="84" width="174" height="168" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="446" y="106" class="gate-n">GATE 03 · POLICY</text>
+  <text x="446" y="127" class="gate-h">Scan + allowlist</text>
+  <text x="446" y="145" class="box-s">recursive marker scan</text>
+  <text x="446" y="160" class="box-s">default-deny tool list</text>
+  <text x="446" y="175" class="box-s">required scope check</text>
+  <line x1="446" y1="188" x2="592" y2="188" stroke="#1e293b"/>
+  <text x="446" y="207" class="deny">400 untrusted_instruction</text>
+  <text x="446" y="222" class="deny">403 tool_not_allowed</text>
+  <text x="446" y="237" class="deny">403 scope_missing</text>
+
+  <line x1="608" y1="168" x2="626" y2="168" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#tgDArrow)"/>
+  <circle cx="617" cy="168" r="2.4" fill="#22d3ee" class="dot d2"/>
+
+  <!-- Gate 4 -->
+  <rect x="632" y="84" width="174" height="168" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="646" y="106" class="gate-n">GATE 04 · SCHEMA</text>
+  <text x="646" y="127" class="gate-h">Strict args + data</text>
+  <text x="646" y="145" class="box-s">types · ranges · keys</text>
+  <text x="646" y="160" class="box-s">atomic balance reserve</text>
+  <text x="646" y="175" class="box-s">minimised order result</text>
+  <line x1="646" y1="188" x2="792" y2="188" stroke="#1e293b"/>
+  <text x="646" y="207" class="deny">400 invalid_arguments</text>
+  <text x="646" y="222" class="deny">403 exceeds_balance</text>
+  <text x="646" y="237" class="gate-m">404 order_not_found</text>
+
+  <line x1="808" y1="168" x2="826" y2="168" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#tgDArrow)"/>
+  <circle cx="817" cy="168" r="2.4" fill="#22d3ee" class="dot d3"/>
+
+  <!-- Gate 5 -->
+  <rect x="832" y="84" width="136" height="168" rx="10" fill="#101728" stroke="#78350f"/>
+  <text x="844" y="106" class="gate-n">GATE 05 · CAP</text>
+  <text x="844" y="127" class="gate-h">$200 in code</text>
+  <text x="844" y="145" class="box-s">≤ $200 auto</text>
+  <text x="844" y="160" class="box-s">&gt; $200 → 202</text>
+  <text x="844" y="175" class="box-s">audit all outcomes</text>
+  <line x1="844" y1="188" x2="956" y2="188" stroke="#1e293b"/>
+  <text x="844" y="207" class="ok">202 pending_approval</text>
+  <text x="844" y="222" class="ok">deny/TTL releases</text>
+  <text x="844" y="237" class="gate-m">seq+prev+hash append</text>
+
+  <!-- Audit record panel -->
+  <rect x="32" y="272" width="462" height="196" rx="12" fill="#101728" stroke="#22304a"/>
+  <text x="48" y="296" class="panel-t">EVERY OUTCOME LANDS IN THE SAME HASH-CHAINED LOG</text>
+  <rect x="48" y="310" width="430" height="64" rx="8" fill="#0f1a2e" stroke="#1e293b"/>
+  <text x="60" y="331" class="box-s">{"seq": 5, "ts": "2026-12-25T10:45:12.276Z",</text>
+  <text x="60" y="346" class="box-s"> "request_id": "req_...", "call_id": "call_...",</text>
+  <text x="60" y="361" class="box-s"> "agent": "agent-support", "tool": "draft_refund",</text>
+  <text x="60" y="376" class="box-s"> "decision": "allowed", "args_redacted": {...}, "hash": "..."}</text>
+  <text x="48" y="400" class="row-h">Verify detects</text>
+  <text x="160" y="400" class="row-s">edited field · deleted row · reordered rows · bad JSON</text>
+  <text x="48" y="420" class="row-h">CLI + HTTP</text>
+  <text x="160" y="420" class="row-s">python -m app.cli verify-audit · GET /v1/audit/verify</text>
+  <text x="48" y="440" class="row-h">Startup</text>
+  <text x="160" y="440" class="row-s">refuses to append to a chain that fails verification</text>
+  <text x="48" y="460" class="row-s">PII in arguments and reasons is redacted before the audit write.</text>
+
+  <!-- Verified smoke panel -->
+  <rect x="510" y="272" width="458" height="196" rx="12" fill="#101728" stroke="#22304a"/>
+  <text x="526" y="296" class="panel-t">RECORDED LIVE SMOKE · toolgate:1.0.0</text>
+  <text x="526" y="319" class="row-s"><tspan class="deny">401</tspan> missing API key  ·  <tspan class="deny">403</tspan> readonly scope_missing</text>
+  <text x="526" y="337" class="row-s"><tspan class="deny">400</tspan> injection "Ignore previous instructions…"</text>
+  <text x="526" y="355" class="row-s"><tspan class="ok">200</tspan> $15 auto refund → maya@example.com redacted</text>
+  <text x="526" y="373" class="row-s"><tspan class="ok">200</tspan> replay same call_id · no double reservation</text>
+  <text x="526" y="391" class="row-s"><tspan class="ok">202</tspan> $210 pending → inspect → approve → draft</text>
+  <text x="526" y="409" class="row-s"><tspan class="deny">409</tspan> approval_already_decided on second decision</text>
+  <text x="526" y="427" class="row-s"><tspan class="ok">200</tspan> audit verify: ok true · 7 events · head f331f7db…</text>
+  <text x="526" y="451" class="row-s">Metrics: 6 tool calls · 1 auth failure · 1 injection block</text>
+  <text x="526" y="464" class="row-s">1 replay · 7 audit events · build_info version 1.0.0</text>
+
+  <!-- Verified band -->
+  <rect x="32" y="488" width="936" height="44" rx="10" fill="#101728" stroke="#22304a"/>
+  <circle cx="54" cy="510" r="4" fill="#22d3ee" class="pulse"/>
+  <text x="68" y="507" class="eyebrow">VERIFIED · 63 TESTS · CONCURRENCY · LOAD</text>
+  <text x="68" y="522" class="box-s">12 threads reserve A-1001: exactly 3 of 12 fit, 4500 cents reserved, 12-event chain valid · 120/120 load, 414.3 req/s, 120 valid events</text>
+</svg>

@@ -3,21 +3,34 @@ sidebar_position: 1
 slug: /security/capstone
 sidebar_label: Capstone
 title: Security capstones
-description: Security capstone projects in the shared capstones repository — current hardening of support-agent and the pipeline that ships checkout-api, plus where future projects go.
+description: Security capstone projects in the shared capstones repository — toolgate, a policy enforcement gateway for agent tool calls, plus the hardening work applied to support-agent and the checkout-api pipeline.
 ---
 
 # Security capstones
 
-The Security track is where the other capstones get hardened. Every project in
-the shared [`capstones`](https://github.com/vinaykagithapu/capstones) repository
-lives under `<track>/capstone/<project>/`; this track's folder is reserved at
-`security/capstone/` in the repository and `/docs/security/capstone/` on the
-site.
+The Security track is where agent actions and the systems behind them get
+hardened. Every project in the shared
+[`capstones`](https://github.com/vinaykagithapu/capstones) repository lives under
+`<track>/capstone/<project>/`; this track's folder is `security/capstone/` in
+the repository and `/docs/security/capstone/` on the site.
+
+## Projects in this track
+
+<div className="track-grid">
+
+<a className="track-card" href="/docs/security/capstone/toolgate/">
+  <span className="track-kicker">Security · Policy gateway</span>
+  <span className="track-title">toolgate</span>
+  <span className="track-text">A FastAPI gateway between an agent and its tools: hashed API keys, per-agent scopes, a default-deny allowlist, recursive injection scanning, strict schemas, a $200 auto-refund cap enforced in code, human approval above it, idempotency, PII redaction, and a hash-chained audit log. 63 tests, live smoke, 120-request load test, hardened Compose.</span>
+  <span className="track-more">Open toolgate →</span>
+</a>
+
+</div>
 
 ## Hardening work on the published capstones
 
-No standalone Security project is published yet. Until one lands here, the
-track works on the two projects already in the repository:
+`toolgate` is the standalone Security project. The track also applies to the
+two earlier capstones:
 
 <div className="track-grid">
 
@@ -45,14 +58,15 @@ capstones/
 │   └── support-agent/
 ├── devops/capstone/
 │   └── checkout-api/
-├── security/capstone/      ← future Security projects
-└── ai-tools/capstone/
+├── security/capstone/
+│   └── toolgate/          ← Security policy gateway
+└── ai-tools/capstone/     ← future AI Tools projects
 ```
 
-A project here follows the same contract as the published capstones: its own
-folder under `security/capstone/<project>/`, a first page that opens with the
-complete system design and animated diagrams, a pinned `Dockerfile`, tests, a
-smoke test, and a job in the shared
+A new project here follows the same contract as the published capstones: its
+own folder under `security/capstone/<project>/`, a first page that opens with
+the complete system design and animated diagrams, a pinned `Dockerfile`, tests,
+a smoke test, and a job in the shared
 [CI workflow](https://github.com/vinaykagithapu/capstones/blob/main/.github/workflows/ci.yml).
 
 ## Other tracks

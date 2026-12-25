@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="tgSysTitle tgSysDesc">
+  <title id="tgSysTitle">toolgate — complete system design at a glance</title>
+  <desc id="tgSysDesc">High-level system design for toolgate. An agent sends POST /v1/tool-calls with X-API-Key and Idempotency-Key, and a human approver sends GET or POST to /v1/approvals/{id} with X-Approver-Key. Both reach toolgate, a FastAPI service on port 8000 that compares hashed keys, applies a per-identity token bucket, rejects bodies over 8 KiB or nested more than 4 levels, writes one JSON access log per request, and fails closed. Inside the toolgate pipeline every call runs in a fixed order: authenticate and rate limit, parse and check idempotency, scan for prompt injection, enforce a default-deny tool allowlist and agent scopes, validate argument schema strictly, enforce the $200 auto-refund cap by atomically reserving refundable balance and sending anything larger to human approval, then append a PII-redacted hash-chained audit event and update Prometheus metrics. A lower panel shows the approval lifecycle: 202 pending approval with reserved balance, approver inspects, approve executes the draft, deny or 900-second TTL expiry releases the reservation, a second decision returns 409, and the approval id is bound to the original call. Another panel shows grounding data: orders.json with 6 synthetic orders, no PII returned, and var/audit.jsonl with seq, prev_hash and hash, verified by the CLI and /v1/audit/verify, refusing to append to a broken chain. An operations panel shows the hardened container: uid 10001, read-only root filesystem, all capabilities dropped, no-new-privileges, an audit volume, and in-memory state scoped to one worker. A verified band records 63 tests, a live smoke with 7 verified audit events, a 120-request load test at 414.3 requests per second with 120 valid audit events, and a hardened Compose smoke. Animated packets flow from agent through the gateway pipeline.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .box-h { font-size: 12px; font-weight: 700; fill: #f8fafc; }
+      .box-s { font-size: 9.1px; fill: #cbd5e1; }
+      .box-m { font-size: 8.6px; fill: #94a3b8; }
+      .eyebrow { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #22d3ee; }
+      .eyebrow-i { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #818cf8; }
+      .eyebrow-g { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #34d399; }
+      .eyebrow-r { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #fbbf24; }
+      .panel-t { font-size: 9.1px; font-weight: 700; letter-spacing: 1.1px; fill: #94a3b8; }
+      .note { font-size: 8.8px; fill: #64748b; }
+      .band { font-size: 9.8px; fill: #cbd5e1; }
+      .flow { stroke-dasharray: 5 6; animation: tgFlow 1.1s linear infinite; }
+      .dot { animation: tgDot 1.8s ease-in-out infinite; }
+      .d1 { animation-delay: .25s; } .d2 { animation-delay: .5s; } .d3 { animation-delay: .75s; } .d4 { animation-delay: 1s; }
+      .pulse { animation: tgPulse 2.4s ease-in-out infinite; }
+      @keyframes tgFlow { to { stroke-dashoffset: -22; } }
+      @keyframes tgDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+      @keyframes tgPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="tgArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="tgArrowI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+    </marker>
+    <marker id="tgArrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+    <marker id="tgArrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="600" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">toolgate — system design</text>
+  <text x="32" y="62" class="sub">A policy enforcement gateway between an agent and its tools. Default-deny, capped in code, hash-chained.</text>
+
+  <!-- Ingress -->
+  <rect x="32" y="84" width="210" height="92" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="109" class="box-h">Agent · untrusted</text>
+  <text x="46" y="128" class="box-s">POST /v1/tool-calls</text>
+  <text x="46" y="143" class="box-s">X-API-Key · Idempotency-Key</text>
+  <text x="46" y="158" class="box-m">{tool, arguments} ≤ 8 KiB</text>
+
+  <line x1="244" y1="130" x2="274" y2="130" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#tgArrow)"/>
+  <circle cx="259" cy="130" r="2.4" fill="#22d3ee" class="dot"/>
+
+  <rect x="280" y="84" width="440" height="92" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="296" y="109" class="box-h">toolgate · FastAPI :8000</text>
+  <text x="296" y="128" class="box-s">hashed key check · per-identity token bucket</text>
+  <text x="296" y="143" class="box-s">strict JSON · request-id · JSON access log</text>
+  <text x="296" y="158" class="box-m">fail closed · no-store · /healthz /readyz /metrics</text>
+
+  <line x1="756" y1="130" x2="786" y2="130" stroke="#fbbf24" stroke-width="1.6" class="flow" marker-end="url(#tgArrowR)"/>
+  <circle cx="771" cy="130" r="2.4" fill="#fbbf24" class="dot d1"/>
+
+  <rect x="792" y="84" width="176" height="92" rx="10" fill="#101728" stroke="#78350f"/>
+  <text x="806" y="109" class="box-h">Human approver</text>
+  <text x="806" y="128" class="box-s">X-Approver-Key</text>
+  <text x="806" y="143" class="box-s">GET/POST approvals/{id}</text>
+  <text x="806" y="158" class="box-m">separate credential</text>
+
+  <!-- Pipeline -->
+  <rect x="32" y="194" width="936" height="178" rx="12" fill="#101728" stroke="#22304a"/>
+  <text x="48" y="218" class="panel-t">DECISION PIPELINE · FIXED ORDER FOR EVERY CALL; THE AGENT NEVER DECIDES</text>
+
+  <rect x="48" y="234" width="138" height="112" rx="9" fill="#0f1a2e" stroke="#164e63"/>
+  <text x="58" y="253" class="eyebrow">01 · AUTH</text>
+  <text x="58" y="272" class="box-h">Hashed key</text>
+  <text x="58" y="288" class="box-s">SHA-256 digest + hmac</text>
+  <text x="58" y="302" class="box-s">scopes per agent</text>
+  <text x="58" y="319" class="box-m">401 missing / wrong</text>
+  <text x="58" y="333" class="box-m">429 bucket exhausted</text>
+
+  <line x1="187" y1="290" x2="198" y2="290" stroke="#22d3ee" stroke-width="1.4" class="flow" marker-end="url(#tgArrow)"/>
+
+  <rect x="201" y="234" width="138" height="112" rx="9" fill="#0f1a2e" stroke="#164e63"/>
+  <text x="211" y="253" class="eyebrow">02 · IDEMPOTENCY</text>
+  <text x="211" y="272" class="box-h">Idempotent</text>
+  <text x="211" y="288" class="box-s">agent + key + body</text>
+  <text x="211" y="302" class="box-s">same → stored replay</text>
+  <text x="211" y="319" class="box-m">different → 409</text>
+  <text x="211" y="333" class="box-m">replay before action</text>
+
+  <line x1="340" y1="290" x2="351" y2="290" stroke="#22d3ee" stroke-width="1.4" class="flow" marker-end="url(#tgArrow)"/>
+
+  <rect x="354" y="234" width="138" height="112" rx="9" fill="#0f1a2e" stroke="#164e63"/>
+  <text x="364" y="253" class="eyebrow">03 · SCAN + POLICY</text>
+  <text x="364" y="272" class="box-h">Default deny</text>
+  <text x="364" y="288" class="box-s">injection regex scan</text>
+  <text x="364" y="302" class="box-s">allowlist + scope</text>
+  <text x="364" y="319" class="box-m">400 injection blocked</text>
+  <text x="364" y="333" class="box-m">403 unknown / scope</text>
+
+  <line x1="493" y1="290" x2="504" y2="290" stroke="#22d3ee" stroke-width="1.4" class="flow" marker-end="url(#tgArrow)"/>
+
+  <rect x="507" y="234" width="138" height="112" rx="9" fill="#0f1a2e" stroke="#164e63"/>
+  <text x="517" y="253" class="eyebrow">04 · SCHEMA + DATA</text>
+  <text x="517" y="272" class="box-h">Strict arguments</text>
+  <text x="517" y="288" class="box-s">types · ranges · keys</text>
+  <text x="517" y="302" class="box-s">order lookup: no PII</text>
+  <text x="517" y="319" class="box-m">400 schema errors</text>
+  <text x="517" y="333" class="box-m">403 over refundable balance</text>
+
+  <line x1="646" y1="290" x2="657" y2="290" stroke="#fbbf24" stroke-width="1.4" class="flow" marker-end="url(#tgArrowR)"/>
+
+  <rect x="660" y="234" width="138" height="112" rx="9" fill="#0f1a2e" stroke="#78350f"/>
+  <text x="670" y="253" class="eyebrow-r">05 · CAP + HUMAN</text>
+  <text x="670" y="272" class="box-h">$200 in code</text>
+  <text x="670" y="288" class="box-s">≤ $200 auto-draft</text>
+  <text x="670" y="302" class="box-s">reserve atomically</text>
+  <text x="670" y="319" class="box-m">&gt; $200 → 202 pending</text>
+  <text x="670" y="333" class="box-m">deny / TTL → release</text>
+
+  <line x1="799" y1="290" x2="810" y2="290" stroke="#22d3ee" stroke-width="1.4" class="flow" marker-end="url(#tgArrow)"/>
+
+  <rect x="813" y="234" width="138" height="112" rx="9" fill="#0f1a2e" stroke="#065f46"/>
+  <text x="823" y="253" class="eyebrow-g">06 · AUDIT + OPS</text>
+  <text x="823" y="272" class="box-h">Every decision</text>
+  <text x="823" y="288" class="box-s">PII-redacted args</text>
+  <text x="823" y="302" class="box-s">seq + prev + hash</text>
+  <text x="823" y="319" class="box-m">Prometheus counters</text>
+  <text x="823" y="333" class="box-m">CLI + HTTP verify</text>
+
+  <text x="48" y="363" class="note">Deny path: 400 · 401 · 403 · 409 · 413 · 429 · 500 internal — every outcome is written to the audit chain and counted; errors fail closed.</text>
+
+  <!-- Lower panels -->
+  <rect x="32" y="388" width="300" height="126" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="410" class="eyebrow-r">APPROVAL LIFECYCLE · &gt; $200</text>
+  <text x="46" y="431" class="box-s">202 pending + reserved refundable balance</text>
+  <text x="46" y="447" class="box-s">GET detail → approve executes the draft</text>
+  <text x="46" y="463" class="box-s">deny or 900 s TTL → reservation released</text>
+  <text x="46" y="479" class="box-s">second decision → 409 already_decided</text>
+  <text x="46" y="495" class="box-m">approval id bound to the original call id</text>
+
+  <rect x="346" y="388" width="304" height="126" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="360" y="410" class="eyebrow-g">DATA + TAMPER-EVIDENT AUDIT</text>
+  <text x="360" y="431" class="box-s">data/orders.json · 6 synthetic orders</text>
+  <text x="360" y="447" class="box-s">lookup returns status + refundable only</text>
+  <text x="360" y="463" class="box-s">var/audit.jsonl · append-only hash chain</text>
+  <text x="360" y="479" class="box-s">CLI + /v1/audit/verify detect edit/reorder</text>
+  <text x="360" y="495" class="box-m">startup refuses to extend a broken chain</text>
+
+  <rect x="664" y="388" width="304" height="126" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="678" y="410" class="eyebrow-i">OPERATIONS + PRODUCTION BOUNDARY</text>
+  <text x="678" y="431" class="box-s">hardened Compose: uid 10001 · read-only root</text>
+  <text x="678" y="447" class="box-s">cap_drop ALL · no-new-privileges · volume</text>
+  <text x="678" y="463" class="box-s">one worker · in-memory reservations/keys</text>
+  <text x="678" y="479" class="box-s">audit chain tamper-evident, not WORM</text>
+  <text x="678" y="495" class="box-m">set real keys in prod · demo keys are public</text>
+
+  <!-- Verified band -->
+  <rect x="32" y="528" width="936" height="44" rx="10" fill="#101728" stroke="#22304a"/>
+  <circle cx="54" cy="550" r="4" fill="#22d3ee" class="pulse"/>
+  <text x="68" y="547" class="eyebrow">VERIFIED · toolgate:1.0.0 · pinned python:3.13-slim</text>
+  <text x="68" y="562" class="box-s">63 tests passed · live smoke 7/7 audit events verified · 120/120 load at 414.3 req/s · hardened Compose smoke · CI job</text>
+</svg>
