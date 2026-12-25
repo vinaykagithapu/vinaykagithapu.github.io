@@ -20,7 +20,7 @@ Eight modules. Forty pages. One running example.
   label="LLMOps module progress"
 />
 
-![The track has three phases. Know the system covers why LLMOps exists and how context works. Control it covers evals, tools and guardrails, and observability. Operate it covers cost and reliability, rollout and improvement, and research over the open web. Each module is five pages.](/img/mlops/track-map.svg)
+<img src="/img/mlops/track-map.svg" width="800" height="480" loading="eager" decoding="async" alt="The track has three phases. Know the system covers why LLMOps exists and how context works. Control it covers evals, tools and guardrails, and observability. Operate it covers cost and reliability, rollout and improvement, and research over the open web. Each module is five pages." />
 
 ## How the track is built
 
