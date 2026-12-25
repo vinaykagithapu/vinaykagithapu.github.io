@@ -3,7 +3,7 @@ sidebar_position: 0
 slug: /
 sidebar_label: Start Here
 title: Tutorials
-description: "A production-grade syllabus across MLOps, DevOps, Security, and AI Tools — 194 pages, four tracks, and runnable capstone projects from one repository."
+description: "A production-grade syllabus across MLOps, DevOps, Security, and AI Tools — 196 pages, four tracks, and runnable capstone projects from one repository."
 image: /img/social/tutorials.png
 hide_title: true
 ---
@@ -12,7 +12,7 @@ import {TrackProgress} from '@site/src/components/Progress';
 
 <div className="site-hero site-hero--docs">
 
-<p className="site-eyebrow">Tutorials · 4 sections · 194 pages</p>
+<p className="site-eyebrow">Tutorials · 4 sections · 196 pages</p>
 
 <h1 className="site-hero-title">Learn by building <span className="site-gradient-text">the real system</span></h1>
 
@@ -22,8 +22,8 @@ import {TrackProgress} from '@site/src/components/Progress';
   <span className="site-hero-chip">MLOps · 68 pages</span>
   <span className="site-hero-chip">DevOps · 47 pages</span>
   <span className="site-hero-chip">Security · 41 pages</span>
-  <span className="site-hero-chip">AI Tools · 37 pages</span>
-  <span className="site-hero-chip">Capstones · 4 tracks · 3 projects</span>
+  <span className="site-hero-chip">AI Tools · 39 pages</span>
+  <span className="site-hero-chip">Capstones · 4 tracks · 4 projects</span>
 </div>
 
 <div className="site-hero-actions">
@@ -135,10 +135,10 @@ Pick the card that sounds like your job. Each one links to the first page of the
   </span>
   <span className="track-kicker">Hands-on builder</span>
   <span className="track-title">Capstones</span>
-  <span className="track-text">Three runnable projects from one repository, each opening with its complete system design: LLMOps <code>support-agent</code> in seven stages, DevOps <code>checkout-api</code> with retry-safe payments and live smoke tests, and Security <code>toolgate</code> with default-deny tool calls, a $200 auto-refund cap in code, human approval, and a hash-chained audit log. The AI Tools capstone folder is ready for the next project.</span>
+  <span className="track-text">Four runnable projects from one repository, each opening with its complete system design: LLMOps <code>support-agent</code> in seven stages, DevOps <code>checkout-api</code> with retry-safe payments and live smoke tests, Security <code>toolgate</code> with default-deny tool calls, a $200 auto-refund cap in code, human approval, and a hash-chained audit log, and AI Tools <code>modelmux</code> with alias routing, provider fallback and circuit breaking, integer-cent daily budgets, a response cache, SSE streaming, and prompt-hash traces.</span>
   <span className="track-actions">
     <a href="/docs/mlops/capstone/support-agent/">Start support-agent →</a>
-    <a href="/docs/devops/capstone/checkout-api/">DevOps capstone</a>
+    <a href="/docs/ai-tools/capstone/modelmux/">AI Tools modelmux</a>
     <a href="/docs/security/capstone/toolgate/">Security toolgate</a>
     <a href="/docs/mlops/capstone/">All capstones</a>
   </span>
@@ -148,7 +148,7 @@ Pick the card that sounds like your job. Each one links to the first page of the
 
 ## What's new
 
-- **[Capstones](/docs/mlops/capstone/)** — All capstone projects now live in one repository, `vinaykagithapu/capstones`, organized as `<track>/capstone/<project>/`. Each project's first page opens with its complete system design and animated diagram: [support-agent](/docs/mlops/capstone/support-agent/) (LLMOps, seven stages, 46 tests, 29/29 evals, 162.6 req/s at three replicas), [checkout-api](/docs/devops/capstone/checkout-api/) (DevOps, idempotent payments, 9 tests, live smoke), and [toolgate](/docs/security/capstone/toolgate/) (Security, default-deny tool calls, $200 auto-refund cap in code, human approval, 63 tests, 120-request load test). The [AI Tools](/docs/ai-tools/capstone/) capstone folder is ready for the next project.
+- **[Capstones](/docs/mlops/capstone/)** — All capstone projects now live in one repository, `vinaykagithapu/capstones`, organized as `<track>/capstone/<project>/`. Each project's first page opens with its complete system design and animated diagram: [support-agent](/docs/mlops/capstone/support-agent/) (LLMOps, seven stages, 46 tests, 29/29 evals, 162.6 req/s at three replicas), [checkout-api](/docs/devops/capstone/checkout-api/) (DevOps, idempotent payments, 9 tests, live smoke), [toolgate](/docs/security/capstone/toolgate/) (Security, default-deny tool calls, $200 auto-refund cap in code, human approval, 63 tests, 120-request load test), and [modelmux](/docs/ai-tools/capstone/modelmux/) (AI Tools, alias routing, provider fallback and circuit breaker, integer-cent daily budgets, response cache, SSE streaming, prompt-hash traces, 129 tests, 15/15 evals, 120-request load test).
 - **[Securing AI Agents](/docs/security/securing-ai-agents/track-map/)** — Seven modules, 36 pages: the agent threat model, prompt injection, tool and action security, data protection, agent identity, guardrails, and the security program.
 - **[Securing the Pipeline](/docs/security/pipeline-security/)** — One page on the CI/CD system that holds the credentials: OIDC identity, provenance gates, log hygiene, and a tested break-glass plan.
 - **[LLMOps](/docs/mlops/llmops/track-map/)** — Eight modules on taking an LLM application from demo to production, all on `support-agent`.

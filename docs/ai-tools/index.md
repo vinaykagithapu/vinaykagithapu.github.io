@@ -95,14 +95,19 @@ OpenCode, Cursor, and Claude Code all write, edit, and run code. OpenCode is the
 
 ## Capstone
 
-The `ai-tools/capstone/` folder in the shared
+The AI Tools capstone is **`modelmux`**, an OpenAI-compatible model gateway
+for agents in the shared
 [`vinaykagithapu/capstones`](https://github.com/vinaykagithapu/capstones)
-repository is reserved for future AI Tools capstone projects. No project is
-published there yet; the three current projects live in
+repository. It gives agents stable aliases such as `coding` and `fast`, then
+enforces hashed API keys with alias scopes, ordered provider fallbacks, a
+per-provider circuit breaker, integer-cent daily budgets with atomic
+reservations, a deterministic response cache, SSE streaming, and prompt-hash
+traces — without storing prompt text. The other track projects live in
 [MLOps](/docs/mlops/capstone/), [DevOps](/docs/devops/capstone/), and
 [Security](/docs/security/capstone/).
 
-[Open the AI Tools capstones →](/docs/ai-tools/capstone/)
+[Open the AI Tools capstones →](/docs/ai-tools/capstone/) ·
+[Run modelmux →](/docs/ai-tools/capstone/modelmux/)
 
 ---
 

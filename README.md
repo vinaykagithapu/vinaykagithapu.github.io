@@ -15,7 +15,7 @@ design, Mermaid diagrams, and RSS/Atom feeds. Deployed to GitHub Pages from the
 | --- | --- | --- |
 | Homepage / About / Projects | `src/pages/` | React pages (`index.js`, `about.md`, `projects.js`) |
 | Tutorials | `docs/` | MLOps, DevOps, Security, AI Tools, Capstone |
-| Capstones | [`vinaykagithapu/capstones`](https://github.com/vinaykagithapu/capstones) | One repository, one folder per track: `mlops/capstone/support-agent` (7-stage LLMOps project), `devops/capstone/checkout-api`, `security/capstone/toolgate` (policy enforcement gateway), plus reserved `ai-tools/capstone/`. Docs mirror it under `docs/<track>/capstone/<project>/` |
+| Capstones | [`vinaykagithapu/capstones`](https://github.com/vinaykagithapu/capstones) | One repository, one folder per track: `mlops/capstone/support-agent` (7-stage LLMOps project), `devops/capstone/checkout-api`, `security/capstone/toolgate` (policy enforcement gateway), and `ai-tools/capstone/modelmux` (OpenAI-compatible model gateway). Docs mirror it under `docs/<track>/capstone/<project>/` |
 | Blog | `blog/` | Folder-per-post (`YYYY-MM-DD-slug/index.md`), tags in `blog/tags.yml` |
 | Design system | `src/css/custom.css` | Colors, typography, components — edit here |
 | Navbar brand override | `src/theme/Logo/` | Swizzled: a11y label + homepage active indicator |

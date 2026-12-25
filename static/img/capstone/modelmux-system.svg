@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="mmSysTitle mmSysDesc">
+  <title id="mmSysTitle">modelmux — complete system design at a glance</title>
+  <desc id="mmSysDesc">High-level system design for modelmux, an OpenAI-compatible model gateway. An agent with an API key sends POST /v1/chat/completions using an alias such as coding or fast, while an operator uses the CLI routes and summary commands and scrapes /metrics and /readyz. modelmux is a FastAPI service on port 8000 that authenticates hashed Bearer keys, applies a per-identity token bucket, validates bodies up to 64 KiB and strict parameters, writes one JSON access log per request, and fails closed. Inside the gateway a request passes six stages in order: authenticate the SHA-256 key digest and check alias scope plus rate limit; validate and look up the per-identity deterministic response cache for temperature zero non-streaming requests; reserve worst-case integer cents from the daily budget under a lock; route through ordered alias candidates while skipping open provider circuits and falling back on retryable errors; settle actual ceilinged cents or release on failure and append a PII-free trace with a prompt SHA-256 hash only; then emit Prometheus metrics and return the OpenAI-style response with modelmux metadata. Lower panels show the demo alias routes with prices, the provider circuit breaker and fallback rules, and the operations and production boundary: one worker with in-memory budget ledger, cache, circuit and limiter state, hardened Compose as non-root uid 10001 with read-only root filesystem, all capabilities dropped and no-new-privileges, demo keys are public test credentials, and a configurable OpenAI-compatible HTTP provider adapter sits beside deterministic fake providers. A verified band records 129 tests, 15 of 15 eval cases, a live smoke test, a 120-request load test at 400.9 requests per second with 120 cents spent and 120 trace events, a hardened Compose smoke, and a green CI job.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .box-h { font-size: 12px; font-weight: 700; fill: #f8fafc; }
+      .box-s { font-size: 9.1px; fill: #cbd5e1; }
+      .box-m { font-size: 8.6px; fill: #94a3b8; }
+      .eyebrow { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #22d3ee; }
+      .eyebrow-i { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #818cf8; }
+      .eyebrow-g { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #34d399; }
+      .eyebrow-r { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #fbbf24; }
+      .panel-t { font-size: 9.1px; font-weight: 700; letter-spacing: 1.1px; fill: #94a3b8; }
+      .note { font-size: 8.8px; fill: #64748b; }
+      .band { font-size: 9.8px; fill: #cbd5e1; }
+      .flow { stroke-dasharray: 5 6; animation: mmFlow 1.1s linear infinite; }
+      .dot { animation: mmDot 1.8s ease-in-out infinite; }
+      .d1 { animation-delay: .25s; } .d2 { animation-delay: .5s; } .d3 { animation-delay: .75s; } .d4 { animation-delay: 1s; }
+      .pulse { animation: mmPulse 2.4s ease-in-out infinite; }
+      @keyframes mmFlow { to { stroke-dashoffset: -22; } }
+      @keyframes mmDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+      @keyframes mmPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="mmArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="mmArrowI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+    </marker>
+    <marker id="mmArrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+    <marker id="mmArrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="600" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">modelmux — system design</text>
+  <text x="32" y="62" class="sub">An OpenAI-compatible gateway for agents. Aliases in, policy enforced in code, prompt-hash traces out.</text>
+
+  <!-- Ingress -->
+  <rect x="32" y="84" width="210" height="92" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="109" class="box-h">Agent · builder/edge/probe</text>
+  <text x="46" y="128" class="box-s">POST /v1/chat/completions</text>
+  <text x="46" y="143" class="box-s">Bearer key · alias model</text>
+  <text x="46" y="158" class="box-m">SSE stream or JSON · ≤ 64 KiB</text>
+
+  <line x1="244" y1="130" x2="274" y2="130" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#mmArrow)"/>
+  <circle cx="259" cy="130" r="2.4" fill="#22d3ee" class="dot"/>
+
+  <rect x="280" y="84" width="440" height="92" rx="10" fill="#101728" stroke="#164e63"/>
+  <text x="296" y="109" class="box-h">modelmux · FastAPI :8000</text>
+  <text x="296" y="128" class="box-s">SHA-256 key digest · hmac.compare_digest · token bucket</text>
+  <text x="296" y="143" class="box-s">strict JSON · request-id · JSON access log · fail closed</text>
+  <text x="296" y="158" class="box-m">/v1/models /v1/usage /v1/requests · /healthz /readyz /metrics</text>
+
+  <line x1="756" y1="130" x2="786" y2="130" stroke="#818cf8" stroke-width="1.6" class="flow" marker-end="url(#mmArrowI)"/>
+  <circle cx="771" cy="130" r="2.4" fill="#818cf8" class="dot d1"/>
+
+  <rect x="792" y="84" width="176" height="92" rx="10" fill="#101728" stroke="#312e81"/>
+  <text x="806" y="109" class="box-h">Operator</text>
+  <text x="806" y="128" class="box-s">CLI routes · summary</text>
+  <text x="806" y="143" class="box-s">GET /metrics · /readyz</text>
+  <text x="806" y="158" class="box-m">admin key: usage + traces</text>
+
+  <!-- Pipeline -->
+  <rect x="32" y="194" width="936" height="178" rx="12" fill="#101728" stroke="#22304a"/>
+  <text x="48" y="218" class="panel-t">REQUEST PIPELINE · FIXED ORDER FOR EVERY CHAT CALL; POLICY LIVES IN CODE</text>
+
+  <rect x="48" y="234" width="138" height="112" rx="9" fill="#0f1a2e" stroke="#164e63"/>
+  <text x="58" y="253" class="eyebrow">01 · AUTH + SCOPE</text>
+  <text x="58" y="272" class="box-h">Hashed key</text>
+  <text x="58" y="288" class="box-s">alias allowlist</text>
+  <text x="58" y="302" class="box-s">token bucket 60 rpm</text>
+  <text x="58" y="319" class="box-m">401 missing / wrong</text>
+  <text x="58" y="333" class="box-m">403 scope · 429 limit</text>
+
+  <line x1="187" y1="290" x2="198" y2="290" stroke="#22d3ee" stroke-width="1.4" class="flow" marker-end="url(#mmArrow)"/>
+
+  <rect x="201" y="234" width="138" height="112" rx="9" fill="#0f1a2e" stroke="#164e63"/>
+  <text x="211" y="253" class="eyebrow">02 · VALIDATE + CACHE</text>
+  <text x="211" y="272" class="box-h">Strict input</text>
+  <text x="211" y="288" class="box-s">64 KiB · depth 8</text>
+  <text x="211" y="302" class="box-s">temp 0 · non-stream</text>
+  <text x="211" y="319" class="box-m">hit → 200 · 0 cents</text>
+  <text x="211" y="333" class="box-m">per identity + alias TTL</text>
+
+  <line x1="340" y1="290" x2="351" y2="290" stroke="#22d3ee" stroke-width="1.4" class="flow" marker-end="url(#mmArrow)"/>
+
+  <rect x="354" y="234" width="138" height="112" rx="9" fill="#0f1a2e" stroke="#164e63"/>
+  <text x="364" y="253" class="eyebrow">03 · BUDGET</text>
+  <text x="364" y="272" class="box-h">Reserve cents</text>
+  <text x="364" y="288" class="box-s">daily integer cents</text>
+  <text x="364" y="302" class="box-s">worst-case price</text>
+  <text x="364" y="319" class="box-m">402 budget_exceeded</text>
+  <text x="364" y="333" class="box-m">free calls stay open</text>
+
+  <line x1="493" y1="290" x2="504" y2="290" stroke="#fbbf24" stroke-width="1.4" class="flow" marker-end="url(#mmArrowR)"/>
+
+  <rect x="507" y="234" width="138" height="112" rx="9" fill="#0f1a2e" stroke="#78350f"/>
+  <text x="517" y="253" class="eyebrow-r">04 · ROUTE + CIRCUIT</text>
+  <text x="517" y="272" class="box-h">Ordered fallback</text>
+  <text x="517" y="288" class="box-s">skip open circuits</text>
+  <text x="517" y="302" class="box-s">retryable → next</text>
+  <text x="517" y="319" class="box-m">timeout · 5xx fallback</text>
+  <text x="517" y="333" class="box-m">4xx stops · else 503</text>
+
+  <line x1="646" y1="290" x2="657" y2="290" stroke="#22d3ee" stroke-width="1.4" class="flow" marker-end="url(#mmArrow)"/>
+
+  <rect x="660" y="234" width="138" height="112" rx="9" fill="#0f1a2e" stroke="#065f46"/>
+  <text x="670" y="253" class="eyebrow-g">05 · SETTLE + TRACE</text>
+  <text x="670" y="272" class="box-h">Actual cost</text>
+  <text x="670" y="288" class="box-s">ceil actual cents</text>
+  <text x="670" y="302" class="box-s">release on failure</text>
+  <text x="670" y="319" class="box-m">JSONL prompt_sha256</text>
+  <text x="670" y="333" class="box-m">never prompt content</text>
+
+  <line x1="799" y1="290" x2="810" y2="290" stroke="#22d3ee" stroke-width="1.4" class="flow" marker-end="url(#mmArrow)"/>
+
+  <rect x="813" y="234" width="138" height="112" rx="9" fill="#0f1a2e" stroke="#164e63"/>
+  <text x="823" y="253" class="eyebrow">06 · METRICS + REPLY</text>
+  <text x="823" y="272" class="box-h">OpenAI response</text>
+  <text x="823" y="288" class="box-s">modelmux meta + usage</text>
+  <text x="823" y="302" class="box-s">SSE no buffering</text>
+  <text x="823" y="319" class="box-m">Prometheus counters</text>
+  <text x="823" y="333" class="box-m">request-id + no-store</text>
+
+  <text x="48" y="363" class="note">Deny path: 400 · 401 · 402 · 403 · 404 · 413 · 429 · 500 internal · 503 providers failed/unavailable — every outcome is counted and traced.</text>
+
+  <!-- Lower panels -->
+  <rect x="32" y="388" width="300" height="126" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="410" class="eyebrow-r">ALIAS ROUTES · DEMO CATALOG</text>
+  <text x="46" y="431" class="box-s">coding → orbit-pro → tessera-reason</text>
+  <text x="46" y="445" class="box-s">         → local-small</text>
+  <text x="46" y="461" class="box-s">fast → orbit-lite → local-small</text>
+  <text x="46" y="477" class="box-s">reasoning → tessera-reason → orbit-pro</text>
+  <text x="46" y="493" class="box-m">local → local-small · prices in cents / 1M</text>
+
+  <rect x="346" y="388" width="304" height="126" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="360" y="410" class="eyebrow">PROVIDER CIRCUIT + FALLBACK</text>
+  <text x="360" y="431" class="box-s">3 retryable failures open a provider 30 s</text>
+  <text x="360" y="447" class="box-s">one half-open trial decides close or reopen</text>
+  <text x="360" y="463" class="box-s">open circuit skipped → attempts recorded</text>
+  <text x="360" y="479" class="box-s">SSE falls back only before the first byte</text>
+  <text x="360" y="495" class="box-m">smoke: [[fail:orbit]] → local/local-small</text>
+
+  <rect x="664" y="388" width="304" height="126" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="678" y="410" class="eyebrow-i">OPERATIONS + PRODUCTION BOUNDARY</text>
+  <text x="678" y="431" class="box-s">hardened Compose: uid 10001 · read-only root</text>
+  <text x="678" y="447" class="box-s">cap_drop ALL · no-new-privileges · volume</text>
+  <text x="678" y="463" class="box-s">one worker · in-memory ledger/cache/circuit</text>
+  <text x="678" y="479" class="box-s">fake providers offline · openai adapter via httpx</text>
+  <text x="678" y="495" class="box-m">set real keys in prod · demo keys are public</text>
+
+  <!-- Verified band -->
+  <rect x="32" y="528" width="936" height="44" rx="10" fill="#101728" stroke="#22304a"/>
+  <circle cx="54" cy="550" r="4" fill="#22d3ee" class="pulse"/>
+  <text x="68" y="547" class="eyebrow">VERIFIED · modelmux:1.0.0 · pinned python:3.13-slim</text>
+  <text x="68" y="562" class="box-s">129 tests passed · 15/15 evals · live smoke · 120/120 load at 400.9 req/s · hardened Compose smoke · CI job green</text>
+</svg>

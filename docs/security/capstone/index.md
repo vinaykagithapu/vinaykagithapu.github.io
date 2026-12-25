@@ -60,7 +60,8 @@ capstones/
 │   └── checkout-api/
 ├── security/capstone/
 │   └── toolgate/          ← Security policy gateway
-└── ai-tools/capstone/     ← future AI Tools projects
+└── ai-tools/capstone/
+    └── modelmux/          ← AI Tools model gateway
 ```
 
 A new project here follows the same contract as the published capstones: its
@@ -73,5 +74,5 @@ a smoke test, and a job in the shared
 
 - [MLOps capstones](/docs/mlops/capstone/) — `support-agent`
 - [DevOps capstones](/docs/devops/capstone/) — `checkout-api`
-- [AI Tools capstones](/docs/ai-tools/capstone/)
+- [AI Tools capstones](/docs/ai-tools/capstone/) — `modelmux`
 - [The Security track overview](/docs/security/)

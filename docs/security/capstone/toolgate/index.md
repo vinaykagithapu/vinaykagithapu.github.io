@@ -24,7 +24,7 @@ external services. Tests are deterministic and the smoke test exercises the
 live container from authentication through audit verification. Security lives
 in code, not in a prompt: the LLM asks, the gateway enforces.
 
-It is one of three projects in the single
+It is one of four projects in the single
 [`vinaykagithapu/capstones`](https://github.com/vinaykagithapu/capstones)
 repository, which holds every track's capstone under
 `<track>/capstone/<project>/`. This project lives at
