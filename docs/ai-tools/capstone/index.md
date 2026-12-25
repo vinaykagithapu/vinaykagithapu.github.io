@@ -14,7 +14,7 @@ else. Its capstone folder exists in the shared
 `ai-tools/capstone/` in the repository mirrors `/docs/ai-tools/capstone/` here.
 
 No AI Tools capstone is published yet. The folder is reserved so the next
-project has a home next to the published LLMOps and DevOps projects.
+project has a home next to the published LLMOps, DevOps, and Security projects.
 
 ## Where new projects go
 
@@ -25,6 +25,7 @@ capstones/
 ├── devops/capstone/
 │   └── checkout-api/
 ├── security/capstone/
+│   └── toolgate/
 └── ai-tools/capstone/      ← future AI Tools projects
 ```
 
@@ -42,6 +43,7 @@ Every project in the repository follows the same contract:
 
 ## Until then
 
-Start with the [AI Tools overview](/docs/ai-tools/), or read the two published
-capstones in [MLOps capstones](/docs/mlops/capstone/) and
-[DevOps capstones](/docs/devops/capstone/).
+Start with the [AI Tools overview](/docs/ai-tools/), or read the three
+published capstones in [MLOps capstones](/docs/mlops/capstone/),
+[DevOps capstones](/docs/devops/capstone/), and
+[Security capstones](/docs/security/capstone/).

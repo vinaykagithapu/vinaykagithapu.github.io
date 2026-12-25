@@ -98,7 +98,9 @@ OpenCode, Cursor, and Claude Code all write, edit, and run code. OpenCode is the
 The `ai-tools/capstone/` folder in the shared
 [`vinaykagithapu/capstones`](https://github.com/vinaykagithapu/capstones)
 repository is reserved for future AI Tools capstone projects. No project is
-published there yet.
+published there yet; the three current projects live in
+[MLOps](/docs/mlops/capstone/), [DevOps](/docs/devops/capstone/), and
+[Security](/docs/security/capstone/).
 
 [Open the AI Tools capstones →](/docs/ai-tools/capstone/)
 

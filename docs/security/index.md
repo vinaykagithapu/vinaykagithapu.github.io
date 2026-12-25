@@ -59,13 +59,16 @@ Do not read it as a list of threats. For each control, ask three questions: *wha
 
 ## Capstone
 
-Security capstone work lives in the shared capstones repository. The
-`security/capstone/` folder is reserved for future standalone Security projects,
-while the track's current hardening work applies to the published projects:
+The Security capstone is [`toolgate`](/docs/security/capstone/toolgate/) — a
+policy enforcement gateway between an agent and its tools, with default-deny
+tool allowlists, scoped agent keys, injection scanning, a `$200` auto-refund cap
+in code, human approval above the cap, idempotency, and a hash-chained audit
+log. The track's hardening work also applies to the published
 [`support-agent`](/docs/mlops/capstone/support-agent/) and the
 [checkout-api pipeline](/docs/security/pipeline-security/).
 
-[Open the Security capstones →](/docs/security/capstone/)
+[Open the Security capstones →](/docs/security/capstone/) ·
+[Run toolgate →](/docs/security/capstone/toolgate/)
 
 ---
 

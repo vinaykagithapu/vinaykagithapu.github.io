@@ -24,8 +24,8 @@ build, test, break, and run.
 
 Everything lives in one shared repository,
 [`vinaykagithapu/capstones`](https://github.com/vinaykagithapu/capstones), under
-`mlops/capstone/support-agent/` — next to the DevOps project and the reserved
-Security and AI Tools capstone folders.
+`mlops/capstone/support-agent/` — next to the DevOps and Security projects and
+the reserved AI Tools capstone folder.
 
 ## System design at a glance
 

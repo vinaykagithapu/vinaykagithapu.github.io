@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="tgApprTitle tgApprDesc">
+  <title id="tgApprTitle">toolgate — human approval lifecycle for refunds above $200</title>
+  <desc id="tgApprDesc">Animated sequence diagram for a refund above the 200 dollar auto cap. The agent sends POST /v1/tool-calls with draft_refund of 210 dollars on order A-1006 and Idempotency-Key k1. toolgate validates scope and arguments, atomically reserves 21000 cents from the order's 24999 cent refundable balance leaving 3999 cents, writes an audit event, and returns 202 pending_approval with an approval id and expiry. The original call id is bound to the approval, and replaying the original idempotency key returns the stored pending response without a second reservation. A human approver authenticates with X-Approver-Key, fetches GET /v1/approvals/{id} to see the redacted request detail, then sends POST approve or deny. Approving creates a draft with requires_human true and tool_executed true and appends an approved audit event; denying releases the reservation, sets status denied, tool_executed false, and appends a human_denied event. If the 900 second TTL elapses before a decision, the reservation is released and a 409 approval_expired is returned with an expired audit event. A second decision returns 409 approval_already_decided. The verified smoke approved a 210 dollar refund on A-1006 and verified 7 audit events; tests also cover deny release, expiry release, second decision, missing approver key, and injection in the approval reason.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .lane-h { font-size: 11px; font-weight: 700; fill: #f8fafc; }
+      .lane-s { font-size: 8.6px; fill: #94a3b8; }
+      .msg { font-size: 9px; fill: #cbd5e1; }
+      .msg-ok { font-size: 9px; font-weight: 700; fill: #34d399; }
+      .msg-warn { font-size: 9px; font-weight: 700; fill: #fbbf24; }
+      .alt { font-size: 8.8px; fill: #cbd5e1; }
+      .eyebrow { font-size: 8.8px; font-weight: 700; letter-spacing: 1.1px; fill: #22d3ee; }
+      .flow { stroke-dasharray: 5 6; animation: tgaFlow 1.2s linear infinite; }
+      .dot { animation: tgaDot 1.9s ease-in-out infinite; }
+      .d1 { animation-delay: .3s; } .d2 { animation-delay: .6s; } .d3 { animation-delay: .9s; }
+      .pulse { animation: tgaPulse 2.4s ease-in-out infinite; }
+      @keyframes tgaFlow { to { stroke-dashoffset: -22; } }
+      @keyframes tgaDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+      @keyframes tgaPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="tgaArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="tgaArrowW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="tgaArrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="470" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">toolgate — approval lifecycle above $200</text>
+  <text x="32" y="62" class="sub">A held refund reserves balance once, waits for a separate human credential, and releases on deny or expiry.</text>
+
+  <!-- Lanes -->
+  <rect x="32" y="82" width="190" height="42" rx="9" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="101" class="lane-h">Agent</text>
+  <text x="46" y="116" class="lane-s">X-API-Key · Idempotency-Key k1</text>
+  <line x1="127" y1="124" x2="127" y2="334" stroke="#1e293b" stroke-dasharray="4 5"/>
+
+  <rect x="280" y="82" width="190" height="42" rx="9" fill="#101728" stroke="#164e63"/>
+  <text x="294" y="101" class="lane-h">toolgate</text>
+  <text x="294" y="116" class="lane-s">policy · cap · audit</text>
+  <line x1="375" y1="124" x2="375" y2="334" stroke="#1e293b" stroke-dasharray="4 5"/>
+
+  <rect x="540" y="82" width="190" height="42" rx="9" fill="#101728" stroke="#22304a"/>
+  <text x="554" y="101" class="lane-h">Orders + reservations</text>
+  <text x="554" y="116" class="lane-s">A-1006 · 24999 refundable</text>
+  <line x1="635" y1="124" x2="635" y2="334" stroke="#1e293b" stroke-dasharray="4 5"/>
+
+  <rect x="790" y="82" width="178" height="42" rx="9" fill="#101728" stroke="#78350f"/>
+  <text x="804" y="101" class="lane-h">Human approver</text>
+  <text x="804" y="116" class="lane-s">X-Approver-Key · GET/POST</text>
+  <line x1="879" y1="124" x2="879" y2="334" stroke="#1e293b" stroke-dasharray="4 5"/>
+
+  <!-- Message 1 -->
+  <text x="138" y="148" class="msg">1 POST draft_refund $210 · k1</text>
+  <line x1="127" y1="156" x2="365" y2="156" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#tgaArrow)"/>
+  <circle cx="250" cy="156" r="2.4" fill="#22d3ee" class="dot"/>
+
+  <!-- Message 2 -->
+  <text x="386" y="180" class="msg">2 atomically reserve 21000 cents</text>
+  <line x1="375" y1="188" x2="625" y2="188" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#tgaArrow)"/>
+  <circle cx="500" cy="188" r="2.4" fill="#22d3ee" class="dot d1"/>
+
+  <!-- Message 3 -->
+  <text x="136" y="212" class="msg-ok">3 202 pending_approval · apr_… · expires_at (+900 s)</text>
+  <line x1="375" y1="220" x2="137" y2="220" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#tgaArrow)"/>
+  <circle cx="250" cy="220" r="2.4" fill="#22d3ee" class="dot d2"/>
+  <text x="386" y="234" class="lane-s">audit: pending_approval · reserved_cents 21000</text>
+
+  <!-- Message 4 -->
+  <text x="492" y="254" class="msg-warn">4 GET detail → POST approve or deny</text>
+  <line x1="879" y1="262" x2="385" y2="262" stroke="#fbbf24" stroke-width="1.6" class="flow" marker-end="url(#tgaArrowW)"/>
+  <circle cx="630" cy="262" r="2.4" fill="#fbbf24" class="dot d3"/>
+
+  <!-- Message 5 -->
+  <text x="386" y="286" class="msg">5 approve: draft · deny: release</text>
+  <line x1="375" y1="294" x2="625" y2="294" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#tgaArrow)"/>
+  <circle cx="500" cy="294" r="2.4" fill="#22d3ee" class="dot"/>
+
+  <!-- Message 6 -->
+  <text x="150" y="318" class="msg-ok">6 200 approved · requires_human true · 7-event chain</text>
+  <line x1="375" y1="326" x2="137" y2="326" stroke="#34d399" stroke-width="1.6" class="flow" marker-end="url(#tgaArrowG)"/>
+  <circle cx="250" cy="326" r="2.4" fill="#34d399" class="dot d1"/>
+
+  <!-- Alternates -->
+  <rect x="32" y="348" width="936" height="66" rx="10" fill="#101728" stroke="#22304a"/>
+  <text x="48" y="368" class="eyebrow">ALTERNATE OUTCOMES · ALL AUDITED</text>
+  <text x="48" y="386" class="alt">deny → reservation released · still pending? <tspan class="msg-warn">409 approval_already_decided</tspan> on a second decision</text>
+  <text x="48" y="403" class="alt">TTL 900 s elapses → reservation released · <tspan class="msg-warn">409 approval_expired</tspan> · approval reason with injection → <tspan class="msg-warn">400</tspan> · missing approver key → <tspan class="msg-warn">401</tspan></text>
+  <text x="530" y="368" class="alt">Replay of k1 returns the stored <tspan class="msg-ok">202 pending_approval</tspan>; it does not reserve twice.</text>
+
+  <!-- Verified band -->
+  <rect x="32" y="426" width="936" height="30" rx="8" fill="#101728" stroke="#22304a"/>
+  <circle cx="54" cy="441" r="4" fill="#22d3ee" class="pulse"/>
+  <text x="68" y="445" class="alt">Verified: smoke inspected and approved $210 on A-1006 (tool_executed true) · tests cover deny release, TTL release, 409 repeat, 401 missing key, approval-reason injection</text>
+</svg>

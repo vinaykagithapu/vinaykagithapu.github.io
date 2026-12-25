@@ -27,14 +27,15 @@ const BUILD_DIR = path.resolve(ROOT, process.env.LIGHTHOUSE_BUILD_DIR || 'build'
 const REPORT_DIR = path.resolve(ROOT, '.tmp/lighthouse');
 
 // Representative templates: marketing home, tutorials hub, a track map,
-// a standard lesson (with footer timestamp + mark complete), and a capstone
-// page with the interactive RequestFlow.
+// a standard lesson (with footer timestamp + mark complete), and the
+// capstone pages with the interactive RequestFlow.
 const PAGES = [
   {name: 'home', path: '/'},
   {name: 'tutorials-hub', path: '/docs/'},
   {name: 'track-map', path: '/docs/mlops/llmops/track-map/'},
   {name: 'lesson', path: '/docs/mlops/llmops/why-llmops/'},
   {name: 'capstone', path: '/docs/mlops/capstone/support-agent/'},
+  {name: 'toolgate', path: '/docs/security/capstone/toolgate/'},
 ];
 
 // Mobile Lighthouse category floors. Accessibility, Best Practices, and SEO

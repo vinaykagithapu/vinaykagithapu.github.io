@@ -38,7 +38,8 @@ capstones/
 │   └── support-agent/      ← this track: 7 stages
 ├── devops/capstone/
 │   └── checkout-api/
-├── security/capstone/      ← future projects
+├── security/capstone/
+│   └── toolgate/           # Security policy gateway
 └── ai-tools/capstone/      ← future projects
 ```
 
@@ -55,6 +56,6 @@ Browse the repository:
 ## Other tracks
 
 - [DevOps capstones](/docs/devops/capstone/) — `checkout-api`
-- [Security capstones](/docs/security/capstone/)
+- [Security capstones](/docs/security/capstone/) — `toolgate`
 - [AI Tools capstones](/docs/ai-tools/capstone/)
 - [The MLOps track overview](/docs/mlops/)
