@@ -56,6 +56,23 @@ A nine-part guide to DeepSeek Harness (`dsh`), DeepSeek's open-source agent harn
 - [Use Cases](https://vinaykagithapu.github.io/docs/ai-tools/deepseek-harness/use-cases/): Eight practical patterns, from repo triage to plugin products.
 - [Troubleshooting](https://vinaykagithapu.github.io/docs/ai-tools/deepseek-harness/troubleshooting/): Install, model, workspace, sandbox, plugin, and upgrade failures.
 
+## Hex Guide
+
+A seven-part guide to Hex, free open-source local voice dictation from the OpenCode team, from first install to CLI automation.
+
+- [Hex overview](https://vinaykagithapu.github.io/docs/ai-tools/hex/): What Hex is, how the local speech pipeline keeps audio on your machine, and where dictation fits in an agent workflow.
+- [What is Hex?](https://vinaykagithapu.github.io/docs/ai-tools/hex/what-is-hex/): The four-stage local pipeline, the no-upload privacy model, and the boundaries between dictation, History, Output steps, and meetings.
+- [Getting Started](https://vinaykagithapu.github.io/docs/ai-tools/hex/getting-started/): Install on Linux, macOS, or Windows, download a speech model, fix shortcut conflicts, and verify the shortcut, model, and paste path.
+- [The Dictation Workflow](https://vinaykagithapu.github.io/docs/ai-tools/hex/dictation-workflow/): Hold, toggle, and double-tap modes; cancelling; terminal paste behaviour; Paste Last; History; and CLI control.
+- [Models and Languages](https://vinaykagithapu.github.io/docs/ai-tools/hex/models-and-languages/): Model catalogue with sizes, language coverage, streaming and vocabulary support, custom GGUF imports, and compute backends.
+- [CLI and Automation](https://vinaykagithapu.github.io/docs/ai-tools/hex/cli-and-automation/): Drive Hex from scripts with versioned JSON replies, transform transcripts with `hex.config.ts`, and expose meeting notes to agents over MCP.
+- [Troubleshooting](https://vinaykagithapu.github.io/docs/ai-tools/hex/troubleshooting/): Fix shortcut grabs, model downloads, Vulkan, microphones, and paste targets on Linux and other platforms.
+
+## AI Tool Comparisons
+
+- [Cursor](https://vinaykagithapu.github.io/docs/ai-tools/cursor/): AI-native code editor for in-editor AI chat, autocomplete, and multi-file edits.
+- [Claude Code](https://vinaykagithapu.github.io/docs/ai-tools/claude-code/): Anthropic's terminal-native coding agent powered by Claude models.
+
 ## Capstones
 
 Four runnable projects in one shared repository, `vinaykagithapu/capstones`, organized as `<track>/capstone/<project>/`: `mlops/capstone/support-agent`, `devops/capstone/checkout-api`, `security/capstone/toolgate`, and `ai-tools/capstone/modelmux`. Each project's first page opens with its complete system design and animated diagram.
@@ -114,6 +131,7 @@ Four runnable projects in one shared repository, `vinaykagithapu/capstones`, org
 
 ## Blog
 
+- [OpenRouter: One API for Every LLM](https://vinaykagithapu.github.io/blog/openrouter-unified-api/): Routing, fallbacks, and cost control across 400+ models — how two-layer routing works, how pricing really works (credit fees, BYOK, free tier), when to use OpenRouter over direct provider APIs or a self-hosted gateway, and the Stripe acquisition status.
 - [Agentic Workflows with OpenCode](https://vinaykagithapu.github.io/blog/opencode-agentic-workflows/): Repo-specific context, verified workflows, and security discipline for AI coding agents.
 - [Understanding the AI Ecosystem](https://vinaykagithapu.github.io/blog/ai-ecosystem-explained/): LLMs, agents, skills, tools, MCP, and agentic AI explained in plain English.
 - [CNCF: The Cloud Native Playbook](https://vinaykagithapu.github.io/blog/cncf-cloud-native-playbook/): A mental model of the CNCF landscape and production cloud-native stacks.
