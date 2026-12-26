@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ogTitle ogDesc">
   <title id="ogTitle">Tutorials — Vinay Kagithapu</title>
-  <desc id="ogDesc">A social card for the Tutorials hub: 175 production-grade pages across MLOps, DevOps, Security, and AI Tools.</desc>
+  <desc id="ogDesc">A social card for the Tutorials hub: 196 production-grade pages across MLOps, DevOps, Security, and AI Tools, plus runnable capstones.</desc>
   <defs>
     <style>
       text { font-family: "InterVar", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -37,7 +37,7 @@
   <text x="100" y="180" class="eyebrow">VINAY KAGITHAPHU · TUTORIALS</text>
   <text x="100" y="288" class="title">Tutorials</text>
   <text x="100" y="348" class="sub">Production-grade guides on MLOps, DevOps,</text>
-  <text x="100" y="382" class="sub">Security, and the AI tools that build them.</text>
+  <text x="100" y="382" class="sub">Security, AI tools, and runnable capstones.</text>
 
   <rect x="100" y="432" width="112" height="42" rx="21" fill="#101728" stroke="#334155"/>
   <text x="156" y="459" class="chip" text-anchor="middle">MLOps</text>
@@ -48,7 +48,7 @@
   <rect x="488" y="432" width="124" height="42" rx="21" fill="#101728" stroke="#334155"/>
   <text x="550" y="459" class="chip" text-anchor="middle">AI Tools</text>
 
-  <text x="1120" y="300" class="stat" text-anchor="end">175</text>
+  <text x="1120" y="300" class="stat" text-anchor="end">196</text>
   <text x="1120" y="338" class="statl" text-anchor="end">PAGES · 4 TRACKS</text>
 
   <text x="100" y="580" class="foot">vinaykagithapu.github.io</text>
