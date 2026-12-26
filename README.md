@@ -14,7 +14,7 @@ by the [`CI`](.github/workflows/ci.yml) workflow on every push to `main`/`develo
 
 | Section | Path | Notes |
 | --- | --- | --- |
-| Homepage / About / Projects | `src/pages/` | React pages (`index.js`, `about.md`, `projects.js`) |
+| Homepage / About / Projects | `src/pages/` | React pages (`index.js`, `about/index.js`, `projects.js`) |
 | Tutorials | `docs/` | MLOps, DevOps, Security, AI Tools, Capstone |
 | Capstones | [`vinaykagithapu/capstones`](https://github.com/vinaykagithapu/capstones) | One repository, one folder per track: `mlops/capstone/support-agent` (7-stage LLMOps project), `devops/capstone/checkout-api`, `security/capstone/toolgate` (policy enforcement gateway), and `ai-tools/capstone/modelmux` (OpenAI-compatible model gateway). Docs mirror it under `docs/<track>/capstone/<project>/` |
 | Blog | `blog/` | Folder-per-post (`YYYY-MM-DD-slug/index.md`), tags in `blog/tags.yml` |
@@ -51,8 +51,8 @@ npm run start
 ├── src/
 │   ├── css/         # Design system (custom.css)
 │   ├── pages/       # Standalone pages: /, /about, /projects, 404
-│   ├── components/  # Homepage feature cards
-│   └── theme/       # Swizzled theme components (Logo)
+│   ├── components/  # HomepageFeatures, RequestFlow, Progress, StructuredData, Reveal
+│   └── theme/       # Swizzled: Logo, BlogListPage, MDXComponents, NotFound, Root
 ├── static/img/      # Brand assets (logo, favicon, social card, avatars)
 ├── docusaurus.config.js
 └── sidebars.js

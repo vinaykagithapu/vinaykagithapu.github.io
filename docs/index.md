@@ -152,7 +152,7 @@ Pick the card that sounds like your job. Each one links to the first page of the
 - **[Securing AI Agents](/docs/security/securing-ai-agents/track-map/)** — Seven modules, 36 pages: the agent threat model, prompt injection, tool and action security, data protection, agent identity, guardrails, and the security program.
 - **[Securing the Pipeline](/docs/security/pipeline-security/)** — One page on the CI/CD system that holds the credentials: OIDC identity, provenance gates, log hygiene, and a tested break-glass plan.
 - **[LLMOps](/docs/mlops/llmops/track-map/)** — Eight modules on taking an LLM application from demo to production, all on `support-agent`.
-- **[DevOps](/docs/devops/)** — Nine modules, 45 pages, from the delivery loop to platform engineering on `checkout-api`.
+- **[DevOps](/docs/devops/)** — Nine modules and the `checkout-api` capstone, from the delivery loop to platform engineering.
 
 ## How each track is built
 

@@ -83,7 +83,7 @@ Four runnable projects in one shared repository, `vinaykagithapu/capstones`, org
 
 ## MLOps
 
-- [MLOps track](https://vinaykagithapu.github.io/docs/mlops/): Three parts and 56 pages — MLOps Fundamentals (8), Data Preparation (7), and LLMOps (8 modules, 41 pages) — all on the running example support-agent.
+- [MLOps track](https://vinaykagithapu.github.io/docs/mlops/): Three parts and 56 tutorial pages — MLOps Fundamentals (8), Data Preparation (7), and LLMOps (8 modules, 41 pages) — all on the running example support-agent, plus the support-agent capstone.
 - [MLOps Fundamentals](https://vinaykagithapu.github.io/docs/category/mlops-fundamentals/): Core concepts, roles, lifecycle, and architecture.
 - [Getting Started with MLOps](https://vinaykagithapu.github.io/docs/mlops/mlops-fundamentals/getting-started/): What MLOps is and why it matters.
 - [Building an ML Engineering Team](https://vinaykagithapu.github.io/docs/mlops/mlops-fundamentals/building-ml-team/): Staffing and structuring an ML team.
@@ -99,7 +99,7 @@ Four runnable projects in one shared repository, `vinaykagithapu/capstones`, org
 - [Streaming Datasets](https://vinaykagithapu.github.io/docs/mlops/data-preparation/streaming-datasets/): Working with continuously arriving data.
 - [Feature Stores](https://vinaykagithapu.github.io/docs/mlops/data-preparation/feature-stores/): Managing and serving features consistently.
 - [Data Pipeline Orchestration](https://vinaykagithapu.github.io/docs/mlops/data-preparation/data-pipeline-orchestration/): Scheduling and coordinating pipelines.
-- [The LLMOps track](https://vinaykagithapu.github.io/docs/mlops/llmops/track-map/): Eight modules, 40 pages, and one running example, support-agent — from why LLMOps exists to research on the open web.
+- [The LLMOps track](https://vinaykagithapu.github.io/docs/mlops/llmops/track-map/): Eight modules, 41 pages, and one running example, support-agent — from why LLMOps exists to research on the open web.
 
 ## DevOps
 
