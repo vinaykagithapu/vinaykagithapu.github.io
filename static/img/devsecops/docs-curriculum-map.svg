@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 568" role="img" aria-labelledby="cvTitle cvDesc">
   <title id="cvTitle">The tutorial curriculum: four tracks and how they connect</title>
-  <desc id="cvDesc">An animated map of four tutorial tracks. MLOps covers MLOps Fundamentals, Data Preparation, and LLMOps, all using support-agent. DevOps covers nine modules from Foundations to Platform Engineering, using checkout-api. Security has two strands: Securing AI Agents, seven modules and 36 pages that hardens support-agent, and Securing the Pipeline, one page on the pipeline that ships checkout-api. AI Tools, 36 pages on OpenCode, Herdr, DeepSeek Harness, Hex, Cursor, and Claude Code, is the toolchain used across every track. Animated packets travel from the MLOps and DevOps cards into the two Security strands.</desc>
+  <desc id="cvDesc">An animated map of four tutorial tracks. MLOps covers MLOps Fundamentals, Data Preparation, and LLMOps, all using support-agent. DevOps covers nine modules from Foundations to Platform Engineering, using checkout-api. Security has two strands: Securing AI Agents, seven modules and 36 pages that hardens support-agent, and Securing the Pipeline, one page on the pipeline that ships checkout-api. AI Tools, 36 pages on OpenCode, Herdr, DeepSeek Harness, Hex, Cursor, and Claude Code, is the toolchain used across every track. Animated packets travel from the MLOps and DevOps cards into the two Security strands. Each track ends in a runnable capstone: support-agent, checkout-api, toolgate, and modelmux.</desc>
   <defs>
     <style>
       text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
@@ -45,7 +45,7 @@
 
   <rect x="0" y="0" width="1000" height="568" rx="16" fill="#0b1020" stroke="#1e293b"/>
   <text x="32" y="40" class="title">One curriculum, four tracks</text>
-  <text x="32" y="62" class="sub">Each track runs on one real system. Two of them hand theirs to Security.</text>
+  <text x="32" y="62" class="sub">Each track builds on real systems. MLOps and DevOps hand theirs to Security.</text>
 
   <!-- MLOps -->
   <rect x="32" y="88" width="300" height="180" rx="12" fill="#101728" stroke="#22304a"/>

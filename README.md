@@ -6,8 +6,9 @@ Platform Engineer (LLM Systems · Kubernetes · DevSecOps).
 **Live site:** [https://vinaykagithapu.github.io](https://vinaykagithapu.github.io)
 
 Built with [Docusaurus 3.9](https://docusaurus.io/), dark-first "cloud native"
-design, Mermaid diagrams, and RSS/Atom feeds. Deployed to GitHub Pages from the
-`gh-pages` branch.
+design, Mermaid diagrams, and RSS/Atom feeds. Built and deployed to GitHub Pages
+by the [`CI`](.github/workflows/ci.yml) workflow on every push to `main`/`develop`
+(build, Lighthouse gate, and `actions/deploy-pages` via OIDC).
 
 ## What's inside
 
@@ -78,17 +79,20 @@ and opens or updates a single issue with the latest report.
 
 ## Deployment
 
-Deploy is handled by the `.opencode/skills/site-publish` skill (feature branch →
-PR → merge → `docusaurus deploy` to `gh-pages`, with post-deploy verification).
+Merging a PR to `main` triggers
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml): `npm run build`,
+`npm run audit:lighthouse`, artifact upload, and GitHub Pages deployment via
+`actions/deploy-pages` with OIDC (`pages: write`, `id-token: write`). PRs run
+the build and Lighthouse gate only; they never publish. No long-lived deploy
+secret or `gh-pages` branch is involved.
 
-Manual deploy:
+The site is published from the repository's `GitHub Actions` Pages source, so
+`.github/workflows/ci.yml` is the deployment path. See the
+`.opencode/skills/site-publish` skill for the feature-branch → PR → merge flow
+and post-deploy verification.
 
-```bash
-GIT_USER=<your-github-username> NO_UPDATE_NOTIFIER=1 npm run deploy
-```
-
-Secrets (GitHub token, deploy identity) live in `.env` — see `.env.example`.
-`.env` is gitignored; never commit real tokens.
+API tokens for PR automation live in `.env` — see `.env.example`. `.env` is
+gitignored; never commit real tokens.
 
 ## License
 
