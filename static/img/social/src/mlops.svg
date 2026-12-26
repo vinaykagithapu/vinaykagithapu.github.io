@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ogTitle ogDesc">
   <title id="ogTitle">MLOps — Vinay Kagithapu tutorials</title>
-  <desc id="ogDesc">A social card for the MLOps section: 56 pages across MLOps fundamentals, data preparation, and LLMOps.</desc>
+  <desc id="ogDesc">A social card for the MLOps section: 68 pages across MLOps fundamentals, data preparation, LLMOps, and the support-agent capstone.</desc>
   <defs>
     <style>
       text { font-family: "InterVar", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -42,7 +42,7 @@
   <rect x="520" y="432" width="92" height="42" rx="21" fill="#101728" stroke="#334155"/>
   <text x="566" y="459" class="chip" text-anchor="middle">LLMOps</text>
 
-  <text x="1120" y="300" class="stat" text-anchor="end">56</text>
+  <text x="1120" y="300" class="stat" text-anchor="end">68</text>
   <text x="1120" y="338" class="statl" text-anchor="end">PAGES</text>
 
   <text x="100" y="580" class="foot">vinaykagithapu.github.io</text>
