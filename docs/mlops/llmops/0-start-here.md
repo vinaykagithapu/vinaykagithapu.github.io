@@ -2,7 +2,7 @@
 sidebar_position: 0
 slug: track-map
 title: The LLMOps Track
-description: A map of the LLMOps track — eight modules, forty pages, and the order that makes them one system instead of eight topics.
+description: A map of the LLMOps track — eight modules, forty-one pages, and the order that makes them one system instead of eight topics.
 image: /img/social/mlops.png
 ---
 
@@ -12,7 +12,7 @@ import {TrackProgress} from '@site/src/components/Progress';
 
 This track is about one thing: taking an LLM application from a demo that works once to a system that works for everyone, at a cost the business accepts, and tells you when it breaks.
 
-Eight modules. Forty pages. One running example.
+Eight modules. Forty-one pages. One running example.
 
 <TrackProgress
   prefix="/docs/mlops/llmops"
