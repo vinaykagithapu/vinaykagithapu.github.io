@@ -33,14 +33,14 @@ const ProjectList = [
     repo: 'https://github.com/vinaykagithapu/sentiment-analysis-app',
   },
   {
-    title: 'Tutorials & Writing',
+    title: 'Tutorials & Capstones',
     description:
-      'In-depth tutorial series on MLOps, DevOps, and Security — plus a complete OpenCode guide — all written from hands-on platform experience.',
-    tech: ['MLOps', 'DevOps', 'Security', 'OpenCode'],
+      'Four-track tutorials on MLOps, DevOps, Security, and AI Tools — plus four runnable capstone projects in one repository — all written from hands-on platform experience.',
+    tech: ['MLOps', 'DevOps', 'Security', 'AI Tools'],
     features: [
-      'OpenCode Guide: what → setup → concepts → features → use cases',
-      'MLOps series: fundamentals, data prep, feature stores, orchestration',
-      'MLOps, DevOps, and Security tracks',
+      'Four tracks, 196 pages: MLOps, DevOps, Security, and AI Tools',
+      'Capstones: support-agent, checkout-api, toolgate, and modelmux',
+      'Tool guides: OpenCode, Herdr, DeepSeek Harness, Hex, Cursor, Claude Code',
       'RSS + Atom feeds — subscribe and never miss a post',
     ],
     to: '/docs/',
@@ -95,12 +95,12 @@ export default function Projects() {
             Things I&apos;ve <span className="site-gradient-text">built</span>
           </Heading>
           <p className="site-hero-lead">
-            Hands-on work across LLM infrastructure, machine learning, and
+            Hands-on work across LLM infrastructure, AI tooling, and
             cloud-native platforms — with the guides and repositories that go
             with it.
           </p>
           <div className="site-hero-chips" aria-label="Focus areas">
-            {['LLM Inference', 'Kubernetes', 'DevSecOps', 'Observability', 'Writing'].map((chip) => (
+            {['LLM Inference', 'Kubernetes', 'DevSecOps', 'Observability', 'AI Tools'].map((chip) => (
               <span key={chip} className="site-hero-chip">
                 {chip}
               </span>
