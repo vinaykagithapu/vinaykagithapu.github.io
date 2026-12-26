@@ -64,4 +64,4 @@ edits. Use when asked to update GitHub/LinkedIn profile info.
 
 - GitHub bio: `AI Infrastructure & Platform Engineer — building, securing & scaling AI/LLM platforms. Kubernetes · DevSecOps · cloud-native.`
 - LinkedIn headline: `Building, Securing & Scaling AI | Senior Engineer` (owner-maintained — treat as source of truth)
-- GitHub already has: name, company (Stealth AI Startup), location (Hyderabad), site URL, LinkedIn + blog social links.
+- GitHub already has: name, company (Omniva), location (Hyderabad), site URL, LinkedIn + blog social links.
