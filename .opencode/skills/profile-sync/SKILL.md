@@ -60,8 +60,8 @@ edits. Use when asked to update GitHub/LinkedIn profile info.
 - After edits, re-read the public page or API — form state ≠ published
   state until saved.
 
-## Current synced state (2026-10)
+## Current synced state (2026-12)
 
 - GitHub bio: `AI Infrastructure & Platform Engineer — building, securing & scaling AI/LLM platforms. Kubernetes · DevSecOps · cloud-native.`
-- LinkedIn headline: `Building, Securing & Scaling AI | Senior Engineer` (owner-maintained — treat as source of truth)
+- LinkedIn headline: `Senior Engineer, AI Infrastructure & Platform @ Omniva | LLM Inference: vLLM, SGLang, TensorRT-LLM | Kubernetes | GPU | AWS | DevSecOps` (owner-maintained — treat as source of truth)
 - GitHub already has: name, company (Omniva), location (Hyderabad), site URL, LinkedIn + blog social links.
