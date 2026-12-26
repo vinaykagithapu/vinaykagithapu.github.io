@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ogTitle ogDesc">
+  <title id="ogTitle">Vinay Kagithapu — AI Infrastructure &amp; Platform Engineer</title>
+  <desc id="ogDesc">Default social card for Vinay Kagithapu: AI Infrastructure and Platform Engineer working on LLM systems, Kubernetes, and DevSecOps with vLLM, Terraform, Prometheus, Grafana, and GitOps.</desc>
+  <defs>
+    <style>
+      text { font-family: "InterVar", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2.4px; fill: #64748b; }
+      .title { font-size: 68px; font-weight: 780; fill: #f8fafc; letter-spacing: -1.5px; }
+      .sub { font-size: 23px; fill: #cbd5e1; }
+      .sub2 { font-size: 21px; fill: #94a3b8; }
+      .chip { font-size: 15px; fill: #cbd5e1; }
+      .foot { font-size: 15px; fill: #475569; }
+    </style>
+    <linearGradient id="siteGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0b1020"/>
+  <circle cx="1080" cy="140" r="340" fill="url(#glowA)"/>
+  <circle cx="1000" cy="580" r="260" fill="url(#glowB)"/>
+  <line x1="0" y1="96" x2="1200" y2="96" stroke="#1e293b" stroke-opacity="0.5"/>
+  <line x1="0" y1="534" x2="1200" y2="534" stroke="#1e293b" stroke-opacity="0.5"/>
+
+  <rect x="72" y="140" width="5" height="396" rx="2.5" fill="url(#siteGrad)"/>
+
+  <text x="100" y="180" class="eyebrow">VINAY KAGITHAPHU · PORTFOLIO</text>
+
+  <g transform="translate(100 212) scale(1.36)">
+    <rect width="100" height="100" rx="22" ry="22" fill="url(#siteGrad)"/>
+    <g fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 33 L34 67 L44 33"/>
+      <path d="M57 33 V67"/>
+      <path d="M74 34 L59.5 50"/>
+      <path d="M59.5 50 L74 66"/>
+    </g>
+  </g>
+
+  <text x="270" y="295" class="title">Vinay <tspan fill="url(#siteGrad)">Kagithapu</tspan></text>
+  <text x="270" y="344" class="sub">AI Infrastructure &amp; Platform Engineer</text>
+  <text x="270" y="378" class="sub2">LLM Systems · Kubernetes · DevSecOps</text>
+
+  <rect x="100" y="438" width="132" height="42" rx="21" fill="#101728" stroke="#334155"/>
+  <text x="166" y="465" class="chip" text-anchor="middle">Kubernetes</text>
+  <rect x="244" y="438" width="88" height="42" rx="21" fill="#101728" stroke="#334155"/>
+  <text x="288" y="465" class="chip" text-anchor="middle">vLLM</text>
+  <rect x="344" y="438" width="130" height="42" rx="21" fill="#101728" stroke="#334155"/>
+  <text x="409" y="465" class="chip" text-anchor="middle">Terraform</text>
+  <rect x="486" y="438" width="144" height="42" rx="21" fill="#101728" stroke="#334155"/>
+  <text x="558" y="465" class="chip" text-anchor="middle">Prometheus</text>
+  <rect x="642" y="438" width="112" height="42" rx="21" fill="#101728" stroke="#334155"/>
+  <text x="698" y="465" class="chip" text-anchor="middle">Grafana</text>
+  <rect x="766" y="438" width="106" height="42" rx="21" fill="#101728" stroke="#334155"/>
+  <text x="819" y="465" class="chip" text-anchor="middle">GitOps</text>
+
+  <text x="100" y="580" class="foot">vinaykagithapu.github.io</text>
+</svg>
