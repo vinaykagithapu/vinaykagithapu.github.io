@@ -49,7 +49,7 @@ const EXPERTISE = [
 const TIMELINE = [
   {
     role: 'Senior Engineer',
-    company: 'Stealth AI startup',
+    company: 'Omniva',
     period: 'Present',
     points: [
       'LLM infrastructure — production inference on Kubernetes with vLLM, TensorRT-LLM, and SGLang',
