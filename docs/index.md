@@ -16,7 +16,7 @@ import {TrackProgress} from '@site/src/components/Progress';
 
 <h1 className="site-hero-title">Learn by building <span className="site-gradient-text">the real system</span></h1>
 
-<p className="site-hero-lead">Four connected sections — <strong>MLOps</strong>, <strong>DevOps</strong>, <strong>Security</strong>, and <strong>AI Tools</strong> — written from production practice. Every track runs on one real system, starts from the failure it prevents, draws the model, and ends with something you can run — then the capstones give you the code.</p>
+<p className="site-hero-lead">Four connected sections — <strong>MLOps</strong>, <strong>DevOps</strong>, <strong>Security</strong>, and <strong>AI Tools</strong> — written from production practice. Every track builds on real systems, starts from the failure it prevents, draws the model, and ends with something you can run — then the capstones give you the code.</p>
 
 <div className="site-hero-chips" aria-label="Sections and page counts">
   <span className="site-hero-chip">MLOps · 68 pages</span>
@@ -45,7 +45,7 @@ import {TrackProgress} from '@site/src/components/Progress';
   />
 </figure>
 
-Four sections, each anchored to one running example. **MLOps** follows `support-agent` from fundamentals and data preparation through the eight-module LLMOps track. **DevOps** follows `checkout-api` from the first commit to a platform team. **Security** picks both up: it hardens `support-agent` across seven modules and protects the pipeline that ships `checkout-api`. **AI Tools** is the toolchain underneath all of them.
+Four sections, each grounded in real systems. **MLOps** follows `support-agent` from fundamentals and data preparation through the eight-module LLMOps track. **DevOps** follows `checkout-api` from the first commit to a platform team. **Security** picks both up: it hardens `support-agent` across seven modules, protects the pipeline that ships `checkout-api`, and ships `toolgate` as its capstone. **AI Tools** is the toolchain underneath all of them, with `modelmux` as its capstone.
 
 Read a section on its own or follow the arrows. The patterns transfer to any stack — the examples just keep the explanations concrete.
 
@@ -156,7 +156,7 @@ Pick the card that sounds like your job. Each one links to the first page of the
 
 ## How each track is built
 
-- **One running example per track.** `checkout-api` for DevOps, `support-agent` for LLMOps and Security. No disconnected toy snippets.
+- **Grounded in real systems.** `support-agent` for MLOps/LLMOps and the Security agent track, `checkout-api` for DevOps and pipeline security, with every track ending in a runnable capstone: `support-agent` (MLOps), `checkout-api` (DevOps), `toolgate` (Security), and `modelmux` (AI Tools). No disconnected toy snippets.
 - **The same rhythm in every module.** The failure it prevents, the model that explains it, a hand-drawn figure, the controls or commands, the mistakes people make, a lab, and a checklist.
 - **Paced to be read straight through.** Each page ends with the next one, and every track map lists the full order on a single screen.
 - **Visuals that explain, not decorate.** Diagrams are hand-authored SVGs on a dark ground; motion is used only where it shows flow, and it stops under `prefers-reduced-motion`.
