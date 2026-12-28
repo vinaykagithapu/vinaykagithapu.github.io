@@ -234,3 +234,67 @@
     justify-content: flex-start;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Entrance choreography                                               */
+/* ------------------------------------------------------------------ */
+/* The profile image is the LCP element, so it is deliberately left
+   static; the text column rises in behind it. */
+.textSection > * {
+  animation: heroRise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.textSection > *:nth-child(1) {
+  animation-delay: 0.02s;
+}
+
+.textSection > *:nth-child(2) {
+  animation-delay: 0.07s;
+}
+
+.textSection > *:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.textSection > *:nth-child(4) {
+  animation-delay: 0.17s;
+}
+
+.textSection > *:nth-child(5) {
+  animation-delay: 0.22s;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textSection > * {
+    animation: none;
+  }
+
+  .statusDot {
+    animation: none;
+  }
+
+  .profileImage {
+    transition: none;
+  }
+
+  .profileImage:hover {
+    transform: none;
+  }
+
+  .techChip {
+    transition: none;
+  }
+}
+

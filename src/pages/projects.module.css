@@ -96,3 +96,14 @@
 .featureList li::marker {
   color: var(--ifm-color-primary);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .repoLink {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
