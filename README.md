@@ -5,7 +5,7 @@ Platform Engineer (LLM Systems · Kubernetes · DevSecOps).
 
 **Live site:** [https://vinaykagithapu.github.io](https://vinaykagithapu.github.io)
 
-Built with [Docusaurus 3.9](https://docusaurus.io/), dark-first "cloud native"
+Built with [Docusaurus 3.10](https://docusaurus.io/), dark-first "cloud native"
 design, Mermaid diagrams, and RSS/Atom feeds. Built and deployed to GitHub Pages
 by the [`CI`](.github/workflows/ci.yml) workflow on every push to `main`/`develop`
 (build, Lighthouse gate, and `actions/deploy-pages` via OIDC).

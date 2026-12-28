@@ -1,11 +1,11 @@
 ---
 name: Docusaurus Local Dev
-description: Build, run, and preview this Docusaurus 3.9.2 portfolio site locally (npm install, build, serve/start, open browser)
+description: Build, run, and preview this Docusaurus 3.10.2 portfolio site locally (npm install, build, serve/start, open browser)
 ---
 
 # Docusaurus Local Dev
 
-Local development workflow for this Docusaurus 3.9.2 portfolio site
+Local development workflow for this Docusaurus 3.10.2 portfolio site
 (vinaykagithapu.github.io). Use this when asked to run, build, preview, or
 open the site locally.
 
