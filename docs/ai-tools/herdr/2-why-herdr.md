@@ -8,6 +8,8 @@ title: Why Herdr?
 
 Plenty of tools give you panes. Herdr exists because **agent sessions behave differently** from ordinary shell commands, and the tooling had not caught up. Here are the problems it actually solves.
 
+![Animated three-panel comparison: a plain terminal ties the agent to the window, a Herdr background server keeps working while laptop, SSH, and phone clients come and go, and agent state rolls up from pane to tab to workspace with blocked at the top](/img/herdr/herdr-why.svg)
+
 ## 1. Agent work must survive the terminal
 
 An agent turn is long: it reads files, runs builds, waits on test suites, and may pause for approval. A plain terminal ties that process to a window. Close the window — or lose Wi-Fi on an SSH session — and the work dies mid-edit.

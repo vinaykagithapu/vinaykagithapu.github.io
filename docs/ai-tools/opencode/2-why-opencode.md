@@ -8,6 +8,8 @@ title: Why OpenCode?
 
 AI can already write code. So why does another tool exist? Because most AI coding experiences force a trade-off: **convenience** (closed, cloud-bound, one model) or **control** (self-hosted, painful to set up). OpenCode refuses the trade-off.
 
+![Animated comparison: a chatbot lane runs question to answer and stops, while the OpenCode agent lane runs your task through reading the repo, editing as a diff, running checks, your review, and a pull request, with an undo and redo loop](/img/opencode/answers-vs-work.svg)
+
 ## Five reasons people switch
 
 ### 1. It's open source
