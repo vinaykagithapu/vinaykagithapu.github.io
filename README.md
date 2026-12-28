@@ -20,6 +20,7 @@ by the [`CI`](.github/workflows/ci.yml) workflow on every push to `main`/`develo
 | Blog | `blog/` | Folder-per-post (`YYYY-MM-DD-slug/index.md`), tags in `blog/tags.yml` |
 | Design system | `src/css/custom.css` | Colors, typography, components — edit here |
 | Navbar brand override | `src/theme/Logo/` | Swizzled: a11y label + homepage active indicator |
+| Doc page wrappers | `src/theme/DocItem/` | Swizzled: progress toggle in the footer + JSON-LD metadata |
 | Static assets | `static/img/` | logo, favicon, social card, author avatar |
 
 ## Quick start
@@ -52,7 +53,7 @@ npm run start
 │   ├── css/         # Design system (custom.css)
 │   ├── pages/       # Standalone pages: /, /about, /projects, 404
 │   ├── components/  # HomepageFeatures, RequestFlow, Progress, StructuredData, Reveal
-│   └── theme/       # Swizzled: Logo, BlogListPage, MDXComponents, NotFound, Root
+│   └── theme/       # Swizzled: BlogListPage, DocItem, Logo, MDXComponents, NotFound, Root
 ├── static/img/      # Brand assets (logo, favicon, social card, avatars)
 ├── docusaurus.config.js
 └── sidebars.js
