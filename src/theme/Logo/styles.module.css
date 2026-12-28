@@ -12,3 +12,9 @@
 .brandLinkActive {
   background-size: 100% 2px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .brandLink {
+    transition: none;
+  }
+}

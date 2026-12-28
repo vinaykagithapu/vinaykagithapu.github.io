@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import Heading from '@theme/Heading';
+import Reveal from '@site/src/components/Reveal';
 import styles from './styles.module.css';
 
 const Icons = {
@@ -58,10 +59,10 @@ const FeatureList = [
   },
 ];
 
-function Feature({icon, title, description}) {
+function Feature({icon, title, description, delay}) {
   return (
     <div className="col col--4">
-      <div className={styles.featureCard}>
+      <Reveal className={styles.featureCard} delay={delay}>
         <div className={styles.iconTile} aria-hidden="true">
           {icon}
         </div>
@@ -69,7 +70,7 @@ function Feature({icon, title, description}) {
           {title}
         </Heading>
         <p className={styles.featureText}>{description}</p>
-      </div>
+      </Reveal>
     </div>
   );
 }
@@ -80,7 +81,7 @@ export default function HomepageFeatures() {
       <div className="container">
         <div className="row">
           {FeatureList.map((props, idx) => (
-            <Feature key={idx} {...props} />
+            <Feature key={idx} {...props} delay={idx * 90} />
           ))}
         </div>
       </div>
