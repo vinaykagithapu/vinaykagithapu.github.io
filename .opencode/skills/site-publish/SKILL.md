@@ -83,7 +83,7 @@ A new hashed `styles.*.css` filename = the fresh build is live. A successful
 - Remote: `origin` = github.com/vinaykagithapu/vinaykagithapu.github.io (HTTPS, credentialed push works)
 - Default branch `main`; deploy runs on `main`/`develop` via GitHub Actions Pages (OIDC)
 - **`.env.example`** at repo root samples env vars used here (GITHUB_TOKEN*,
-  NO_UPDATE_NOTIFIER, optional legacy manual-deploy GIT_USER*) — copy to `.env`
-  (gitignored) and fill in. Never commit real values; keys only in commits/docs.
+  NO_UPDATE_NOTIFIER) — copy to `.env` (gitignored) and fill in. Never commit
+  real values; keys only in commits/docs. Deployment needs no env vars.
 - Git identity is configured **repo-locally** (Vinay Kagithapu) — global config absent
 - Open PRs: `https://github.com/<owner>/<repo>/compare/<branch>...main`
