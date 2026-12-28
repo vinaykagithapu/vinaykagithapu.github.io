@@ -17,7 +17,16 @@ This section builds that system in three parts, all on one running example.
 
 <TrackProgress track="mlops" label="MLOps progress" />
 
-![Animated map of the MLOps section: MLOps Fundamentals (8 pages) feeds Data Preparation (7 pages), which feeds LLMOps (41 pages, 8 modules). All three use the running example support-agent, shared with Securing AI Agents.](/img/mlops/mlops-overview.svg)
+<figure className="doc-map">
+  <img
+    src="/img/mlops/mlops-overview.svg"
+    width="1000"
+    height="520"
+    loading="eager"
+    decoding="async"
+    alt="Animated map of the MLOps section: MLOps Fundamentals (8 pages) feeds Data Preparation (7 pages), which feeds LLMOps (41 pages, 8 modules). All three use the running example support-agent, shared with Securing AI Agents."
+  />
+</figure>
 
 ## The running example
 

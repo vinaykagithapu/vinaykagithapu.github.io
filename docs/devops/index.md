@@ -17,7 +17,16 @@ This track builds those decisions up in order, using one running example from fi
 
 <TrackProgress track="devops" label="DevOps progress" />
 
-![Animated loop: plan, code, build, test, release, deploy, operate, and monitor around one value stream, with feedback returning to plan](/img/devops/devops-loop.svg)
+<figure className="doc-map">
+  <img
+    src="/img/devops/devops-loop.svg"
+    width="1000"
+    height="540"
+    loading="eager"
+    decoding="async"
+    alt="Animated loop: plan, code, build, test, release, deploy, operate, and monitor around one value stream, with feedback returning to plan."
+  />
+</figure>
 
 ## The running example
 

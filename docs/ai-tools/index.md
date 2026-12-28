@@ -14,6 +14,17 @@ AI coding tools have moved from autocomplete to **autonomous agents** that can r
 
 <TrackProgress track="ai-tools" label="AI Tools progress" />
 
+<figure className="doc-map">
+  <img
+    src="/img/ai-tools/ai-tools-overview.svg"
+    width="1000"
+    height="540"
+    loading="eager"
+    decoding="async"
+    alt="Animated layer map of the AI Tools section: Hex for local dictation, Herdr for agent workspaces, OpenCode, DeepSeek Harness, Claude Code, and Cursor as runtimes, modelmux as the model-access capstone, and the models underneath."
+  />
+</figure>
+
 ## At a glance
 
 | Tool | Type | Best for | Open source | Models |

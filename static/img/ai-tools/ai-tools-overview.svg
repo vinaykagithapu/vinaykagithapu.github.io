@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" role="img" aria-labelledby="toolsMapTitle toolsMapDesc">
+  <title id="toolsMapTitle">One toolchain, six tools: input, workspace, agent runtimes, model access, models</title>
+  <desc id="toolsMapDesc">An animated layer map. Hex is the input layer: local dictation, speech to text on your machine, then pasted into any field. Herdr is the workspace: sessions, panes, and worktrees for several agents at once, local or over SSH, and it runs any agent. The agent runtimes layer holds OpenCode, DeepSeek Harness, Claude Code, and Cursor. Below them, the capstone modelmux is the model access layer: alias routing, ordered provider fallbacks, a per-provider circuit breaker, integer-cent daily budgets, a response cache, and prompt-hash-only traces. The bottom layer is models: Anthropic, OpenAI, DeepSeek, Google, any compatible gateway, or a local runtime. A legend marks OpenCode, DeepSeek Harness, Herdr, and Hex as open source, and Claude Code and Cursor as proprietary.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .tag { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; fill: #38bdf8; }
+      .tag-wide { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; fill: #38bdf8; }
+      .band-title { font-size: 14px; font-weight: 700; fill: #f1f5f9; }
+      .body { font-size: 12.5px; fill: #cbd5e1; }
+      .small { font-size: 10.5px; fill: #64748b; }
+      .chip-title { font-size: 12.5px; font-weight: 700; fill: #f1f5f9; }
+      .chip-sub { font-size: 10.5px; fill: #94a3b8; }
+      .legend { font-size: 10.5px; fill: #94a3b8; }
+      .flow { stroke: #22d3ee; stroke-width: 1.8; stroke-dasharray: 5 7; animation: toolsFlow 1.5s linear infinite; }
+      .pulse { animation: toolsPulse 2.8s ease-in-out infinite; }
+      @keyframes toolsFlow { to { stroke-dashoffset: -24; } }
+      @keyframes toolsPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <linearGradient id="toolsGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <marker id="toolsArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="540" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">One toolchain, six tools</text>
+  <text x="32" y="62" class="sub">Each tool owns one layer of the workflow — and the capstone is the gateway between the agents and the models.</text>
+
+  <!-- input -->
+  <rect x="32" y="90" width="936" height="56" rx="10" fill="#0d1424" stroke="#22304a"/>
+  <text x="52" y="112" class="tag">INPUT</text>
+  <text x="52" y="130" class="band-title">Hex</text>
+  <text x="176" y="115" class="body">Local dictation: speech to text on your machine, then pasted into any field.</text>
+  <text x="176" y="133" class="small">no upload · local speech models · History and Output steps</text>
+  <circle cx="846" cy="118" r="4" fill="#22c55e"/>
+  <text x="858" y="122" class="legend">open source</text>
+
+  <line x1="500" y1="146" x2="500" y2="160" class="flow" marker-end="url(#toolsArrow)"/>
+
+  <!-- workspace -->
+  <rect x="32" y="164" width="936" height="56" rx="10" fill="#0d1424" stroke="#22304a"/>
+  <text x="52" y="186" class="tag-wide">WORKSPACE</text>
+  <text x="52" y="204" class="band-title">Herdr</text>
+  <text x="176" y="189" class="body">Sessions, panes, and worktrees for several agents at once — local or over SSH.</text>
+  <text x="176" y="207" class="small">runs any agent · shows who is working · durable sessions</text>
+  <circle cx="846" cy="192" r="4" fill="#22c55e"/>
+  <text x="858" y="196" class="legend">open source</text>
+
+  <line x1="500" y1="220" x2="500" y2="234" class="flow" marker-end="url(#toolsArrow)"/>
+
+  <!-- agent runtimes -->
+  <rect x="32" y="238" width="936" height="86" rx="10" fill="#0d1424" stroke="#22304a"/>
+  <text x="52" y="264" class="tag-wide">AGENT</text>
+  <text x="52" y="278" class="tag-wide">RUNTIMES</text>
+
+  <g>
+    <rect x="176" y="252" width="188" height="58" rx="9" fill="#101728" stroke="#22d3ee"/>
+    <text x="190" y="274" class="chip-title">OpenCode</text>
+    <text x="190" y="292" class="chip-sub">terminal · any model</text>
+    <circle cx="348" cy="266" r="3.5" fill="#22c55e"/>
+  </g>
+  <g>
+    <rect x="372" y="252" width="188" height="58" rx="9" fill="#101728" stroke="#818cf8"/>
+    <text x="386" y="274" class="chip-title">DeepSeek Harness</text>
+    <text x="386" y="292" class="chip-sub">runtime · any model</text>
+    <circle cx="544" cy="266" r="3.5" fill="#22c55e"/>
+  </g>
+  <g>
+    <rect x="568" y="252" width="188" height="58" rx="9" fill="#101728" stroke="#22304a"/>
+    <text x="582" y="274" class="chip-title">Claude Code</text>
+    <text x="582" y="292" class="chip-sub">terminal · Claude</text>
+    <circle cx="740" cy="266" r="3.5" fill="#f59e0b"/>
+  </g>
+  <g>
+    <rect x="764" y="252" width="188" height="58" rx="9" fill="#101728" stroke="#22304a"/>
+    <text x="778" y="274" class="chip-title">Cursor</text>
+    <text x="778" y="292" class="chip-sub">editor · in-editor AI</text>
+    <circle cx="936" cy="266" r="3.5" fill="#f59e0b"/>
+  </g>
+
+  <line x1="500" y1="324" x2="500" y2="344" class="flow" marker-end="url(#toolsArrow)"/>
+
+  <!-- model access -->
+  <rect x="32" y="348" width="936" height="64" rx="10" fill="#0f1729" stroke="#22d3ee"/>
+  <text x="52" y="372" class="tag">MODEL ACCESS</text>
+  <text x="52" y="390" class="band-title">modelmux</text>
+  <text x="176" y="374" class="body">Alias routing, ordered provider fallbacks, a per-provider circuit breaker.</text>
+  <text x="176" y="392" class="small">integer-cent daily budgets · response cache · prompt-hash-only traces</text>
+  <rect x="836" y="366" width="112" height="24" rx="12" fill="none" stroke="url(#toolsGrad)"/>
+  <text x="892" y="382" class="legend" text-anchor="middle">capstone</text>
+
+  <line x1="500" y1="412" x2="500" y2="432" class="flow" marker-end="url(#toolsArrow)"/>
+
+  <!-- models -->
+  <rect x="32" y="436" width="936" height="52" rx="10" fill="#0d1424" stroke="#22304a"/>
+  <text x="52" y="467" class="tag">MODELS</text>
+  <text x="176" y="467" class="body">Anthropic · OpenAI · DeepSeek · Google · any compatible gateway, or a local runtime</text>
+
+  <circle cx="38" cy="512" r="4" fill="#22c55e"/>
+  <text x="50" y="516" class="legend">open source</text>
+  <circle cx="168" cy="512" r="4" fill="#f59e0b"/>
+  <text x="180" y="516" class="legend">proprietary</text>
+  <text x="952" y="516" class="legend" text-anchor="end">Pick the layer you are missing, not the loudest tool.</text>
+</svg>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" role="img" aria-labelledby="secMapTitle secMapDesc">
+  <title id="secMapTitle">Security is two strands: securing AI agents, and securing the pipeline that gives them authority</title>
+  <desc id="secMapDesc">An animated map. A narrow panel on the left, Securing the Pipeline, one page: OIDC identity, provenance gates, log hygiene, and tested break-glass. An arrow labelled authority in runs from that panel into a wider panel on the right, Securing AI Agents, seven modules and 36 pages: the agent threat model, prompt injection, tool and action security, data protection, agent identity, guardrails and human oversight, and the security program. A return arrow labelled incident out marks that an agent incident is also a pipeline question. A footer strip names the toolgate capstone, where both strands meet.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .panel { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; fill: #7dd3fc; }
+      .count { font-size: 11px; fill: #64748b; text-anchor: end; }
+      .name { font-size: 13px; fill: #e2e8f0; }
+      .num { font-size: 10.5px; font-weight: 700; fill: #38bdf8; }
+      .small { font-size: 10.5px; fill: #64748b; }
+      .hint { font-size: 10.5px; fill: #38bdf8; }
+      .hint-back { font-size: 10.5px; fill: #a5b4fc; }
+      .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; fill: #22d3ee; }
+      .cap-text { font-size: 12.5px; fill: #cbd5e1; }
+      .flow { stroke-width: 2; stroke-dasharray: 6 8; animation: secFlow 1.4s linear infinite; }
+      .flow-fwd { stroke: #22d3ee; }
+      .flow-back { stroke: #818cf8; animation-direction: reverse; }
+      .pulse { animation: secPulse 2.8s ease-in-out infinite; }
+      @keyframes secFlow { to { stroke-dashoffset: -28; } }
+      @keyframes secPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <linearGradient id="secGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <marker id="secArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="secArrowBack" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="540" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">Two strands, one system</text>
+  <text x="32" y="62" class="sub">Seven modules secure what the agent may do. The pipeline decides what it can reach — and who can change that.</text>
+
+  <!-- pipeline panel -->
+  <rect x="32" y="92" width="288" height="356" rx="12" fill="#0d1424" stroke="#22304a"/>
+  <text x="52" y="120" class="panel">SECURING THE PIPELINE</text>
+  <text x="300" y="120" class="count">1 page</text>
+
+  <g>
+    <rect x="52" y="136" width="248" height="42" rx="8" fill="#101728" stroke="#22304a"/>
+    <text x="68" y="162" class="name">OIDC identity</text>
+  </g>
+  <g>
+    <rect x="52" y="188" width="248" height="42" rx="8" fill="#101728" stroke="#22304a"/>
+    <text x="68" y="214" class="name">provenance gates</text>
+  </g>
+  <g>
+    <rect x="52" y="240" width="248" height="42" rx="8" fill="#101728" stroke="#22304a"/>
+    <text x="68" y="266" class="name">log hygiene</text>
+  </g>
+  <g>
+    <rect x="52" y="292" width="248" height="42" rx="8" fill="#101728" stroke="#818cf8"/>
+    <text x="68" y="318" class="name">tested break-glass</text>
+  </g>
+
+  <text x="52" y="356" class="small">The mechanics live in the DevOps track.</text>
+  <text x="52" y="372" class="small">This page is the trust boundary</text>
+  <text x="52" y="388" class="small">those mechanics sit inside.</text>
+  <text x="52" y="416" class="hint">builds · provisions identity · injects config →</text>
+
+  <!-- authority flows in, incidents flow back -->
+  <line x1="320" y1="200" x2="360" y2="200" class="flow flow-fwd" marker-end="url(#secArrow)"/>
+  <line x1="368" y1="310" x2="328" y2="310" class="flow flow-back" marker-end="url(#secArrowBack)"/>
+  <!-- agent track panel -->
+  <rect x="368" y="92" width="600" height="356" rx="12" fill="#0d1424" stroke="#22304a"/>
+  <text x="388" y="120" class="panel">SECURING AI AGENTS</text>
+  <text x="948" y="120" class="count">7 modules · 36 pages</text>
+
+  <g>
+    <rect x="388" y="136" width="560" height="30" rx="8" fill="#101728" stroke="#22304a"/>
+    <text x="404" y="155" class="num">01</text>
+    <text x="432" y="155" class="name">The Agent Threat Model</text>
+  </g>
+  <g>
+    <rect x="388" y="174" width="560" height="30" rx="8" fill="#101728" stroke="#22304a"/>
+    <text x="404" y="193" class="num">02</text>
+    <text x="432" y="193" class="name">Prompt Injection &amp; Instruction Hierarchy</text>
+  </g>
+  <g>
+    <rect x="388" y="212" width="560" height="30" rx="8" fill="#101728" stroke="#22d3ee"/>
+    <text x="404" y="231" class="num">03</text>
+    <text x="432" y="231" class="name">Tool and Action Security</text>
+  </g>
+  <g>
+    <rect x="388" y="250" width="560" height="30" rx="8" fill="#101728" stroke="#22304a"/>
+    <text x="404" y="269" class="num">04</text>
+    <text x="432" y="269" class="name">Data Protection &amp; Exfiltration</text>
+  </g>
+  <g>
+    <rect x="388" y="288" width="560" height="30" rx="8" fill="#101728" stroke="#22304a"/>
+    <text x="404" y="307" class="num">05</text>
+    <text x="432" y="307" class="name">Agent Identity and Credentials</text>
+  </g>
+  <g>
+    <rect x="388" y="326" width="560" height="30" rx="8" fill="#101728" stroke="#22304a"/>
+    <text x="404" y="345" class="num">06</text>
+    <text x="432" y="345" class="name">Guardrails and Human Oversight</text>
+  </g>
+  <g>
+    <rect x="388" y="364" width="560" height="30" rx="8" fill="#101728" stroke="#22304a"/>
+    <text x="404" y="383" class="num">07</text>
+    <text x="432" y="383" class="name">Running an Agent Security Program</text>
+  </g>
+
+  <text x="388" y="418" class="small">Every module is five pages: the failure, the figure, the controls, the lab, the checklist.</text>
+  <text x="388" y="436" class="hint-back">← an agent incident is also a pipeline question</text>
+
+  <!-- capstone strip -->
+  <rect x="32" y="468" width="936" height="40" rx="10" fill="#0f1729" stroke="#1e293b"/>
+  <circle cx="54" cy="488" r="4.5" fill="url(#secGrad)" class="pulse"/>
+  <text x="70" y="492" class="cap">CAPSTONE</text>
+  <text x="146" y="492" class="cap-text">toolgate — default-deny tool calls, a refund cap in code, human approval above it, a hash-chained audit</text>
+</svg>

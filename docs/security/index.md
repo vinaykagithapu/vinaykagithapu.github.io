@@ -17,6 +17,17 @@ That distinction drives everything here. An agent's blast radius is decided by w
 
 <TrackProgress track="security" label="Security progress" />
 
+<figure className="doc-map">
+  <img
+    src="/img/devsecops/security-overview.svg"
+    width="1000"
+    height="540"
+    loading="eager"
+    decoding="async"
+    alt="Animated map of the Security section: the delivery pipeline on the left supplies identity, provenance, and credentials to the seven-module agent track on the right, both meet in the toolgate capstone, and a return arrow marks that an agent incident is also a pipeline question."
+  />
+</figure>
+
 ## Two strands
 
 | Strand | Length | The question it answers |
