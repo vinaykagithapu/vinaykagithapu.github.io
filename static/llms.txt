@@ -20,6 +20,7 @@ This site is organized into three main areas:
 
 A six-part guide to OpenCode, the open-source AI coding agent, from zero to power user.
 
+- [OpenCode overview](https://vinaykagithapu.github.io/docs/ai-tools/opencode/): What OpenCode is, the agent-vs-chatbot-vs-autocomplete distinction, and where it fits in a workflow.
 - [What is OpenCode?](https://vinaykagithapu.github.io/docs/ai-tools/opencode/what-is-opencode/): Definitions, how it compares to chatbots and autocomplete, and who it's for.
 - [Why OpenCode?](https://vinaykagithapu.github.io/docs/ai-tools/opencode/why-opencode/): The problems it solves and how it compares to alternatives.
 - [Getting Started (Setup & Updates)](https://vinaykagithapu.github.io/docs/ai-tools/opencode/getting-started/): Installation, configuration, and keeping it up to date.
