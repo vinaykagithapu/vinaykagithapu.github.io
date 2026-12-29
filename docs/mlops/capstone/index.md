@@ -28,6 +28,13 @@ Dockerfile, smoke test, and CI job.
   <span className="track-more">Open the project →</span>
 </a>
 
+<a className="track-card" href="/docs/mlops/capstone/loop-budget/">
+  <span className="track-kicker">LLMOps · 4 stages</span>
+  <span className="track-title">loop-budget</span>
+  <span className="track-text">NVIDIA's Dory2.0 4B is a looped model: one shared 24-layer block runs 1–4 times per token, so a single checkpoint has four compute budgets. This capstone runs it on a two-core laptop CPU and measures accuracy, throughput and cost per solved task at each loop count, where the ladder turns out not to be monotone and the published cost curve inverts. It then routes requests between two warm tiers and gates CI on a pinned budget.</span>
+  <span className="track-more">Open the project →</span>
+</a>
+
 </div>
 
 ## The one-repository layout
@@ -35,7 +42,8 @@ Dockerfile, smoke test, and CI job.
 ```text
 capstones/
 ├── mlops/capstone/
-│   └── support-agent/      ← this track: 7 stages
+│   ├── support-agent/      ← this track: 7 stages
+│   └── loop-budget/        # compute budget for a looped model
 ├── devops/capstone/
 │   └── checkout-api/
 ├── security/capstone/

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="lbLadderTitle lbLadderDesc">
+  <title id="lbLadderTitle">loop-budget — elastic depth from one checkpoint</title>
+  <desc id="lbLadderDesc">Animated diagram of Dory2.0 4B. A 14-layer input block runs once. A shared 24-layer recurrent block runs k times, where k is chosen per request from 1 to 4. A 14-layer output block runs once. Effective depth is 28 plus 24k, so 52 layer visits at one loop and 124 at four, using exactly the same weights. Each loop adds back the input block output and receives a loop conditioning vector built from progress tau equals i over k and budget kappa equals k over four. An adaptive-delta update moves the loop state only partway toward the block revision, by a learned per-token step size. A ladder panel on the right shows the four budgets as bars of increasing length, and a callout lists what looping does not change: parameter count, weight memory, and model file size.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12px; fill: #94a3b8; }
+      .blk-h { font-size: 11px; font-weight: 700; fill: #f8fafc; }
+      .blk-s { font-size: 8.8px; fill: #94a3b8; }
+      .num { font-size: 15px; font-weight: 700; fill: #22d3ee; }
+      .mono-s { font-size: 8.6px; fill: #cbd5e1; }
+      .eyebrow { font-size: 8.6px; font-weight: 700; letter-spacing: 1.1px; fill: #22d3ee; }
+      .tag { font-size: 8.4px; fill: #0b1020; font-weight: 700; }
+      .rowk { font-size: 9.4px; font-weight: 700; fill: #e5e7eb; }
+      .flow { stroke-dasharray: 5 6; animation: lbFlow 1.4s linear infinite; }
+      .loop { animation: lbLoop 4.8s ease-in-out infinite; }
+      .l1 { animation-delay: 0s; } .l2 { animation-delay: 1.2s; }
+      .l3 { animation-delay: 2.4s; } .l4 { animation-delay: 3.6s; }
+      .stepper { animation: lbStep 4.8s steps(1, end) infinite; }
+      .bar1 { animation: lbBar 4.8s ease-in-out infinite; }
+      .bar2 { animation: lbBar 4.8s ease-in-out infinite; animation-delay: 1.2s; }
+      .bar3 { animation: lbBar 4.8s ease-in-out infinite; animation-delay: 2.4s; }
+      .bar4 { animation: lbBar 4.8s ease-in-out infinite; animation-delay: 3.6s; }
+      @keyframes lbFlow { to { stroke-dashoffset: -22; } }
+      @keyframes lbLoop { 0%, 62%, 100% { opacity: .18; } 14%, 46% { opacity: 1; } }
+      @keyframes lbBar { 0%, 20% { opacity: .35; } 6%, 16% { opacity: 1; } }
+      @keyframes lbStep { 0% { opacity: 1; } 25% { opacity: .25; } 100% { opacity: .25; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="lbArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="lbArrowS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <linearGradient id="lbRec" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e7490" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#164e63" stop-opacity=".35"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="470" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="38" class="title">loop-budget — elastic depth from one checkpoint</text>
+  <text x="32" y="58" class="sub">A 24-layer recurrent block runs k times. Depth is a request parameter; parameters are not.</text>
+
+  <!-- ============ left: the three blocks ============ -->
+  <text x="32" y="88" class="eyebrow">ONE FORWARD PASS</text>
+
+  <!-- input block -->
+  <rect x="32" y="98" width="176" height="50" rx="9" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="118" class="blk-h">input block</text>
+  <text x="46" y="134" class="blk-s">14 layers · runs once</text>
+  <line x1="120" y1="148" x2="120" y2="168" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#lbArrow)"/>
+
+  <!-- recurrent block: four stacked copies, k selectable -->
+  <rect x="32" y="170" width="176" height="112" rx="9" fill="none" stroke="#164e63" stroke-dasharray="4 4"/>
+  <rect x="38" y="176" width="164" height="100" rx="8" fill="url(#lbRec)" stroke="#22d3ee"/>
+  <text x="52" y="196" class="blk-h">recurrent block × k</text>
+  <text x="52" y="212" class="blk-s">24 layers · shared weights</text>
+  <text x="52" y="228" class="blk-s">23 GDP · 3 attention · MLP</text>
+  <text x="52" y="252" class="mono-s">sᵢ = sᵢ₋₁ + β̂ᵢ ⊙ (rᵢ − sᵢ₋₁)</text>
+  <text x="52" y="268" class="mono-s">cᵢ = MLP(φ(τᵢ) ⊕ φ(κ))</text>
+
+  <!-- the loop arrow, curling back into the block -->
+  <path d="M 208 226 C 250 226, 250 190, 210 190" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5 5" class="flow"/>
+  <circle cx="232" cy="208" r="10" fill="#0b1020" stroke="#fbbf24"/>
+  <text x="228" y="212" class="tag" fill="#fbbf24">k</text>
+
+  <line x1="120" y1="282" x2="120" y2="302" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#lbArrow)"/>
+
+  <!-- output block -->
+  <rect x="32" y="304" width="176" height="50" rx="9" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="324" class="blk-h">output block + head</text>
+  <text x="46" y="340" class="blk-s">14 layers · receives cₖ</text>
+
+  <!-- depth formula -->
+  <rect x="32" y="368" width="176" height="46" rx="9" fill="#0f172a" stroke="#1e293b"/>
+  <text x="46" y="386" class="eyebrow">EFFECTIVE DEPTH</text>
+  <text x="46" y="404" class="mono-s" fill="#e5e7eb">D_eff(k) = 28 + 24k</text>
+
+  <!-- ============ middle: the ladder ============ -->
+  <text x="248" y="88" class="eyebrow">THE LADDER</text>
+  <text x="248" y="106" class="blk-s">no new parameters at any rung</text>
+
+  <!-- rails -->
+  <line x1="300" y1="126" x2="300" y2="356" stroke="#1e293b"/>
+
+  <!-- k=1 -->
+  <g class="bar1">
+    <circle cx="300" cy="140" r="4" fill="#22d3ee"/>
+    <text x="316" y="144" class="rowk">k = 1</text>
+    <rect x="316" y="150" width="84" height="9" rx="4" fill="#164e63"/>
+    <text x="410" y="158" class="mono-s">52 layer visits</text>
+    <text x="316" y="172" class="blk-s">cheapest · no loop conditioning effect</text>
+  </g>
+  <!-- k=2 -->
+  <g class="bar2">
+    <circle cx="300" cy="198" r="4" fill="#22d3ee"/>
+    <text x="316" y="202" class="rowk">k = 2</text>
+    <rect x="316" y="208" width="123" height="9" rx="4" fill="#0e7490"/>
+    <text x="449" y="216" class="mono-s">76 layer visits</text>
+    <text x="316" y="230" class="blk-s">most of the accuracy gain lands here</text>
+  </g>
+  <!-- k=3 -->
+  <g class="bar3">
+    <circle cx="300" cy="256" r="4" fill="#22d3ee"/>
+    <text x="316" y="260" class="rowk">k = 3</text>
+    <rect x="316" y="266" width="162" height="9" rx="4" fill="#0891b2"/>
+    <text x="488" y="274" class="mono-s">100 layer visits</text>
+    <text x="316" y="288" class="blk-s">diminishing returns begin</text>
+  </g>
+  <!-- k=4 -->
+  <g class="bar4">
+    <circle cx="300" cy="314" r="4" fill="#fbbf24"/>
+    <text x="316" y="318" class="rowk">k = 4</text>
+    <rect x="316" y="324" width="200" height="9" rx="4" fill="#b45309"/>
+    <text x="526" y="332" class="mono-s">124 layer visits</text>
+    <text x="316" y="346" class="blk-s">highest accuracy · lowest speed</text>
+  </g>
+
+  <!-- ============ right: what looping does not change ============ -->
+  <rect x="700" y="98" width="268" height="316" rx="11" fill="#0f172a" stroke="#1e293b"/>
+  <text x="718" y="120" class="eyebrow">WHAT LOOPING CHANGES</text>
+  <text x="718" y="142" class="mono-s" fill="#34d399">+ compute per token</text>
+  <text x="718" y="158" class="mono-s" fill="#34d399">+ latent refinement before the next token</text>
+  <text x="718" y="174" class="mono-s" fill="#34d399">+ accuracy on reasoning-heavy work</text>
+
+  <line x1="718" y1="188" x2="950" y2="188" stroke="#1e293b"/>
+
+  <text x="718" y="208" class="eyebrow" fill="#fbbf24">WHAT IT DOES NOT CHANGE</text>
+  <text x="718" y="230" class="mono-s">− parameter count, still 4B</text>
+  <text x="718" y="246" class="mono-s">− weight memory, still one copy</text>
+  <text x="718" y="262" class="mono-s">− model file, still one .gguf</text>
+  <text x="718" y="278" class="mono-s">− checkpoint, still one artifact</text>
+
+  <line x1="718" y1="292" x2="950" y2="292" stroke="#1e293b"/>
+
+  <text x="718" y="312" class="eyebrow">WHERE THE COMPUTE GOES</text>
+  <text x="718" y="334" class="mono-s">only 3 of 6 attention layers sit in</text>
+  <text x="718" y="348" class="mono-s">the recurrent block, so a loop repeats</text>
+  <text x="718" y="362" class="mono-s">GDP + MLP work, not KV-heavy work</text>
+
+  <rect x="718" y="376" width="232" height="24" rx="6" fill="#082f49" stroke="#0e7490"/>
+  <text x="730" y="392" class="mono-s" fill="#e5e7eb">loop count is load-time in llama.cpp</text>
+
+  <!-- footer -->
+  <line x1="32" y1="428" x2="968" y2="428" stroke="#1e293b"/>
+  <text x="32" y="448" class="blk-s">Dory2.0 4B · 52 layers at k=1, 124 at k=4 · one Q4_K_M file, 2.69 GB, on a two-core CPU</text>
+  <text x="700" y="448" class="blk-s" fill="#22d3ee">depth is a budget, not an artifact</text>
+</svg>

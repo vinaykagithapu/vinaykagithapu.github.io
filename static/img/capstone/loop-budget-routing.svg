@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="lbRouteTitle lbRouteDesc">
+  <title id="lbRouteTitle">loop-budget — routing a request to a loop tier</title>
+  <desc id="lbRouteDesc">Animated routing diagram. A client posts a chat completion. The policy decides a loop count in under a millisecond using prompt markers, then the proxy forwards the request to a warm llamacpp tier: k equals one for cheap requests, k equals two for reasoning-shaped ones. The escalation strategy sends everything to k equals one first, runs a structural check on the cheap answer, and re-asks at k equals two only when the answer is empty, hedged, truncated, or missing a number that was requested. Both tiers mmap the same gguf file, so the operating system keeps one copy of the weights in the page cache and a second tier costs only its KV cache and buffers. A lower panel compares four strategies: always one loop, a static rule, escalation, and always two loops, each with the price it pays.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12px; fill: #94a3b8; }
+      .box-h { font-size: 10.5px; font-weight: 700; fill: #f8fafc; }
+      .box-s { font-size: 8.6px; fill: #94a3b8; }
+      .eyebrow { font-size: 8.6px; font-weight: 700; letter-spacing: 1.1px; fill: #22d3ee; }
+      .card-h { font-size: 10px; font-weight: 700; fill: #f8fafc; }
+      .card-s { font-size: 8.4px; fill: #94a3b8; }
+      .price { font-size: 8.4px; font-weight: 700; fill: #fbbf24; }
+      .flow { stroke-dasharray: 5 6; animation: lbFlow 1.3s linear infinite; }
+      .d1 { animation-delay: .35s; } .d2 { animation-delay: .7s; } .d3 { animation-delay: 1.05s; }
+      .escalate { stroke-dasharray: 4 5; animation: lbFlow 1.1s linear infinite, lbBlink 2.6s ease-in-out infinite; }
+      .tier1 { animation: lbGlow 3.4s ease-in-out infinite; }
+      .tier4 { animation: lbGlow 3.4s ease-in-out infinite; animation-delay: 1.7s; }
+      .share { animation: lbShare 3.2s ease-in-out infinite; }
+      @keyframes lbFlow { to { stroke-dashoffset: -22; } }
+      @keyframes lbBlink { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+      @keyframes lbGlow { 0%, 100% { stroke-opacity: .45; } 50% { stroke-opacity: 1; } }
+      @keyframes lbShare { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="lbArrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="lbArrowA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="470" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="38" class="title">loop-budget — one request, two warm tiers</text>
+  <text x="32" y="58" class="sub">Loop count is fixed at load time, so routing is process selection, not a parameter.</text>
+
+  <!-- client -->
+  <rect x="32" y="96" width="92" height="46" rx="8" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="116" class="box-h">client</text>
+  <text x="46" y="131" class="box-s">chat completion</text>
+
+  <!-- policy -->
+  <rect x="156" y="90" width="168" height="58" rx="8" fill="#101728" stroke="#0e7490"/>
+  <text x="170" y="110" class="box-h">policy.decide()</text>
+  <text x="170" y="125" class="box-s">regex markers on the prompt</text>
+  <text x="170" y="139" class="box-s">microseconds, not milliseconds</text>
+
+  <line x1="124" y1="119" x2="148" y2="119" stroke="#22d3ee" stroke-width="1.6" class="flow" marker-end="url(#lbArrowR)"/>
+
+  <!-- split -->
+  <path d="M 324 119 L 348 119 L 348 84" fill="none" stroke="#22d3ee" stroke-width="1.4"/>
+  <path d="M 324 119 L 348 119 L 348 228" fill="none" stroke="#22d3ee" stroke-width="1.4" opacity=".5"/>
+
+  <!-- tier 1 -->
+  <rect x="348" y="60" width="176" height="50" rx="8" fill="#0f172a" stroke="#22d3ee" class="tier1"/>
+  <text x="362" y="79" class="box-h">tier k=1 · 52 layers</text>
+  <text x="362" y="94" class="box-s">cheap · fast · accuracy floor</text>
+
+  <!-- structural check -->
+  <rect x="348" y="150" width="176" height="46" rx="8" fill="#1c1430" stroke="#78350f"/>
+  <text x="362" y="169" class="box-h" fill="#fbbf24">structural check</text>
+  <text x="362" y="184" class="box-s">empty · hedged · truncated</text>
+
+  <line x1="436" y1="110" x2="436" y2="144" stroke="#fbbf24" stroke-width="1.4" class="escalate" marker-end="url(#lbArrowA)"/>
+
+  <!-- tier 4 -->
+  <rect x="348" y="228" width="176" height="50" rx="8" fill="#0f172a" stroke="#fbbf24" class="tier4"/>
+  <text x="362" y="247" class="box-h">tier k=2 · 76 layers</text>
+  <text x="362" y="262" class="box-s">expensive · accuracy ceiling</text>
+
+  <line x1="436" y1="196" x2="436" y2="222" stroke="#fbbf24" stroke-width="1.4" class="escalate" marker-end="url(#lbArrowA)"/>
+  <text x="446" y="214" class="box-s" fill="#fbbf24">only if the check fails</text>
+
+  <!-- answer -->
+  <rect x="576" y="112" width="112" height="60" rx="8" fill="#101728" stroke="#34d399"/>
+  <text x="590" y="132" class="box-h" fill="#34d399">answer</text>
+  <text x="590" y="147" class="box-s">+ loops_used</text>
+  <text x="590" y="161" class="box-s">+ latency_s</text>
+  <line x1="524" y1="85" x2="570" y2="120" stroke="#34d399" stroke-width="1.4" class="flow" marker-end="url(#lbArrowR)" opacity=".8"/>
+  <line x1="524" y1="253" x2="570" y2="168" stroke="#34d399" stroke-width="1.4" class="flow" marker-end="url(#lbArrowR)" opacity=".8"/>
+
+  <!-- memory panel -->
+  <rect x="708" y="60" width="260" height="218" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="722" y="80" class="eyebrow">WHY TWO TIERS FIT IN 7.7 GB</text>
+
+  <rect x="722" y="92" width="232" height="30" rx="6" fill="#082f49" stroke="#0e7490"/>
+  <text x="734" y="111" class="box-s" fill="#e5e7eb">one .gguf on disk, 2.69 GB</text>
+
+  <line x1="760" y1="122" x2="760" y2="142" stroke="#22d3ee" stroke-width="1.3" class="share"/>
+  <line x1="916" y1="122" x2="916" y2="142" stroke="#22d3ee" stroke-width="1.3" class="share"/>
+
+  <rect x="722" y="142" width="110" height="26" rx="6" fill="#101728" stroke="#164e63"/>
+  <text x="734" y="159" class="box-s">process k=1</text>
+  <rect x="844" y="142" width="110" height="26" rx="6" fill="#101728" stroke="#78350f"/>
+  <text x="856" y="159" class="box-s">process k=2</text>
+
+  <text x="722" y="188" class="box-s">mmap means the kernel keeps</text>
+  <text x="722" y="202" class="box-s">one copy of the weights, so</text>
+  <text x="722" y="216" class="box-s">tier two pays for its KV cache</text>
+  <text x="722" y="230" class="box-s">and buffers, not another copy.</text>
+  <text x="722" y="252" class="box-s" fill="#fbbf24">measured, not assumed</text>
+  <text x="722" y="266" class="box-s">scripts/measure_tiers.sh</text>
+
+  <!-- strategies -->
+  <text x="32" y="300" class="eyebrow">FOUR POLICIES, FOUR PRICES</text>
+
+  <rect x="32" y="310" width="228" height="96" rx="9" fill="#101728" stroke="#22304a"/>
+  <text x="46" y="330" class="card-h">always1</text>
+  <text x="46" y="346" class="card-s">one loop for everything</text>
+  <text x="46" y="362" class="card-s">the floor on both axes</text>
+  <text x="46" y="384" class="price">pays 1 loop, every request</text>
+
+  <rect x="272" y="310" width="228" height="96" rx="9" fill="#101728" stroke="#0e7490"/>
+  <text x="286" y="330" class="card-h">rule</text>
+  <text x="286" y="346" class="card-s">guess from the prompt,</text>
+  <text x="286" y="362" class="card-s">then commit to a tier</text>
+  <text x="286" y="384" class="price">pays the guess up front</text>
+
+  <rect x="512" y="310" width="228" height="96" rx="9" fill="#101728" stroke="#78350f"/>
+  <text x="526" y="330" class="card-h" fill="#fbbf24">escalate</text>
+  <text x="526" y="346" class="card-s">answer cheap, check the</text>
+  <text x="526" y="362" class="card-s">shape, re-ask if it looks wrong</text>
+  <text x="526" y="384" class="price">pays 1, plus 2 on failure</text>
+
+  <rect x="752" y="310" width="216" height="96" rx="9" fill="#101728" stroke="#22304a"/>
+  <text x="766" y="330" class="card-h">always2</text>
+  <text x="766" y="346" class="card-s">two loops for everything</text>
+  <text x="766" y="362" class="card-s">the top measured accuracy</text>
+  <text x="766" y="384" class="price">pays 2 loops, every request</text>
+
+  <line x1="32" y1="428" x2="968" y2="428" stroke="#1e293b"/>
+  <text x="32" y="448" class="box-s">Same 24 items, same hardware, same graders. Only the policy changes — so the differences are the policy.</text>
+  <text x="700" y="448" class="box-s" fill="#22d3ee">accuracy at a price</text>
+</svg>
