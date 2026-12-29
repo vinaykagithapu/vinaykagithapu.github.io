@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="uf7Title uf7Desc">
+  <title id="uf7Title">What the fix changed, and what it cannot change</title>
+  <desc id="uf7Desc">Anthropic shipped builds without the module on 28 December 2026, three days after the first public capture. Above, the removal as verified by grepping app.asar in three release channels. Below, the cleanup Anthropic described.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .uf7-title { font-size: 25px; font-weight: 700; fill: #f8fafc; }
+      .uf7-sub { font-size: 13.5px; fill: #94a3b8; }
+      .uf7-panel { font-size: 11.5px; font-weight: 700; }
+      .uf7-node { font-size: 13px; fill: #cbd5e1; }
+      .uf7-chip { font-size: 12.5px; fill: #cbd5e1; }
+      .uf7-node-sub { font-size: 11px; fill: #64748b; }
+      .uf7-note { font-size: 12px; fill: #64748b; }
+      .uf7-flow { stroke: #22d3ee; stroke-width: 1.8; stroke-dasharray: 5 7; animation: uf7Flow 1.7s linear infinite; }
+      .uf7-flow-red { stroke: #ef4444; stroke-width: 1.8; stroke-dasharray: 5 7; animation: uf7Flow 1.9s linear infinite; }
+      .uf7-flow-slow { stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 3 6; animation: uf7Flow 2.6s linear infinite; }
+      .uf7-pulse { animation: uf7Pulse 2.8s ease-in-out infinite; }
+      @keyframes uf7Flow { to { stroke-dashoffset: -24; } }
+      @keyframes uf7Pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="uf7Arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="uf7ArrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"/>
+    </marker>
+    <marker id="uf7ArrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="620" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="44" class="uf7-title">What the fix changed, and what it cannot change</text>
+  <text x="32" y="70" class="uf7-sub">Builds without the module arrived on 28 December — three days after the first public capture.</text>
+  <rect x="32" y="92" width="936" height="176" rx="12" fill="#0d1424" stroke="#1f4a3a"/>
+  <text x="52" y="116" class="uf7-panel" fill="#86efac" letter-spacing="0.13em">THE REMOVAL · VERIFIED BY GREP</text>
+  <rect x="48" y="128" width="208" height="64" rx="9" fill="#101728" stroke="#1f4a3a"/>
+  <text x="64" y="148" class="uf7-node">20.3155.2</text>
+  <text x="64" y="166" class="uf7-node-sub">stable channel</text>
+  <text x="64" y="183" class="uf7-node-sub">no umber-finch.bin</text>
+  <line x1="260" y1="160" x2="276" y2="160" class="uf7-flow" marker-end="url(#uf7Arrow)"/>
+  <rect x="280" y="128" width="208" height="64" rx="9" fill="#101728" stroke="#1f4a3a"/>
+  <text x="296" y="148" class="uf7-node">20.9373.0</text>
+  <text x="296" y="166" class="uf7-node-sub">latest channel</text>
+  <text x="296" y="183" class="uf7-node-sub">same result</text>
+  <line x1="492" y1="160" x2="508" y2="160" class="uf7-flow" marker-end="url(#uf7Arrow)"/>
+  <rect x="512" y="128" width="208" height="64" rx="9" fill="#101728" stroke="#1f4a3a"/>
+  <text x="528" y="148" class="uf7-node">19.39161.8</text>
+  <text x="528" y="166" class="uf7-node-sub">staggered channel</text>
+  <text x="528" y="183" class="uf7-node-sub">same result</text>
+  <line x1="724" y1="160" x2="740" y2="160" class="uf7-flow" marker-end="url(#uf7Arrow)"/>
+  <rect x="744" y="128" width="208" height="64" rx="9" fill="#101728" stroke="#1f4a3a"/>
+  <text x="760" y="148" class="uf7-node">app.asar</text>
+  <text x="760" y="166" class="uf7-node-sub">6 references → 0</text>
+  <text x="760" y="183" class="uf7-node-sub">Linux build also clean</text>
+  <text x="48" y="224" class="uf7-note">Removal is a package change, not a policy change. The file is gone; the endpoint and the habit remain.</text>
+  <text x="48" y="246" class="uf7-note">Anthropic says the test is off, the data is being deleted, and the mobile code goes in a later update.</text>
+  <rect x="32" y="280" width="936" height="176" rx="12" fill="#0d1424" stroke="#1e3a4a"/>
+  <text x="52" y="304" class="uf7-panel" fill="#67e8f9" letter-spacing="0.13em">THE CLEANUP · WHAT WAS SAID</text>
+  <rect x="48" y="316" width="208" height="64" rx="9" fill="#101728" stroke="#1e3a4a"/>
+  <text x="64" y="336" class="uf7-node">test window</text>
+  <text x="64" y="354" class="uf7-node-sub">15–27 December</text>
+  <text x="64" y="371" class="uf7-node-sub">under 10% of accounts</text>
+  <line x1="260" y1="348" x2="276" y2="348" class="uf7-flow-slow" marker-end="url(#uf7Arrow)"/>
+  <rect x="280" y="316" width="208" height="64" rx="9" fill="#101728" stroke="#1e3a4a"/>
+  <text x="296" y="336" class="uf7-node">scope</text>
+  <text x="296" y="354" class="uf7-node-sub">no Team, Enterprise,</text>
+  <text x="296" y="371" class="uf7-node-sub">API or terminal</text>
+  <line x1="492" y1="348" x2="508" y2="348" class="uf7-flow-slow" marker-end="url(#uf7Arrow)"/>
+  <rect x="512" y="316" width="208" height="64" rx="9" fill="#101728" stroke="#1e3a4a"/>
+  <text x="528" y="336" class="uf7-node">data</text>
+  <text x="528" y="354" class="uf7-node-sub">deletion promised</text>
+  <text x="528" y="371" class="uf7-node-sub">legal hold excepted</text>
+  <line x1="724" y1="348" x2="740" y2="348" class="uf7-flow-slow" marker-end="url(#uf7Arrow)"/>
+  <rect x="744" y="316" width="208" height="64" rx="9" fill="#101728" stroke="#1e3a4a"/>
+  <text x="760" y="336" class="uf7-node">mobile</text>
+  <text x="760" y="354" class="uf7-node-sub">code present, off</text>
+  <text x="760" y="371" class="uf7-node-sub">removal pending</text>
+  <text x="48" y="412" class="uf7-note">The note concedes the code was 'broader than the test required' — the closest thing to a root cause here.</text>
+  <text x="48" y="434" class="uf7-note">It does not explain why the payload was encrypted, why the key was remote, or why there was no setting.</text>
+  <rect x="32" y="472" width="460" height="108" rx="10" fill="#0f1729" stroke="#1f4a3a"/>
+  <text x="52" y="498" class="uf7-panel" fill="#86efac" letter-spacing="0.13em">WHAT THE FIX DOES</text>
+  <text x="52" y="524" class="uf7-node-sub" fill="#cbd5e1">Ships a build with no module, no payload file and no</text>
+  <text x="52" y="542" class="uf7-node-sub" fill="#cbd5e1">matching code, and turns the server gate off for all.</text>
+  <text x="52" y="564" class="uf7-node-sub">Verified independently, three days after disclosure.</text>
+  <rect x="508" y="472" width="460" height="108" rx="10" fill="#0f1729" stroke="#3f1d26"/>
+  <text x="528" y="498" class="uf7-panel" fill="#fca5a5" letter-spacing="0.13em">WHAT IT DOES NOT DO</text>
+  <text x="528" y="524" class="uf7-node-sub" fill="#cbd5e1">It adds no opt-out, publishes no audit, and cannot stop</text>
+  <text x="528" y="542" class="uf7-node-sub" fill="#cbd5e1">the same capability returning under another name.</text>
+  <text x="528" y="564" class="uf7-node-sub">A point release is not a policy.</text>
+  <text x="32" y="606" class="uf7-note">The honest summary: the capability is gone from the build; the decision to build it that way is not addressed.</text>
+</svg>

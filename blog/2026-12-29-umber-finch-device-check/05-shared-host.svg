@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="uf5Title uf5Desc">
+  <title id="uf5Title">One machine, many accounts: who else is in the report</title>
+  <desc id="uf5Desc">On a shared Windows host four Claude accounts produce reports that describe the same machine: one MachineGuid, one TPM endorsement key, one port table, one antivirus state. Above, how the reports converge. Below, what a stable identifier then allows.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .uf5-title { font-size: 25px; font-weight: 700; fill: #f8fafc; }
+      .uf5-sub { font-size: 13.5px; fill: #94a3b8; }
+      .uf5-panel { font-size: 11.5px; font-weight: 700; }
+      .uf5-node { font-size: 13px; fill: #cbd5e1; }
+      .uf5-chip { font-size: 12.5px; fill: #cbd5e1; }
+      .uf5-node-sub { font-size: 11px; fill: #64748b; }
+      .uf5-note { font-size: 12px; fill: #64748b; }
+      .uf5-flow { stroke: #22d3ee; stroke-width: 1.8; stroke-dasharray: 5 7; animation: uf5Flow 1.7s linear infinite; }
+      .uf5-flow-red { stroke: #ef4444; stroke-width: 1.8; stroke-dasharray: 5 7; animation: uf5Flow 1.9s linear infinite; }
+      .uf5-flow-slow { stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 3 6; animation: uf5Flow 2.6s linear infinite; }
+      .uf5-pulse { animation: uf5Pulse 2.8s ease-in-out infinite; }
+      @keyframes uf5Flow { to { stroke-dashoffset: -24; } }
+      @keyframes uf5Pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="uf5Arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="uf5ArrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"/>
+    </marker>
+    <marker id="uf5ArrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="620" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="44" class="uf5-title">One machine, many accounts: who else is in the report</text>
+  <text x="32" y="70" class="uf5-sub">The record shows reports going to Anthropic. It also shows why a shared host cannot separate tenants.</text>
+  <rect x="32" y="92" width="936" height="176" rx="12" fill="#0d1424" stroke="#3f1d26"/>
+  <text x="52" y="116" class="uf5-panel" fill="#fca5a5" letter-spacing="0.13em">A SHARED WINDOWS BOX · FOUR CLAUDE ACCOUNTS</text>
+  <rect x="48" y="118" width="292" height="110" rx="9" fill="#101728" stroke="#3f1d26"/>
+  <text x="64" y="138" class="uf5-node">one shared host</text>
+  <rect x="64" y="148" width="124" height="28" rx="7" fill="#0d1424" stroke="#24344d"/>
+  <text x="76" y="166" class="uf5-node-sub" fill="#cbd5e1">account A</text>
+  <rect x="204" y="148" width="124" height="28" rx="7" fill="#0d1424" stroke="#24344d"/>
+  <text x="216" y="166" class="uf5-node-sub" fill="#cbd5e1">account B</text>
+  <rect x="64" y="184" width="124" height="28" rx="7" fill="#0d1424" stroke="#24344d"/>
+  <text x="76" y="202" class="uf5-node-sub" fill="#cbd5e1">account C</text>
+  <rect x="204" y="184" width="124" height="28" rx="7" fill="#0d1424" stroke="#24344d"/>
+  <text x="216" y="202" class="uf5-node-sub" fill="#cbd5e1">account D</text>
+  <line x1="344" y1="172" x2="364" y2="172" class="uf5-flow-red" marker-end="url(#uf5ArrowRed)"/>
+  <rect x="368" y="128" width="250" height="90" rx="9" fill="#101728" stroke="#4a3a1f"/>
+  <text x="384" y="148" class="uf5-node">one device identity</text>
+  <text x="384" y="166" class="uf5-node-sub" fill="#94a3b8">MachineGuid · TPM EK key</text>
+  <text x="384" y="183" class="uf5-node-sub" fill="#94a3b8">disk serial · MAC · ports</text>
+  <text x="384" y="200" class="uf5-node-sub">identical for all four</text>
+  <line x1="622" y1="172" x2="642" y2="172" class="uf5-flow-red" marker-end="url(#uf5ArrowRed)"/>
+  <rect x="646" y="128" width="286" height="90" rx="9" fill="#101728" stroke="#3f1d26"/>
+  <text x="662" y="148" class="uf5-node">four reports, one host</text>
+  <text x="662" y="166" class="uf5-node-sub" fill="#fca5a5">the same IDs in every upload</text>
+  <text x="662" y="183" class="uf5-node-sub">the same AV, proxy, region, uptime</text>
+  <text x="662" y="200" class="uf5-node-sub">one host described four times</text>
+  <circle cx="918" cy="140" r="4" fill="#ef4444" class="uf5-pulse"/>
+  <text x="48" y="252" class="uf5-note">Machine-wide queries ignore the signed-in profile: users, admins, groups, ports, RDP state, uptime.</text>
+  <rect x="32" y="280" width="936" height="176" rx="12" fill="#0d1424" stroke="#3b2f5e"/>
+  <text x="52" y="304" class="uf5-panel" fill="#c4b5fd" letter-spacing="0.13em">WHAT THE STABLE IDENTIFIER THEN ALLOWS</text>
+  <rect x="48" y="316" width="285" height="80" rx="9" fill="#101728" stroke="#3b2f5e"/>
+  <text x="64" y="336" class="uf5-node">join on device IDs</text>
+  <text x="64" y="354" class="uf5-node-sub">the TPM key survives</text>
+  <text x="64" y="371" class="uf5-node-sub">a reinstall</text>
+  <text x="64" y="388" class="uf5-node-sub">reports cluster by host</text>
+  <line x1="337" y1="356" x2="353" y2="356" class="uf5-flow" marker-end="url(#uf5Arrow)"/>
+  <rect x="357" y="316" width="285" height="80" rx="9" fill="#101728" stroke="#3b2f5e"/>
+  <text x="373" y="336" class="uf5-node">shared fate</text>
+  <text x="373" y="354" class="uf5-node-sub">one cluster, one</text>
+  <text x="373" y="371" class="uf5-node-sub">enforcement decision</text>
+  <text x="373" y="388" class="uf5-node-sub">bans can cover the host</text>
+  <line x1="646" y1="356" x2="662" y2="356" class="uf5-flow" marker-end="url(#uf5Arrow)"/>
+  <rect x="666" y="316" width="285" height="80" rx="9" fill="#101728" stroke="#4a3a1f"/>
+  <text x="682" y="336" class="uf5-node">clone hazard</text>
+  <text x="682" y="354" class="uf5-node-sub">imaged VMs share IDs</text>
+  <text x="682" y="371" class="uf5-node-sub">unrelated tenants</text>
+  <text x="682" y="388" class="uf5-node-sub">can merge into one cluster</text>
+  <text x="48" y="424" class="uf5-note">This is the exposure the record supports: not that one customer could read another's report,</text>
+  <text x="48" y="446" class="uf5-note">but that a host's report describes every account on it, and a stable ID lets those reports be joined.</text>
+  <rect x="32" y="472" width="460" height="108" rx="10" fill="#0f1729" stroke="#4a3a1f"/>
+  <text x="52" y="498" class="uf5-panel" fill="#fcd34d" letter-spacing="0.13em">WHAT IS DOCUMENTED</text>
+  <text x="52" y="524" class="uf5-node-sub" fill="#cbd5e1">Reports went to Anthropic. Under 10% of Free, Pro, Max</text>
+  <text x="52" y="542" class="uf5-node-sub" fill="#cbd5e1">and Ultra accounts; Team and Enterprise were excluded.</text>
+  <text x="52" y="564" class="uf5-node-sub">No documented path to another tenant.</text>
+  <rect x="508" y="472" width="460" height="108" rx="10" fill="#0f1729" stroke="#3b2f5e"/>
+  <text x="528" y="498" class="uf5-panel" fill="#c4b5fd" letter-spacing="0.13em">WHY A STABLE ID IS THE RISK</text>
+  <text x="528" y="524" class="uf5-node-sub" fill="#cbd5e1">An ID that survives reinstalls turns separate reports</text>
+  <text x="528" y="542" class="uf5-node-sub" fill="#cbd5e1">into one timeline. Useful for fraud; risky for tenants.</text>
+  <text x="528" y="564" class="uf5-node-sub">A join key is a policy decision, not a field.</text>
+  <text x="32" y="606" class="uf5-note">If you resell seats on one box, every tenant's report describes the same machine, and the vendor can join them.</text>
+</svg>
