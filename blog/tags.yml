@@ -112,3 +112,8 @@ openrouter:
   label: OpenRouter
   permalink: /openrouter
   description: OpenRouter — unified LLM gateway, multi-provider routing, and model marketplace
+
+anthropic:
+  label: Anthropic
+  permalink: /anthropic
+  description: Anthropic, Claude, and the trust boundary between a desktop client and its vendor

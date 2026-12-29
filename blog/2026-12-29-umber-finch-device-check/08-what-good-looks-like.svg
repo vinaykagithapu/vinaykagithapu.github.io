@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="uf8Title uf8Desc">
+  <title id="uf8Title">The same goal, done in the open</title>
+  <desc id="uf8Desc">Catching resold seats is a legitimate goal. Above, four design rules that would have made the check defensible. Below, four questions that separate a disclosed client check from a hidden one.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .uf8-title { font-size: 25px; font-weight: 700; fill: #f8fafc; }
+      .uf8-sub { font-size: 13.5px; fill: #94a3b8; }
+      .uf8-panel { font-size: 11.5px; font-weight: 700; }
+      .uf8-node { font-size: 13px; fill: #cbd5e1; }
+      .uf8-chip { font-size: 12.5px; fill: #cbd5e1; }
+      .uf8-node-sub { font-size: 11px; fill: #64748b; }
+      .uf8-note { font-size: 12px; fill: #64748b; }
+      .uf8-flow { stroke: #22d3ee; stroke-width: 1.8; stroke-dasharray: 5 7; animation: uf8Flow 1.7s linear infinite; }
+      .uf8-flow-red { stroke: #ef4444; stroke-width: 1.8; stroke-dasharray: 5 7; animation: uf8Flow 1.9s linear infinite; }
+      .uf8-flow-slow { stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 3 6; animation: uf8Flow 2.6s linear infinite; }
+      .uf8-pulse { animation: uf8Pulse 2.8s ease-in-out infinite; }
+      @keyframes uf8Flow { to { stroke-dashoffset: -24; } }
+      @keyframes uf8Pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="uf8Arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="uf8ArrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"/>
+    </marker>
+    <marker id="uf8ArrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="620" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="44" class="uf8-title">The same goal, done in the open</text>
+  <text x="32" y="70" class="uf8-sub">Catching resold seats is legitimate. The failure was how the check was built, shipped and explained.</text>
+  <rect x="32" y="92" width="936" height="176" rx="12" fill="#0d1424" stroke="#1f4a3a"/>
+  <text x="52" y="116" class="uf8-panel" fill="#86efac" letter-spacing="0.13em">DESIGN RULES FOR A CLIENT-SIDE CHECK</text>
+  <rect x="48" y="128" width="208" height="64" rx="9" fill="#101728" stroke="#1f4a3a"/>
+  <text x="64" y="148" class="uf8-node">disclose it</text>
+  <text x="64" y="166" class="uf8-node-sub">changelog and policy</text>
+  <text x="64" y="183" class="uf8-node-sub">before the build ships</text>
+  <line x1="260" y1="160" x2="276" y2="160" class="uf8-flow" marker-end="url(#uf8Arrow)"/>
+  <rect x="280" y="128" width="208" height="64" rx="9" fill="#101728" stroke="#1f4a3a"/>
+  <text x="296" y="148" class="uf8-node">name the fields</text>
+  <text x="296" y="166" class="uf8-node-sub">a published list</text>
+  <text x="296" y="183" class="uf8-node-sub">versioned with the code</text>
+  <line x1="492" y1="160" x2="508" y2="160" class="uf8-flow" marker-end="url(#uf8Arrow)"/>
+  <rect x="512" y="128" width="208" height="64" rx="9" fill="#101728" stroke="#1f4a3a"/>
+  <text x="528" y="148" class="uf8-node">give a control</text>
+  <text x="528" y="166" class="uf8-node-sub">per user or per org</text>
+  <text x="528" y="183" class="uf8-node-sub">off by default for some</text>
+  <line x1="724" y1="160" x2="740" y2="160" class="uf8-flow" marker-end="url(#uf8Arrow)"/>
+  <rect x="744" y="128" width="208" height="64" rx="9" fill="#101728" stroke="#1f4a3a"/>
+  <text x="760" y="148" class="uf8-node">make it auditable</text>
+  <text x="760" y="166" class="uf8-node-sub">readable payload</text>
+  <text x="760" y="183" class="uf8-node-sub">or a local receipt</text>
+  <text x="48" y="224" class="uf8-note">None of this is exotic. Each item costs a little friction; each one removes a reason this became a scandal.</text>
+  <text x="48" y="246" class="uf8-note">The encrypted upload matters most: a report its owner cannot read cannot meaningfully be consented to.</text>
+  <rect x="32" y="280" width="936" height="176" rx="12" fill="#0d1424" stroke="#4a3a1f"/>
+  <text x="52" y="304" class="uf8-panel" fill="#fcd34d" letter-spacing="0.13em">FOUR QUESTIONS FOR ANY DESKTOP CLIENT</text>
+  <rect x="48" y="316" width="208" height="64" rx="9" fill="#101728" stroke="#4a3a1f"/>
+  <text x="64" y="336" class="uf8-node">what can it read?</text>
+  <text x="64" y="354" class="uf8-node-sub">files, devices, state</text>
+  <text x="64" y="371" class="uf8-node-sub">and in which mode</text>
+  <line x1="260" y1="348" x2="276" y2="348" class="uf8-flow-slow" marker-end="url(#uf8Arrow)"/>
+  <rect x="280" y="316" width="208" height="64" rx="9" fill="#101728" stroke="#4a3a1f"/>
+  <text x="296" y="336" class="uf8-node">who turns it on?</text>
+  <text x="296" y="354" class="uf8-node-sub">a local default or</text>
+  <text x="296" y="371" class="uf8-node-sub">a server-side flag</text>
+  <line x1="492" y1="348" x2="508" y2="348" class="uf8-flow-slow" marker-end="url(#uf8Arrow)"/>
+  <rect x="512" y="316" width="208" height="64" rx="9" fill="#101728" stroke="#4a3a1f"/>
+  <text x="528" y="336" class="uf8-node">can I see it?</text>
+  <text x="528" y="354" class="uf8-node-sub">payload, fields, size</text>
+  <text x="528" y="371" class="uf8-node-sub">or only a promise</text>
+  <line x1="724" y1="348" x2="740" y2="348" class="uf8-flow-slow" marker-end="url(#uf8Arrow)"/>
+  <rect x="744" y="316" width="208" height="64" rx="9" fill="#101728" stroke="#4a3a1f"/>
+  <text x="760" y="336" class="uf8-node">who shares my host?</text>
+  <text x="760" y="354" class="uf8-node-sub">VMs, RDP, resale</text>
+  <text x="760" y="371" class="uf8-node-sub">what joins my account</text>
+  <text x="48" y="412" class="uf8-note">Ask them in that order. A vendor that answers all four in public has nothing to hide behind a grant.</text>
+  <text x="48" y="434" class="uf8-note">A vendor that answers none has shipped the same design with a friendlier name.</text>
+  <rect x="32" y="472" width="460" height="108" rx="10" fill="#0f1729" stroke="#1f4a3a"/>
+  <text x="52" y="498" class="uf8-panel" fill="#86efac" letter-spacing="0.13em">WHAT ANTHROPIC GOT RIGHT</text>
+  <text x="52" y="524" class="uf8-node-sub" fill="#cbd5e1">It confirmed the test in a day, removed the module in</text>
+  <text x="52" y="542" class="uf8-node-sub" fill="#cbd5e1">three, admitted overreach, and promised deletion.</text>
+  <text x="52" y="564" class="uf8-node-sub">Speed and admission are not nothing.</text>
+  <rect x="508" y="472" width="460" height="108" rx="10" fill="#0f1729" stroke="#3f1d26"/>
+  <text x="528" y="498" class="uf8-panel" fill="#fca5a5" letter-spacing="0.13em">WHAT IT GOT WRONG</text>
+  <text x="528" y="524" class="uf8-node-sub" fill="#cbd5e1">Ciphertext with a remote key, no changelog line, no</text>
+  <text x="528" y="542" class="uf8-node-sub" fill="#cbd5e1">setting, and outsiders doing the discovery for them.</text>
+  <text x="528" y="564" class="uf8-node-sub">That order is the lesson.</text>
+  <text x="32" y="606" class="uf8-note">The measure of a client is not what it collects when asked. It is what it can collect before you know to ask.</text>
+</svg>

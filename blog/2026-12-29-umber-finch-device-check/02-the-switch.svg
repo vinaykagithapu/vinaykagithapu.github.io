@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="uf2Title uf2Desc">
+  <title id="uf2Title">Who could switch it on, and what the client could do</title>
+  <desc id="uf2Desc">The activation sequence: after first-party sign-in the client waits, reads a remote flag, asks for a key, and runs the WebAssembly the grant unlocks. Above, the client's side. Below, the server's side.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .uf2-title { font-size: 25px; font-weight: 700; fill: #f8fafc; }
+      .uf2-sub { font-size: 13.5px; fill: #94a3b8; }
+      .uf2-panel { font-size: 11.5px; font-weight: 700; }
+      .uf2-node { font-size: 13px; fill: #cbd5e1; }
+      .uf2-chip { font-size: 12.5px; fill: #cbd5e1; }
+      .uf2-node-sub { font-size: 11px; fill: #64748b; }
+      .uf2-note { font-size: 12px; fill: #64748b; }
+      .uf2-flow { stroke: #22d3ee; stroke-width: 1.8; stroke-dasharray: 5 7; animation: uf2Flow 1.7s linear infinite; }
+      .uf2-flow-red { stroke: #ef4444; stroke-width: 1.8; stroke-dasharray: 5 7; animation: uf2Flow 1.9s linear infinite; }
+      .uf2-flow-slow { stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 3 6; animation: uf2Flow 2.6s linear infinite; }
+      .uf2-pulse { animation: uf2Pulse 2.8s ease-in-out infinite; }
+      @keyframes uf2Flow { to { stroke-dashoffset: -24; } }
+      @keyframes uf2Pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="uf2Arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="uf2ArrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"/>
+    </marker>
+    <marker id="uf2ArrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="620" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="44" class="uf2-title">Who could switch it on, and what the client could do</text>
+  <text x="32" y="70" class="uf2-sub">A five-step handshake. The client holds ciphertext; the server holds the key and the decision.</text>
+  <rect x="32" y="92" width="936" height="176" rx="12" fill="#0d1424" stroke="#1e3a4a"/>
+  <text x="52" y="116" class="uf2-panel" fill="#67e8f9" letter-spacing="0.13em">THE CLIENT · WHAT IT DOES ON ITS OWN</text>
+  <rect x="48" y="128" width="285" height="80" rx="9" fill="#101728" stroke="#1e3a4a"/>
+  <text x="64" y="148" class="uf2-node">sign in</text>
+  <text x="64" y="166" class="uf2-node-sub">first-party account</text>
+  <text x="64" y="183" class="uf2-node-sub">not third-party mode</text>
+  <text x="64" y="200" class="uf2-node-sub">not managed deployment</text>
+  <line x1="337" y1="168" x2="353" y2="168" class="uf2-flow" marker-end="url(#uf2Arrow)"/>
+  <rect x="357" y="128" width="285" height="80" rx="9" fill="#101728" stroke="#1e3a4a"/>
+  <text x="373" y="148" class="uf2-node">wait, then ask</text>
+  <text x="373" y="166" class="uf2-node-sub">30 s; 45 s after OAuth</text>
+  <text x="373" y="183" class="uf2-node-sub">one POST to the API</text>
+  <text x="373" y="200" class="uf2-node-sub">no prompt, no setting</text>
+  <line x1="646" y1="168" x2="662" y2="168" class="uf2-flow" marker-end="url(#uf2Arrow)"/>
+  <rect x="666" y="128" width="285" height="80" rx="9" fill="#101728" stroke="#1e3a4a"/>
+  <text x="682" y="148" class="uf2-node">run what it gets</text>
+  <text x="682" y="166" class="uf2-node-sub">61,712-byte WASM</text>
+  <text x="682" y="183" class="uf2-node-sub">decrypted in memory</text>
+  <text x="682" y="200" class="uf2-node-sub">no local key, ever</text>
+  <text x="48" y="232" class="uf2-note">The client cannot decrypt on its own. It asks, waits for a grant, and runs the program that grant unlocks.</text>
+  <text x="48" y="252" class="uf2-note">Third-party deployment, compliance flags and non-default retention skipped the call: the gate had conditions.</text>
+  <rect x="32" y="280" width="936" height="176" rx="12" fill="#0d1424" stroke="#3b2f5e"/>
+  <text x="52" y="304" class="uf2-panel" fill="#c4b5fd" letter-spacing="0.13em">THE SERVER · WHAT IT DECIDES, PER ACCOUNT</text>
+  <rect x="48" y="316" width="208" height="64" rx="9" fill="#101728" stroke="#3b2f5e"/>
+  <text x="64" y="336" class="uf2-node">flag 4002574122</text>
+  <text x="64" y="354" class="uf2-node-sub">checked first</text>
+  <text x="64" y="371" class="uf2-node-sub">per-account switch</text>
+  <line x1="260" y1="348" x2="276" y2="348" class="uf2-flow" marker-end="url(#uf2Arrow)"/>
+  <rect x="280" y="316" width="208" height="64" rx="9" fill="#101728" stroke="#3b2f5e"/>
+  <text x="296" y="336" class="uf2-node">device_check_token</text>
+  <text x="296" y="354" class="uf2-node-sub">returns a grant</text>
+  <text x="296" y="371" class="uf2-node-sub">first 32 bytes</text>
+  <line x1="492" y1="348" x2="508" y2="348" class="uf2-flow" marker-end="url(#uf2Arrow)"/>
+  <rect x="512" y="316" width="208" height="64" rx="9" fill="#101728" stroke="#3b2f5e"/>
+  <text x="528" y="336" class="uf2-node">26 checks</text>
+  <text x="528" y="354" class="uf2-node-sub">requested for</text>
+  <text x="528" y="371" class="uf2-node-sub">this session</text>
+  <line x1="724" y1="348" x2="740" y2="348" class="uf2-flow" marker-end="url(#uf2Arrow)"/>
+  <rect x="744" y="316" width="208" height="64" rx="9" fill="#101728" stroke="#3b2f5e"/>
+  <text x="760" y="336" class="uf2-node">20 fields + seal</text>
+  <text x="760" y="354" class="uf2-node-sub">the reply the</text>
+  <text x="760" y="371" class="uf2-node-sub">user cannot read</text>
+  <text x="48" y="412" class="uf2-note">The grant is the whole mechanism: no key, no scan. Without the server's cooperation the file is inert.</text>
+  <text x="48" y="434" class="uf2-note">That is why the test could be switched off globally before a clean build shipped: the switch was theirs.</text>
+  <rect x="32" y="472" width="460" height="108" rx="10" fill="#0f1729" stroke="#3b2f5e"/>
+  <text x="52" y="498" class="uf2-panel" fill="#c4b5fd" letter-spacing="0.13em">WHAT THE SERVER CONTROLLED</text>
+  <text x="52" y="524" class="uf2-node-sub" fill="#cbd5e1">Whether to send the key, which block it opened, and how</text>
+  <text x="52" y="542" class="uf2-node-sub" fill="#cbd5e1">many checks to request — per account, per session.</text>
+  <text x="52" y="564" class="uf2-node-sub">The gate was server-side by construction.</text>
+  <rect x="508" y="472" width="460" height="108" rx="10" fill="#0f1729" stroke="#3f1d26"/>
+  <text x="528" y="498" class="uf2-panel" fill="#fca5a5" letter-spacing="0.13em">WHAT THE CLIENT COULD NOT DO</text>
+  <text x="528" y="524" class="uf2-node-sub" fill="#cbd5e1">Decrypt alone, decline the checks, or show the user a</text>
+  <text x="528" y="542" class="uf2-node-sub" fill="#cbd5e1">prompt. No personal setting existed to turn it off.</text>
+  <text x="528" y="564" class="uf2-node-sub">Consent was never part of the protocol.</text>
+  <text x="32" y="606" class="uf2-note">This is the causal chain: a remote flag, then a key grant, then a decrypted scanner. No flag, no scan.</text>
+</svg>
