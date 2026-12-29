@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="dshAutoTitle dshAutoDesc">
+  <title id="dshAutoTitle">DeepSeek Harness automation: five ways to call one runtime, and what each call returns</title>
+  <desc id="dshAutoDesc">Three columns. Left, how you call it: the headless CLI for CI and cron, the Agent Client Protocol for editors over stdio, the TypeScript SDK over JSON-RPC, the Python SDK as one step in a program, and schedules or GitHub webhooks for read-only recurring work. Centre, what runs: a profile, a permission preset, a provider and model with a token budget, and a session identified by id, workspace and DSH_HOME. A note says the headless profile ignores keys saved in the UI, reading the launch environment first, then the working directory dot-env, then the DSH_HOME dot-env. Right, what comes back: an exit code that is zero only when the last turn completed, final text on stdout with diagnostics on stderr, and a JSON event stream that opens with session and closes with final, with strings capped and flagged as truncated. A footer states that success needs both exit code zero and final reason completed, that a tool result saying completed only means the tool returned, and that a runner failure outside a turn emits an error event and no final, so pin the version.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .panel { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; fill: #94a3b8; }
+      .door { fill: #7dd3fc; }
+      .core { fill: #86efac; }
+      .back { fill: #c4b5fd; }
+      .item { font-size: 11.5px; fill: #cbd5e1; }
+      .row-main { font-size: 11px; fill: #cbd5e1; }
+      .item-sub { font-size: 9.5px; fill: #64748b; }
+      .tiny { font-size: 10.5px; fill: #94a3b8; }
+      .note { font-size: 10.5px; fill: #64748b; }
+      .flow { stroke: #22d3ee; stroke-width: 1.7; stroke-dasharray: 5 7; animation: dshAutoFlow 1.7s linear infinite; }
+      .pulse { animation: dshAutoPulse 2.7s ease-in-out infinite; }
+      @keyframes dshAutoFlow { to { stroke-dashoffset: -24; } }
+      @keyframes dshAutoPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="dshAutoArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="560" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">Many doors, one runtime</text>
+  <text x="32" y="62" class="sub">The Web UI is a client like any other. Pick the door that matches the caller, then read the result the way a program would.</text>
+
+  <!-- doors -->
+  <rect x="32" y="92" width="300" height="300" rx="12" fill="#0d1424" stroke="#22304a"/>
+  <text x="52" y="116" class="panel door">HOW YOU CALL IT</text>
+
+  <rect x="48" y="130" width="268" height="42" rx="7" fill="#101728" stroke="#22d3ee"/>
+  <text x="60" y="148" class="row-main">dsh headless "task"</text>
+  <text x="60" y="162" class="item-sub">CI steps, cron, batch work</text>
+
+  <rect x="48" y="180" width="268" height="42" rx="7" fill="#101728" stroke="#22304a"/>
+  <text x="60" y="198" class="row-main">dsh acp</text>
+  <text x="60" y="212" class="item-sub">editors and IDEs, over stdio</text>
+
+  <rect x="48" y="230" width="268" height="42" rx="7" fill="#101728" stroke="#22304a"/>
+  <text x="60" y="248" class="row-main">dsh sdk · JSON-RPC</text>
+  <text x="60" y="262" class="item-sub">TypeScript and Node clients</text>
+
+  <rect x="48" y="280" width="268" height="42" rx="7" fill="#101728" stroke="#22304a"/>
+  <text x="60" y="298" class="row-main">deepseek-harness-sdk</text>
+  <text x="60" y="312" class="item-sub">Python: agent as one step</text>
+
+  <rect x="48" y="330" width="268" height="42" rx="7" fill="#101728" stroke="#22304a"/>
+  <text x="60" y="348" class="row-main">schedule · webhook</text>
+  <text x="60" y="362" class="item-sub">digests and nudges, read-only</text>
+
+  <line x1="332" y1="242" x2="352" y2="242" class="flow" marker-end="url(#dshAutoArrow)"/>
+
+  <!-- runtime -->
+  <rect x="356" y="92" width="288" height="300" rx="12" fill="#0d1424" stroke="#1f4a3a"/>
+  <text x="376" y="116" class="panel core">WHAT RUNS</text>
+
+  <rect x="372" y="130" width="256" height="30" rx="6" fill="#120f1f" stroke="#22c55e"/>
+  <text x="384" y="149" class="row-main" fill="#86efac">profile</text>
+  <text x="616" y="149" class="item-sub" text-anchor="end">headless · sdk-minimal · web</text>
+
+  <rect x="372" y="168" width="256" height="30" rx="6" fill="#101728" stroke="#24344d"/>
+  <text x="384" y="187" class="row-main">permission preset</text>
+  <text x="616" y="187" class="item-sub" text-anchor="end">workspace-write</text>
+
+  <rect x="372" y="206" width="256" height="30" rx="6" fill="#101728" stroke="#24344d"/>
+  <text x="384" y="225" class="row-main">provider · model</text>
+  <text x="616" y="225" class="item-sub" text-anchor="end">tokens budgeted</text>
+
+  <rect x="372" y="244" width="256" height="30" rx="6" fill="#101728" stroke="#24344d"/>
+  <text x="384" y="263" class="row-main">session</text>
+  <text x="616" y="263" class="item-sub" text-anchor="end">id · workspace · DSH_HOME</text>
+
+  <rect x="372" y="286" width="256" height="56" rx="7" fill="#101728" stroke="#4c3f78"/>
+  <text x="384" y="304" class="item-sub" fill="#c4b5fd">headless ignores UI-saved keys:</text>
+  <text x="384" y="318" class="item-sub">launch env, then ./.env,</text>
+  <text x="384" y="332" class="item-sub">then $DSH_HOME/.env</text>
+
+  <text x="372" y="360" class="note">Same runtime, same tools —</text>
+  <text x="372" y="376" class="note">only the caller changes.</text>
+  <circle cx="637" cy="145" r="4" fill="#22c55e" class="pulse"/>
+
+  <line x1="644" y1="242" x2="664" y2="242" class="flow" marker-end="url(#dshAutoArrow)"/>
+
+  <!-- results -->
+  <rect x="668" y="92" width="300" height="300" rx="12" fill="#0d1424" stroke="#3b2f63"/>
+  <text x="688" y="116" class="panel back">WHAT COMES BACK</text>
+
+  <rect x="684" y="130" width="268" height="38" rx="7" fill="#101728" stroke="#4c3f78"/>
+  <text x="696" y="147" class="row-main">exit code</text>
+  <text x="696" y="160" class="item-sub">0 only when the last turn completed</text>
+
+  <rect x="684" y="176" width="268" height="38" rx="7" fill="#101728" stroke="#4c3f78"/>
+  <text x="696" y="193" class="row-main">stdout · stderr</text>
+  <text x="696" y="206" class="item-sub">final answer out, diagnostics apart</text>
+
+  <rect x="684" y="222" width="268" height="76" rx="7" fill="#101728" stroke="#4c3f78"/>
+  <text x="696" y="240" class="row-main">--json event stream</text>
+  <text x="696" y="256" class="item-sub">session</text>
+  <text x="696" y="270" class="item-sub">status · text · thinking</text>
+  <text x="696" y="284" class="item-sub">tool_call · tool_result → final</text>
+
+  <rect x="684" y="306" width="268" height="38" rx="7" fill="#101728" stroke="#4c3f78"/>
+  <text x="696" y="323" class="row-main">session log</text>
+  <text x="696" y="336" class="item-sub">lossless — the stream is a projection</text>
+
+  <text x="684" y="364" class="note">Strings cap at 8 KiB, lines at 32 KiB,</text>
+  <text x="684" y="380" class="note">and are flagged truncated.</text>
+
+  <!-- footer -->
+  <rect x="32" y="412" width="936" height="102" rx="10" fill="#0f1729" stroke="#1e293b"/>
+  <text x="52" y="436" class="panel" fill="#7dd3fc">GREEN MEANS TWO THINGS</text>
+
+  <rect x="52" y="446" width="222" height="52" rx="8" fill="#101728" stroke="#22c55e"/>
+  <text x="66" y="464" class="tiny" fill="#86efac">exit code == 0</text>
+  <text x="66" y="478" class="tiny" fill="#86efac">AND final.reason.kind</text>
+  <text x="66" y="492" class="tiny" fill="#86efac">== "completed"</text>
+
+  <rect x="286" y="446" width="222" height="52" rx="8" fill="#101728" stroke="#ef4444"/>
+  <text x="300" y="466" class="tiny" fill="#fca5a5">a tool_result saying</text>
+  <text x="300" y="482" class="tiny" fill="#fca5a5">"completed" only means</text>
+  <text x="300" y="494" class="tiny" fill="#fca5a5">the tool returned.</text>
+
+  <rect x="520" y="446" width="222" height="52" rx="8" fill="#101728" stroke="#ef4444"/>
+  <text x="534" y="466" class="tiny" fill="#fca5a5">a failure outside a turn</text>
+  <text x="534" y="482" class="tiny" fill="#fca5a5">emits an error event</text>
+  <text x="534" y="494" class="tiny" fill="#fca5a5">and no final.</text>
+
+  <rect x="754" y="446" width="198" height="52" rx="8" fill="#101728" stroke="#f59e0b"/>
+  <text x="768" y="466" class="tiny" fill="#fbbf24">Pin the version.</text>
+  <text x="768" y="482" class="tiny" fill="#fbbf24">A runner that drifts</text>
+  <text x="768" y="494" class="tiny" fill="#fbbf24">breaks on a Tuesday.</text>
+</svg>
