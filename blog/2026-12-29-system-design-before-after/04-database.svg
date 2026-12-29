@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="dbTitle dbDesc">
+  <title id="dbTitle">Upgrade three: a connection pooler, one write primary and two read replicas replace a single instance doing both jobs</title>
+  <desc id="dbDesc">Top lane, before: one primary serves reads and writes on the same locks, the connection pool sits at its ceiling, and there is no second copy to fail over to, so a long write or a migration blocks every page that touches the table. Bottom lane, after: a transaction pooler caps the real connections, the primary takes every write, and two read replicas serve page reads and reports. Notes cover replication, failover losing whatever had not yet replicated, read-your-writes routing, and sharding by tenant as a last resort.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .db-title { font-size: 25px; font-weight: 700; fill: #f8fafc; }
+      .db-sub { font-size: 13.5px; fill: #94a3b8; }
+      .db-panel { font-size: 11.5px; font-weight: 700; letter-spacing: 0.13em; }
+      .db-node { font-size: 13px; fill: #cbd5e1; }
+      .db-node-sub { font-size: 11px; fill: #64748b; }
+      .db-flag { font-size: 11.5px; fill: #fca5a5; }
+      .db-ok { font-size: 11.5px; font-weight: 700; fill: #86efac; }
+      .db-note { font-size: 12px; fill: #64748b; }
+      .db-flow { stroke: #22d3ee; stroke-width: 1.8; stroke-dasharray: 5 7; animation: dbFlow 1.7s linear infinite; }
+      .db-flow-w { stroke: #f59e0b; stroke-width: 1.7; stroke-dasharray: 5 7; animation: dbFlow 1.9s linear infinite; }
+      .db-flow-r { stroke: #22c55e; stroke-width: 1.7; stroke-dasharray: 4 6; animation: dbFlow 1.5s linear infinite; }
+      .db-pulse { animation: dbPulse 2.8s ease-in-out infinite; }
+      @keyframes dbFlow { to { stroke-dashoffset: -24; } }
+      @keyframes dbPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="dbArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="dbArrowW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="dbArrowR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22c55e"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="620" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="44" class="db-title">Upgrade 3 · reads and writes stop competing</text>
+  <text x="32" y="70" class="db-sub">The database is last to scale and first to blame. Split the two jobs it already does before replacing it.</text>
+
+  <!-- before -->
+  <rect x="32" y="92" width="936" height="176" rx="12" fill="#0d1424" stroke="#3f1d26"/>
+  <text x="52" y="116" class="db-panel" fill="#fca5a5">BEFORE · ONE INSTANCE DOES BOTH JOBS</text>
+
+  <rect x="48" y="128" width="176" height="64" rx="9" fill="#101728" stroke="#24344d"/>
+  <text x="64" y="148" class="db-node">app tier</text>
+  <text x="64" y="166" class="db-node-sub">200 pooled connections</text>
+  <text x="64" y="183" class="db-node-sub">reads and writes mixed</text>
+
+  <line x1="228" y1="160" x2="244" y2="160" class="db-flow" marker-end="url(#dbArrow)"/>
+
+  <rect x="248" y="128" width="286" height="64" rx="9" fill="#101728" stroke="#4c3f78"/>
+  <text x="264" y="148" class="db-node">one primary</text>
+  <text x="264" y="166" class="db-node-sub">reads and writes, same locks</text>
+  <text x="264" y="183" class="db-node-sub">connections at the ceiling</text>
+
+  <text x="552" y="146" class="db-flag">● a long write blocks reads</text>
+  <text x="552" y="168" class="db-flag">● new connections wait</text>
+  <text x="552" y="190" class="db-flag">● no failover target</text>
+
+  <text x="48" y="224" class="db-note">Evidence: the same statements show up as lock waits, the pool sits at its max, and one migration stalls every page.</text>
+  <text x="48" y="246" class="db-note">A replica is not a backup. It is a copy of your mistakes, streaming in near real time.</text>
+
+  <!-- after -->
+  <rect x="32" y="280" width="936" height="176" rx="12" fill="#0d1424" stroke="#1f4a3a"/>
+  <text x="52" y="304" class="db-panel" fill="#86efac">AFTER · ONE WRITER, MANY READERS</text>
+
+  <rect x="48" y="316" width="146" height="64" rx="9" fill="#101728" stroke="#24344d"/>
+  <text x="64" y="336" class="db-node">app tier</text>
+  <text x="64" y="354" class="db-node-sub">reads and writes</text>
+  <text x="64" y="371" class="db-node-sub">named separately</text>
+
+  <line x1="198" y1="348" x2="214" y2="348" class="db-flow" marker-end="url(#dbArrow)"/>
+
+  <rect x="218" y="316" width="150" height="64" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="234" y="336" class="db-node" fill="#86efac">pooler</text>
+  <text x="234" y="354" class="db-node-sub">one real connection</text>
+  <text x="234" y="371" class="db-node-sub">per transaction</text>
+
+  <line x1="372" y1="338" x2="396" y2="320" class="db-flow-w" marker-end="url(#dbArrowW)"/>
+  <line x1="372" y1="360" x2="396" y2="378" class="db-flow-r" marker-end="url(#dbArrowR)"/>
+
+  <rect x="400" y="292" width="196" height="46" rx="9" fill="#101728" stroke="#f59e0b"/>
+  <text x="416" y="312" class="db-node" fill="#fbbf24">primary · writes</text>
+  <text x="416" y="330" class="db-node-sub">every insert and update</text>
+
+  <rect x="400" y="346" width="196" height="56" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="416" y="366" class="db-node" fill="#86efac">read replicas ×2</text>
+  <text x="416" y="383" class="db-node-sub">page reads, reports</text>
+  <text x="416" y="398" class="db-node-sub">replication lag, watched</text>
+
+  <line x1="600" y1="315" x2="622" y2="315" class="db-flow" marker-end="url(#dbArrow)"/>
+  <line x1="600" y1="330" x2="622" y2="372" class="db-flow" marker-end="url(#dbArrow)"/>
+
+  <text x="626" y="308" class="db-ok">replication</text>
+  <text x="626" y="326" class="db-node-sub" fill="#cbd5e1">the primary streams</text>
+  <text x="626" y="343" class="db-node-sub" fill="#cbd5e1">its log; each replica</text>
+  <text x="626" y="360" class="db-node-sub" fill="#cbd5e1">replays it.</text>
+  <text x="626" y="382" class="db-node-sub" fill="#64748b">failover promotes one:</text>
+  <text x="626" y="399" class="db-node-sub" fill="#64748b">you lose whatever had</text>
+  <text x="626" y="416" class="db-node-sub" fill="#64748b">not replicated yet.</text>
+
+  <text x="808" y="308" class="db-node" fill="#cbd5e1">shard, if needed</text>
+  <text x="808" y="326" class="db-node-sub" fill="#64748b">one primary per shard,</text>
+  <text x="808" y="343" class="db-node-sub" fill="#64748b">routed by tenant id.</text>
+  <text x="808" y="365" class="db-node-sub" fill="#64748b">cross-shard joins</text>
+  <text x="808" y="382" class="db-node-sub" fill="#64748b">become your problem,</text>
+  <text x="808" y="399" class="db-node-sub" fill="#64748b">moving a tenant is a</text>
+  <text x="808" y="416" class="db-node-sub" fill="#64748b">migration.</text>
+  <circle cx="930" cy="302" r="4" fill="#22c55e" class="db-pulse"/>
+
+  <text x="48" y="446" class="db-note">Read-your-writes: after a save, route that user's reads to the primary for a few seconds, or they see the past.</text>
+
+  <!-- panels -->
+  <rect x="32" y="472" width="460" height="108" rx="10" fill="#0f1729" stroke="#3f1d26"/>
+  <text x="52" y="498" class="db-panel" fill="#fca5a5">THE SIGNAL IN THE DATA</text>
+  <text x="52" y="524" class="db-node-sub" fill="#cbd5e1">Lock waits and active connections pinned at the cap.</text>
+  <text x="52" y="542" class="db-node-sub" fill="#cbd5e1">Write latency spikes and read latency follows it up.</text>
+  <text x="52" y="564" class="db-node-sub" fill="#64748b">Disk growth is the slow signal: it fails last, worst.</text>
+
+  <rect x="508" y="472" width="460" height="108" rx="10" fill="#0f1729" stroke="#1f4a3a"/>
+  <text x="528" y="498" class="db-panel" fill="#86efac">HOW THE FIX WORKS</text>
+  <text x="528" y="524" class="db-node-sub" fill="#cbd5e1">The pooler caps connections; replicas take the reads;</text>
+  <text x="528" y="542" class="db-node-sub" fill="#cbd5e1">writes stay on one node, so ordering stays simple.</text>
+  <text x="528" y="564" class="db-node-sub" fill="#64748b">Cost: lag becomes a correctness decision to make.</text>
+
+  <text x="32" y="606" class="db-note">Order that works: index the queries, pool the connections, add replicas — and shard only when one primary cannot hold the write rate.</text>
+</svg>

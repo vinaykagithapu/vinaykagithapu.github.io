@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="caTitle caDesc">
+  <title id="caTitle">Upgrade two: a cache-aside layer turns repeated database reads into one read per expiry window</title>
+  <desc id="caDesc">Top lane, before: every page view reaches the app, which runs the same expensive query against the database each time, so database CPU tracks page views one to one and the same three statements fill the slow query log. Bottom lane, after: the app asks a cache first. A hit returns in one memory read; a miss falls through to the database, stores the result with a time to live, and returns. Writes update the row and then delete the key. Notes explain that replicas buy time rather than correctness, and that the cache is never the source of truth — if it disappears the site gets slower, not wrong.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .ca-title { font-size: 25px; font-weight: 700; fill: #f8fafc; }
+      .ca-sub { font-size: 13.5px; fill: #94a3b8; }
+      .ca-panel { font-size: 11.5px; font-weight: 700; letter-spacing: 0.13em; }
+      .ca-node { font-size: 13px; fill: #cbd5e1; }
+      .ca-node-sub { font-size: 11px; fill: #64748b; }
+      .ca-flag { font-size: 11.5px; fill: #fca5a5; }
+      .ca-ok { font-size: 11.5px; font-weight: 700; fill: #86efac; }
+      .ca-note { font-size: 12px; fill: #64748b; }
+      .ca-flow { stroke: #22d3ee; stroke-width: 1.8; stroke-dasharray: 5 7; animation: caFlow 1.7s linear infinite; }
+      .ca-flow-hit { stroke: #22c55e; stroke-width: 1.9; stroke-dasharray: 5 7; animation: caFlow 1.4s linear infinite; }
+      .ca-flow-miss { stroke: #f59e0b; stroke-width: 1.6; stroke-dasharray: 4 6; animation: caFlow 2.2s linear infinite; }
+      .ca-pulse { animation: caPulse 2.8s ease-in-out infinite; }
+      @keyframes caFlow { to { stroke-dashoffset: -24; } }
+      @keyframes caPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="caArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="caArrowHit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22c55e"/>
+    </marker>
+    <marker id="caArrowMiss" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="620" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="44" class="ca-title">Upgrade 2 · stop asking the database the same question</text>
+  <text x="32" y="70" class="ca-sub">Most read traffic is a few rows read over and over. A cache remembers an answer, not a second database.</text>
+
+  <!-- before -->
+  <rect x="32" y="92" width="936" height="176" rx="12" fill="#0d1424" stroke="#3f1d26"/>
+  <text x="52" y="116" class="ca-panel" fill="#fca5a5">BEFORE · EVERY VIEW IS A FRESH QUERY</text>
+
+  <rect x="48" y="128" width="160" height="64" rx="9" fill="#101728" stroke="#24344d"/>
+  <text x="64" y="148" class="ca-node">browser</text>
+  <text x="64" y="166" class="ca-node-sub">5 000 views/min</text>
+
+  <line x1="212" y1="160" x2="228" y2="160" class="ca-flow" marker-end="url(#caArrow)"/>
+
+  <rect x="232" y="128" width="230" height="64" rx="9" fill="#101728" stroke="#24344d"/>
+  <text x="248" y="148" class="ca-node">app</text>
+  <text x="248" y="166" class="ca-node-sub">same query, every time</text>
+  <text x="248" y="183" class="ca-node-sub">nothing remembered</text>
+
+  <line x1="466" y1="160" x2="482" y2="160" class="ca-flow" marker-end="url(#caArrow)"/>
+
+  <rect x="486" y="128" width="238" height="64" rx="9" fill="#101728" stroke="#4c3f78"/>
+  <text x="502" y="148" class="ca-node">database</text>
+  <text x="502" y="166" class="ca-node-sub">CPU tracks page views 1:1</text>
+  <text x="502" y="183" class="ca-node-sub">3 statements top the log</text>
+
+  <text x="744" y="146" class="ca-flag">● read amplification</text>
+  <text x="744" y="168" class="ca-flag">● p99 = slowest query</text>
+  <text x="744" y="190" class="ca-flag">● cost scales with load</text>
+
+  <text x="48" y="224" class="ca-note">Replicas buy time, not correctness: they still run the same query thousands of times a minute, and can disagree.</text>
+  <text x="48" y="246" class="ca-note">The evidence: one statement hash dominating the slow log, and the same rows read again and again.</text>
+
+  <!-- after -->
+  <rect x="32" y="280" width="936" height="176" rx="12" fill="#0d1424" stroke="#1f4a3a"/>
+  <text x="52" y="304" class="ca-panel" fill="#86efac">AFTER · CACHE-ASIDE: ASK MEMORY FIRST</text>
+
+  <rect x="48" y="316" width="124" height="64" rx="9" fill="#101728" stroke="#24344d"/>
+  <text x="64" y="336" class="ca-node">browser</text>
+  <text x="64" y="354" class="ca-node-sub">same traffic</text>
+
+  <line x1="176" y1="348" x2="192" y2="348" class="ca-flow" marker-end="url(#caArrow)"/>
+
+  <rect x="196" y="316" width="146" height="64" rx="9" fill="#101728" stroke="#24344d"/>
+  <text x="212" y="336" class="ca-node">app</text>
+  <text x="212" y="354" class="ca-node-sub">get(key)</text>
+  <text x="212" y="371" class="ca-node-sub">set(key, ttl)</text>
+
+  <line x1="346" y1="334" x2="372" y2="320" class="ca-flow-hit" marker-end="url(#caArrowHit)"/>
+  <line x1="346" y1="362" x2="372" y2="376" class="ca-flow-miss" marker-end="url(#caArrowMiss)"/>
+
+  <rect x="378" y="292" width="212" height="46" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="394" y="312" class="ca-node" fill="#86efac">cache · hit</text>
+  <text x="394" y="330" class="ca-node-sub">one memory read</text>
+
+  <rect x="378" y="346" width="212" height="56" rx="9" fill="#101728" stroke="#f59e0b"/>
+  <text x="394" y="366" class="ca-node" fill="#fbbf24">cache · miss</text>
+  <text x="394" y="383" class="ca-node-sub">read once, then fill</text>
+  <text x="394" y="398" class="ca-node-sub">one query per key</text>
+
+  <line x1="594" y1="374" x2="614" y2="374" class="ca-flow-miss" marker-end="url(#caArrowMiss)"/>
+
+  <rect x="618" y="346" width="172" height="56" rx="9" fill="#101728" stroke="#4c3f78"/>
+  <text x="634" y="366" class="ca-node">database</text>
+  <text x="634" y="383" class="ca-node-sub">once per expiry</text>
+  <text x="634" y="398" class="ca-node-sub">not once per request</text>
+
+  <rect x="618" y="292" width="172" height="46" rx="9" fill="#101728" stroke="#24344d"/>
+  <text x="634" y="312" class="ca-ok">on write</text>
+  <text x="634" y="330" class="ca-node-sub">row first, key after</text>
+
+  <text x="814" y="308" class="ca-node-sub" fill="#64748b">a hot key expiring</text>
+  <text x="814" y="324" class="ca-node-sub" fill="#64748b">is a stampede:</text>
+  <text x="814" y="340" class="ca-node-sub" fill="#64748b">collapse it to one</text>
+  <text x="814" y="356" class="ca-node-sub" fill="#64748b">in-flight query.</text>
+  <circle cx="926" cy="300" r="4" fill="#22c55e" class="ca-pulse"/>
+
+  <text x="48" y="424" class="ca-note">The cache is never the source of truth. If it disappears entirely, the site must get slower — not wrong.</text>
+  <text x="48" y="446" class="ca-note">Deleting the key after the write, never before, closes the window where a concurrent read refills the stale value.</text>
+
+  <!-- panels -->
+  <rect x="32" y="472" width="460" height="108" rx="10" fill="#0f1729" stroke="#3f1d26"/>
+  <text x="52" y="498" class="ca-panel" fill="#fca5a5">THE SIGNAL IN THE DATA</text>
+  <text x="52" y="524" class="ca-node-sub" fill="#cbd5e1">Database read rate moves in lockstep with page views.</text>
+  <text x="52" y="542" class="ca-node-sub" fill="#cbd5e1">A handful of statement hashes dominate the slow log.</text>
+  <text x="52" y="564" class="ca-node-sub" fill="#64748b">Hit ratio is the metric you gain by fixing it.</text>
+
+  <rect x="508" y="472" width="460" height="108" rx="10" fill="#0f1729" stroke="#1f4a3a"/>
+  <text x="528" y="498" class="ca-panel" fill="#86efac">HOW THE FIX WORKS</text>
+  <text x="528" y="524" class="ca-node-sub" fill="#cbd5e1">Read: memory first, database on miss, fill on the way</text>
+  <text x="528" y="542" class="ca-node-sub" fill="#cbd5e1">back. Write: change the row, then drop the key.</text>
+  <text x="528" y="564" class="ca-node-sub" fill="#64748b">Cost: a TTL budget and one more service to keep alive.</text>
+
+  <text x="32" y="606" class="ca-note">Measure before you cache: if the query is already cheap and indexed, a cache adds a stale-data bug and nothing else.</text>
+</svg>

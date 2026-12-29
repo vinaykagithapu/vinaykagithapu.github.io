@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="amTitle amDesc">
+  <title id="amTitle">The assembled system after six upgrades, grouped into edge, app tier, state, async jobs and telemetry, with the order the moves were made in</title>
+  <desc id="amDesc">One panel groups the finished system into five columns. Edge holds a CDN, a load balancer and the request id minted there. App tier holds two stateless instances and a shared session store. State holds a cache, one write primary and two read replicas. Async holds a queue, workers and a dead-letter box. Telemetry holds metrics, logs and traces. Below the columns, six numbered chips restate the order of the upgrades: stateless app, cache, one writer, queue, edge cache, trace id. A panel lists what the design buys — four independent failure domains and a request you can follow end to end — and what it costs — five more moving parts, each needing an owner, a config and an alert.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .am-title { font-size: 25px; font-weight: 700; fill: #f8fafc; }
+      .am-sub { font-size: 13.5px; fill: #94a3b8; }
+      .am-col { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; fill: #64748b; }
+      .am-panel { font-size: 11.5px; font-weight: 700; letter-spacing: 0.13em; }
+      .am-node { font-size: 13px; fill: #cbd5e1; }
+      .am-node-sub { font-size: 11px; fill: #64748b; }
+      .am-chip { font-size: 12px; font-weight: 700; fill: #86efac; }
+      .am-chip-sub { font-size: 10.5px; fill: #94a3b8; }
+      .am-note { font-size: 12px; fill: #64748b; }
+      .am-flow { stroke: #22d3ee; stroke-width: 1.6; stroke-dasharray: 4 6; animation: amFlow 1.9s linear infinite; }
+      .am-pulse { animation: amPulse 3s ease-in-out infinite; }
+      @keyframes amFlow { to { stroke-dashoffset: -20; } }
+      @keyframes amPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="amArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="620" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="44" class="am-title">Assembled · the same product, six upgrades later</text>
+  <text x="32" y="70" class="am-sub">Five groups, each a set of failure domains you can name, watch, and restart without taking the site down.</text>
+
+  <rect x="32" y="84" width="936" height="328" rx="12" fill="#0d1424" stroke="#1f4a3a"/>
+
+  <!-- headers -->
+  <text x="48" y="110" class="am-col">EDGE</text>
+  <text x="230" y="110" class="am-col">APP TIER</text>
+  <text x="412" y="110" class="am-col">STATE</text>
+  <text x="594" y="110" class="am-col">ASYNC JOBS</text>
+  <text x="776" y="110" class="am-col">TELEMETRY</text>
+
+  <!-- edge -->
+  <rect x="48" y="122" width="170" height="48" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="64" y="143" class="am-node" fill="#86efac">CDN edge</text>
+  <text x="64" y="160" class="am-node-sub">hashed assets</text>
+
+  <rect x="48" y="176" width="170" height="48" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="64" y="197" class="am-node" fill="#86efac">load balancer</text>
+  <text x="64" y="214" class="am-node-sub">health checks</text>
+
+  <rect x="48" y="230" width="170" height="48" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="64" y="251" class="am-node" fill="#86efac">request id</text>
+  <text x="64" y="268" class="am-node-sub">minted at edge</text>
+
+  <!-- app -->
+  <rect x="230" y="122" width="170" height="48" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="246" y="143" class="am-node" fill="#86efac">app instance A</text>
+  <text x="246" y="160" class="am-node-sub">no local state</text>
+
+  <rect x="230" y="176" width="170" height="48" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="246" y="197" class="am-node" fill="#86efac">app instance B</text>
+  <text x="246" y="214" class="am-node-sub">identical image</text>
+
+  <rect x="230" y="230" width="170" height="48" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="246" y="251" class="am-node" fill="#86efac">session store</text>
+  <text x="246" y="268" class="am-node-sub">shared, not local</text>
+
+  <!-- state -->
+  <rect x="412" y="122" width="170" height="48" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="428" y="143" class="am-node" fill="#86efac">cache</text>
+  <text x="428" y="160" class="am-node-sub">read-mostly keys</text>
+
+  <rect x="412" y="176" width="170" height="48" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="428" y="197" class="am-node" fill="#86efac">primary</text>
+  <text x="428" y="214" class="am-node-sub">every write</text>
+
+  <rect x="412" y="230" width="170" height="48" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="428" y="251" class="am-node" fill="#86efac">read replicas</text>
+  <text x="428" y="268" class="am-node-sub">page reads</text>
+
+  <!-- async -->
+  <rect x="594" y="122" width="170" height="48" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="610" y="143" class="am-node" fill="#86efac">queue</text>
+  <text x="610" y="160" class="am-node-sub">one row per job</text>
+
+  <rect x="594" y="176" width="170" height="48" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="610" y="197" class="am-node" fill="#86efac">workers ×2</text>
+  <text x="610" y="214" class="am-node-sub">retry + backoff</text>
+
+  <rect x="594" y="230" width="170" height="48" rx="9" fill="#101728" stroke="#f59e0b"/>
+  <text x="610" y="251" class="am-node" fill="#fbbf24">dead-letter</text>
+  <text x="610" y="268" class="am-node-sub">parked, alerted</text>
+
+  <!-- telemetry -->
+  <rect x="776" y="122" width="170" height="48" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="792" y="143" class="am-node" fill="#86efac">metrics</text>
+  <text x="792" y="160" class="am-node-sub">counters, histograms</text>
+
+  <rect x="776" y="176" width="170" height="48" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="792" y="197" class="am-node" fill="#86efac">logs</text>
+  <text x="792" y="214" class="am-node-sub">id per line</text>
+
+  <rect x="776" y="230" width="170" height="48" rx="9" fill="#101728" stroke="#22c55e"/>
+  <text x="792" y="251" class="am-node" fill="#86efac">traces</text>
+  <text x="792" y="268" class="am-node-sub">joined spans</text>
+  <circle cx="932" cy="136" r="4" fill="#22c55e" class="am-pulse"/>
+
+  <!-- group arrows -->
+  <line x1="222" y1="146" x2="226" y2="146" class="am-flow" marker-end="url(#amArrow)"/>
+  <line x1="222" y1="200" x2="226" y2="200" class="am-flow" marker-end="url(#amArrow)"/>
+  <line x1="404" y1="146" x2="408" y2="146" class="am-flow" marker-end="url(#amArrow)"/>
+  <line x1="404" y1="254" x2="408" y2="254" class="am-flow" marker-end="url(#amArrow)"/>
+  <line x1="586" y1="254" x2="590" y2="254" class="am-flow" marker-end="url(#amArrow)"/>
+  <line x1="768" y1="146" x2="772" y2="146" class="am-flow" marker-end="url(#amArrow)"/>
+
+  <!-- chips -->
+  <text x="48" y="308" class="am-col">THE SIX MOVES, IN THE ORDER THAT WORKS</text>
+
+  <rect x="48" y="318" width="143" height="44" rx="9" fill="#0f1729" stroke="#1f4a3a"/>
+  <text x="62" y="338" class="am-chip">1 · stateless</text>
+  <text x="62" y="353" class="am-chip-sub">any node answers</text>
+
+  <rect x="199" y="318" width="143" height="44" rx="9" fill="#0f1729" stroke="#1f4a3a"/>
+  <text x="213" y="338" class="am-chip">2 · cache</text>
+  <text x="213" y="353" class="am-chip-sub">memory first</text>
+
+  <rect x="350" y="318" width="143" height="44" rx="9" fill="#0f1729" stroke="#1f4a3a"/>
+  <text x="364" y="338" class="am-chip">3 · one writer</text>
+  <text x="364" y="353" class="am-chip-sub">replicas read</text>
+
+  <rect x="501" y="318" width="143" height="44" rx="9" fill="#0f1729" stroke="#1f4a3a"/>
+  <text x="515" y="338" class="am-chip">4 · queue</text>
+  <text x="515" y="353" class="am-chip-sub">retry + backoff</text>
+
+  <rect x="652" y="318" width="143" height="44" rx="9" fill="#0f1729" stroke="#1f4a3a"/>
+  <text x="666" y="338" class="am-chip">5 · edge cache</text>
+  <text x="666" y="353" class="am-chip-sub">hashed + sized</text>
+
+  <rect x="803" y="318" width="143" height="44" rx="9" fill="#0f1729" stroke="#1f4a3a"/>
+  <text x="817" y="338" class="am-chip">6 · trace id</text>
+  <text x="817" y="353" class="am-chip-sub">one id, 3 stores</text>
+
+  <text x="48" y="392" class="am-note">Each move was made because a number moved first; each left the system able to answer a question it could not before.</text>
+
+  <!-- panels -->
+  <rect x="32" y="428" width="460" height="108" rx="10" fill="#0f1729" stroke="#1f4a3a"/>
+  <text x="52" y="454" class="am-panel" fill="#86efac">WHAT THE WHOLE DESIGN BUYS</text>
+  <text x="52" y="480" class="am-node-sub" fill="#cbd5e1">A crash, a full disk and a slow query land in three</text>
+  <text x="52" y="498" class="am-node-sub" fill="#cbd5e1">different places. One request can be followed end to end.</text>
+  <text x="52" y="520" class="am-node-sub" fill="#64748b">Capacity became a number to change, not a rewrite.</text>
+
+  <rect x="508" y="428" width="460" height="108" rx="10" fill="#0f1729" stroke="#3f1d26"/>
+  <text x="528" y="454" class="am-panel" fill="#fca5a5">WHAT IT COSTS</text>
+  <text x="528" y="480" class="am-node-sub" fill="#cbd5e1">Five more moving parts, each needing an owner, a config</text>
+  <text x="528" y="498" class="am-node-sub" fill="#cbd5e1">and an alert. Every added hop is a new way to fail slowly.</text>
+  <text x="528" y="520" class="am-node-sub" fill="#64748b">Adopt a move when its signal appears, not before.</text>
+
+  <text x="32" y="566" class="am-note">This is not the end state. It is the state where each next problem has somewhere to show up.</text>
+</svg>

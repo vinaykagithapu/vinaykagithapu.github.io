@@ -112,3 +112,8 @@ openrouter:
   label: OpenRouter
   permalink: /openrouter
   description: OpenRouter — unified LLM gateway, multi-provider routing, and model marketplace
+
+system-design:
+  label: System Design
+  permalink: /system-design
+  description: Before-and-after system design — where work happens, where truth lives, and what fails first
