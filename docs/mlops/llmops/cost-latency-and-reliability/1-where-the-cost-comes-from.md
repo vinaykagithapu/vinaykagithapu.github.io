@@ -214,3 +214,10 @@ Read the top fifty. They usually share one cause.
 - [ ] There is a per-conversation budget.
 
 Next: [treat latency as a budget you spend across steps](/docs/mlops/llmops/cost-latency-and-reliability/latency-is-a-budget).
+
+:::tip See this measured
+[The compute-budget capstone](/docs/mlops/capstone/loop-budget/) takes "model
+choice is matched to difficulty" and makes the model itself the choice: NVIDIA's
+Dory2.0 4B runs a shared block 1–4 times per token, so accuracy and cost per solved
+task both move with a number you pick per request.
+:::

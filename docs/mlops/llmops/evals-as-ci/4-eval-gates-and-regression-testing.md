@@ -293,3 +293,10 @@ The goal is not zero failures. It is zero **surprises**.
 - [ ] Gate failures are reviewed to improve the suite.
 
 Next: [close the loop with evals in production](/docs/mlops/llmops/evals-as-ci/evaluating-in-production).
+
+:::tip See this enforced
+[The compute-budget capstone](/docs/mlops/capstone/loop-budget/stage-4-gate-it/)
+applies this to a model whose score is a function of inference compute: the gate
+pins the loop count next to the accuracy, and CI fails if the committed chart stops
+matching the committed numbers.
+:::
