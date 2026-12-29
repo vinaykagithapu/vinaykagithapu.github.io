@@ -8,6 +8,8 @@ title: Features Tour
 
 Everything else in the toolbox, grouped by the job it does.
 
+![Animated map in three columns: where you sit — a local terminal, SSH then herdr, a thin remote client, saved machines, or a supervised server; what holds the work — one background Herdr server on the machine holding the code, with panes rolled up into tabs and workspaces and every agent reporting working, blocked, done, idle, or unknown; what survives — detach, restart, integration resume, pane history, and update handoff; a footer names the three control layers: agent skill, CLI, and socket API](/img/herdr/toolbox-map.svg)
+
 ## Mouse-first UI (and keys when you want them)
 
 The whole interface is clickable: panes, tabs, workspaces, split borders, right-click menus, links. Keyboard control is an optional layer.

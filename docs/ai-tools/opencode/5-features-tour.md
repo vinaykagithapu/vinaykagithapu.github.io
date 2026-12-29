@@ -8,6 +8,8 @@ title: Features Tour & What's New
 
 A map of everything OpenCode offers today — grouped so you know where to look — plus how to track new releases.
 
+![Animated map in three columns: seven surfaces you can work from — TUI, CLI, web, IDE, desktop app, console, and GitHub or GitLab pull requests; the optional configuration they all read — models, agents, skills, commands, MCP servers, custom tools, permissions, rules, formatters and LSP, themes and keybinds; and four things you can build on — SDK, headless server, plugins, and ACP](/img/opencode/surfaces-and-sdk.svg)
+
 ## Where you can work
 
 | Surface | What it is |

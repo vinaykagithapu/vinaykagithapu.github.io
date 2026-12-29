@@ -8,6 +8,8 @@ title: Automation and SDKs
 
 The Web UI is one surface. The same runtime is available as a one-shot CLI, a protocol server, and a library — which is what makes `dsh` interesting outside your laptop.
 
+![Animated map in three columns: five ways to call one runtime — headless CLI, ACP for editors, the TypeScript SDK, the Python SDK, and schedules or webhooks; what runs under each call — a profile, a permission preset, a provider and model, and a session with its workspace and DSH_HOME, with headless ignoring keys saved in the UI; what comes back — an exit code, stdout and stderr, a session-to-final JSON event stream, and the lossless session log; a footer lists the two conditions for a green run and warns to pin the version](/img/deepseek-harness/automation-map.svg)
+
 | Surface | Entry point | Best for |
 |---|---|---|
 | Headless CLI | `dsh headless "task"` | CI steps, cron jobs, batch work |

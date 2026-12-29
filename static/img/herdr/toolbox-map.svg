@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="hTbTitle hTbDesc">
+  <title id="hTbTitle">Herdr features map: clients attach to one background server on the machine that holds the code, and state survives the client</title>
+  <desc id="hTbDesc">Three columns. Left, the clients you can sit at: a local terminal, SSH then herdr, a thin remote client, several saved machines in one window, or a supervised headless server. Centre, the Herdr server on the machine where the code lives, holding panes that roll up into tabs and workspaces, with agent states working, blocked, done, idle and unknown, reached over a local socket owned by your user. Right, what survives: detaching leaves the server running, a full restart restores layout and cwd but not processes, integrations resume the agent's own session, pane history replays the screen, and update handoff is best effort. A footer strip names the three control layers — agent skill, CLI, socket API — all returning JSON, and warns that plugins are ordinary code to review before installing.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .panel { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; fill: #94a3b8; }
+      .cli { fill: #7dd3fc; }
+      .srv { fill: #86efac; }
+      .sta { fill: #c4b5fd; }
+      .item { font-size: 11.5px; fill: #cbd5e1; }
+      .item-sub { font-size: 9.5px; fill: #64748b; }
+      .row-main { font-size: 11px; fill: #cbd5e1; }
+      .tiny { font-size: 10.5px; fill: #94a3b8; }
+      .note { font-size: 10.5px; fill: #64748b; }
+      .flow { stroke: #22d3ee; stroke-width: 1.7; stroke-dasharray: 5 7; animation: hTbFlow 1.7s linear infinite; }
+      .pulse { animation: hTbPulse 2.7s ease-in-out infinite; }
+      @keyframes hTbFlow { to { stroke-dashoffset: -24; } }
+      @keyframes hTbPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="hTbArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="560" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">One server, many windows onto it</text>
+  <text x="32" y="62" class="sub">Clients come and go. The server, the panes, and your agents keep running on the machine that holds the code.</text>
+
+  <!-- clients -->
+  <rect x="32" y="92" width="248" height="300" rx="12" fill="#0d1424" stroke="#22304a"/>
+  <text x="52" y="116" class="panel cli">WHERE YOU SIT</text>
+
+  <rect x="48" y="130" width="216" height="38" rx="7" fill="#101728" stroke="#22d3ee"/>
+  <text x="60" y="147" class="row-main">local terminal</text>
+  <text x="60" y="161" class="item-sub">the flagship surface</text>
+
+  <rect x="48" y="176" width="216" height="38" rx="7" fill="#101728" stroke="#22304a"/>
+  <text x="60" y="193" class="row-main">ssh box, then herdr</text>
+  <text x="60" y="207" class="item-sub">works from a phone</text>
+
+  <rect x="48" y="222" width="216" height="38" rx="7" fill="#101728" stroke="#22304a"/>
+  <text x="60" y="239" class="row-main">herdr --remote</text>
+  <text x="60" y="253" class="item-sub">thin client, local feel</text>
+
+  <rect x="48" y="268" width="216" height="38" rx="7" fill="#101728" stroke="#22304a"/>
+  <text x="60" y="285" class="row-main">saved machines</text>
+  <text x="60" y="299" class="item-sub">many at once, separate links</text>
+
+  <rect x="48" y="314" width="216" height="38" rx="7" fill="#101728" stroke="#22304a"/>
+  <text x="60" y="331" class="row-main">herdr server</text>
+  <text x="60" y="345" class="item-sub">supervised, service-style</text>
+  <text x="48" y="374" class="note">Each client tracks its own "seen".</text>
+
+  <line x1="284" y1="242" x2="300" y2="242" class="flow" marker-end="url(#hTbArrow)"/>
+
+  <!-- server -->
+  <rect x="304" y="92" width="356" height="300" rx="12" fill="#0d1424" stroke="#1f4a3a"/>
+  <text x="324" y="116" class="panel srv">WHAT HOLDS THE WORK</text>
+
+  <rect x="320" y="128" width="324" height="24" rx="6" fill="#120f1f" stroke="#22c55e"/>
+  <text x="332" y="145" class="row-main" fill="#86efac">herdr server · local socket, your user</text>
+
+  <rect x="320" y="160" width="324" height="28" rx="6" fill="#101728" stroke="#24344d"/>
+  <text x="332" y="179" class="row-main">pane — one agent, own process</text>
+
+  <rect x="320" y="194" width="324" height="28" rx="6" fill="#101728" stroke="#24344d"/>
+  <text x="332" y="213" class="row-main">tab — rollup of its panes</text>
+
+  <rect x="320" y="228" width="324" height="28" rx="6" fill="#101728" stroke="#24344d"/>
+  <text x="332" y="247" class="row-main">workspace — worktree or remote box</text>
+
+  <g>
+    <rect x="320" y="266" width="324" height="60" rx="7" fill="#101728" stroke="#24344d"/>
+    <text x="332" y="285" class="item-sub">every agent reports one of</text>
+    <circle cx="336" cy="302" r="3.5" fill="#f59e0b"/>
+    <text x="346" y="306" class="row-main" fill="#fbbf24">working</text>
+    <circle cx="404" cy="302" r="3.5" fill="#ef4444"/>
+    <text x="414" y="306" class="row-main" fill="#fca5a5">blocked</text>
+    <circle cx="482" cy="302" r="3.5" fill="#22c55e"/>
+    <text x="492" y="306" class="row-main" fill="#86efac">done</text>
+    <circle cx="550" cy="302" r="3.5" fill="#64748b"/>
+    <text x="560" y="306" class="row-main">idle</text>
+  </g>
+
+  <text x="320" y="348" class="note">blocked surfaces at the workspace</text>
+  <text x="320" y="364" class="note">level, so you answer a queue</text>
+  <text x="320" y="380" class="note">instead of polling five panes.</text>
+  <circle cx="636" cy="142" r="4" fill="#22c55e" class="pulse"/>
+
+  <line x1="660" y1="242" x2="676" y2="242" class="flow" marker-end="url(#hTbArrow)"/>
+
+  <!-- state -->
+  <rect x="680" y="92" width="288" height="300" rx="12" fill="#0d1424" stroke="#3b2f63"/>
+  <text x="700" y="116" class="panel sta">WHAT SURVIVES</text>
+
+  <rect x="696" y="130" width="256" height="34" rx="7" fill="#101728" stroke="#4c3f78"/>
+  <text x="708" y="146" class="row-main">detach · prefix+q</text>
+  <text x="708" y="158" class="item-sub">server keeps running</text>
+
+  <rect x="696" y="172" width="256" height="34" rx="7" fill="#101728" stroke="#4c3f78"/>
+  <text x="708" y="188" class="row-main">restart</text>
+  <text x="708" y="200" class="item-sub">layout + cwd, not processes</text>
+
+  <rect x="696" y="214" width="256" height="34" rx="7" fill="#101728" stroke="#4c3f78"/>
+  <text x="708" y="230" class="row-main">integration</text>
+  <text x="708" y="242" class="item-sub">reopens the agent's session</text>
+
+  <rect x="696" y="256" width="256" height="34" rx="7" fill="#101728" stroke="#4c3f78"/>
+  <text x="708" y="272" class="row-main">pane history</text>
+  <text x="708" y="284" class="item-sub">screen replay where available</text>
+
+  <rect x="696" y="298" width="256" height="34" rx="7" fill="#101728" stroke="#4c3f78"/>
+  <text x="708" y="314" class="row-main">update --handoff</text>
+  <text x="708" y="326" class="item-sub">best effort, supported servers</text>
+
+  <text x="696" y="350" class="note">SIGHUP is ignored: closing the</text>
+  <text x="696" y="366" class="note">launching shell does not</text>
+  <text x="696" y="382" class="note">kill your panes.</text>
+
+  <!-- control layers -->
+  <rect x="32" y="412" width="936" height="102" rx="10" fill="#0f1729" stroke="#1e293b"/>
+  <text x="52" y="436" class="panel" fill="#7dd3fc">THREE CONTROL LAYERS, ONE JSON SURFACE</text>
+
+  <rect x="52" y="446" width="230" height="30" rx="15" fill="#101728" stroke="#4c3f78"/>
+  <text x="66" y="466" class="tiny" fill="#c4b5fd">agent skill · inside a pane</text>
+
+  <rect x="294" y="446" width="230" height="30" rx="15" fill="#101728" stroke="#22304a"/>
+  <text x="308" y="466" class="tiny">CLI wrappers · scripts</text>
+
+  <rect x="536" y="446" width="230" height="30" rx="15" fill="#101728" stroke="#22304a"/>
+  <text x="550" y="466" class="tiny">socket API · events, tools</text>
+
+  <rect x="778" y="446" width="174" height="30" rx="15" fill="#101728" stroke="#1f4a3a"/>
+  <text x="792" y="466" class="tiny" fill="#86efac">plugins · opt in</text>
+
+  <text x="52" y="498" class="note">The skill only drives Herdr when HERDR_ENV=1. Plugins are ordinary code that runs as you — read them first.</text>
+</svg>
