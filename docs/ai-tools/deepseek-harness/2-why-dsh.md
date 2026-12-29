@@ -8,6 +8,8 @@ title: Why DeepSeek Harness?
 
 Plenty of agents can edit a file and run a test. The interesting question is *what you control* when they do. DeepSeek Harness is interesting because it exposes the parts that other tools usually keep to themselves.
 
+![Animated three-column map: five entry points — web, desktop, headless, ACP, and SDK — feed one harness in which the model adapter, agent preset, permission preset, and session log are all replaceable; the right column lists what that buys](/img/deepseek-harness/dsh-why.svg)
+
 ## Six problems it solves
 
 ### 1. Model churn

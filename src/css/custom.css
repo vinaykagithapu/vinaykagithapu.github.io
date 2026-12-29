@@ -464,14 +464,19 @@ table {
   }
 }
 
-/* Wide animated diagrams keep their labels legible on small screens. */
+/* Wide animated diagrams keep their labels legible on small screens.
+   Every image referenced from docs/ and blog/ is at least 720 px wide,
+   so this never upscales a figure; it only stops one shrinking to a
+   scroll-stopping 358 px. */
 @media (max-width: 996px) {
-  .markdown p:has(> img[src*="/img/hex/"]) {
+  .markdown p:has(> img),
+  .markdown p:has(> a > img) {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
 
-  .markdown p:has(> img[src*="/img/hex/"]) img {
+  .markdown p:has(> img) > img,
+  .markdown p:has(> a > img) img {
     min-width: 720px;
     max-width: none;
   }

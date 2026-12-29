@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="ocWhyTitle ocWhyDesc">
+  <title id="ocWhyTitle">Chatbots answer, the OpenCode agent finishes the work: prompt, read the repo, edit as a diff, run checks, you review, pull request</title>
+  <desc id="ocWhyDesc">Two lanes compared. The chatbot lane runs question to answer and stops there, which is fine for syntax questions and explanations. The agent lane runs your task through reading the repository, editing files as a diff, running builds and tests, your review in plan mode, and a reviewed pull request, with an undo and redo loop back to the edit step. Five chips below name the reasons people switch: open source, terminal-native, any model, diffs you can undo, and it grows with you.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e5e7eb; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .sub { font-size: 13px; fill: #94a3b8; }
+      .lane { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; fill: #94a3b8; }
+      .lane-agent { fill: #7dd3fc; }
+      .node { font-size: 12.5px; font-weight: 700; fill: #e2e8f0; }
+      .node-sub { font-size: 10px; fill: #64748b; }
+      .tiny { font-size: 10.5px; fill: #94a3b8; }
+      .note { font-size: 11px; fill: #64748b; }
+      .chip { font-size: 11px; fill: #cbd5e1; }
+      .closing { font-size: 12px; fill: #94a3b8; }
+      .flow { stroke: #22d3ee; stroke-width: 1.8; stroke-dasharray: 5 7; animation: ocFlow 1.5s linear infinite; }
+      .flow-muted { stroke: #475569; stroke-width: 1.6; stroke-dasharray: 4 7; }
+      .undo { stroke: #a5b4fc; stroke-width: 1.6; stroke-dasharray: 4 6; animation: ocUndo 1.8s linear infinite; }
+      .pulse { animation: ocPulse 2.8s ease-in-out infinite; }
+      @keyframes ocFlow { to { stroke-dashoffset: -24; } }
+      @keyframes ocUndo { to { stroke-dashoffset: 20; } }
+      @keyframes ocPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <marker id="ocArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="ocArrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="ocArrowUndo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a5b4fc"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="520" rx="16" fill="#0b1020" stroke="#1e293b"/>
+  <text x="32" y="40" class="title">Chatbots answer. Agents finish the work.</text>
+  <text x="32" y="62" class="sub">The split is not intelligence — it is whether the tool can edit your files, run your checks, and show you the diff.</text>
+
+  <!-- chatbot lane -->
+  <rect x="32" y="86" width="936" height="104" rx="12" fill="#0d1424" stroke="#22304a"/>
+  <text x="52" y="110" class="lane">CHATBOT</text>
+
+  <rect x="52" y="122" width="140" height="46" rx="8" fill="#101728" stroke="#2a3550"/>
+  <text x="122" y="150" class="node" text-anchor="middle">your question</text>
+  <line x1="196" y1="145" x2="216" y2="145" class="flow-muted" marker-end="url(#ocArrowMuted)"/>
+  <rect x="220" y="122" width="180" height="46" rx="8" fill="#101728" stroke="#2a3550"/>
+  <text x="310" y="150" class="node" text-anchor="middle">an answer, in chat</text>
+  <line x1="404" y1="145" x2="424" y2="145" class="flow-muted" marker-end="url(#ocArrowMuted)"/>
+  <text x="432" y="150" class="note">✕ stops at the answer</text>
+
+  <text x="700" y="140" class="note">good for: syntax questions,</text>
+  <text x="700" y="156" class="note">explanations, one-line completions</text>
+
+  <!-- agent lane -->
+  <rect x="32" y="214" width="936" height="188" rx="12" fill="#0d1424" stroke="#1f4a63"/>
+  <text x="52" y="238" class="lane lane-agent">OPENCODE AGENT</text>
+
+  <g>
+    <rect x="52" y="252" width="126" height="56" rx="9" fill="#101728" stroke="#22d3ee"/>
+    <text x="115" y="276" class="node" text-anchor="middle">task</text>
+    <text x="115" y="293" class="node-sub" text-anchor="middle">your prompt</text>
+  </g>
+  <g>
+    <rect x="200" y="252" width="126" height="56" rx="9" fill="#101728" stroke="#22304a"/>
+    <text x="263" y="276" class="node" text-anchor="middle">read repo</text>
+    <text x="263" y="293" class="node-sub" text-anchor="middle">files, tests</text>
+  </g>
+  <g>
+    <rect x="348" y="252" width="126" height="56" rx="9" fill="#101728" stroke="#22304a"/>
+    <text x="411" y="276" class="node" text-anchor="middle">edit</text>
+    <text x="411" y="293" class="node-sub" text-anchor="middle">as a diff</text>
+  </g>
+  <g>
+    <rect x="496" y="252" width="126" height="56" rx="9" fill="#101728" stroke="#22304a"/>
+    <text x="559" y="276" class="node" text-anchor="middle">run checks</text>
+    <text x="559" y="293" class="node-sub" text-anchor="middle">builds, tests</text>
+  </g>
+  <g>
+    <rect x="644" y="252" width="126" height="56" rx="9" fill="#101728" stroke="#22304a"/>
+    <text x="707" y="276" class="node" text-anchor="middle">you review</text>
+    <text x="707" y="293" class="node-sub" text-anchor="middle">plan mode</text>
+  </g>
+  <g>
+    <rect x="792" y="252" width="126" height="56" rx="9" fill="#101728" stroke="#22304a"/>
+    <text x="855" y="276" class="node" text-anchor="middle">pull request</text>
+    <text x="855" y="293" class="node-sub" text-anchor="middle">reviewed</text>
+  </g>
+
+  <line x1="182" y1="280" x2="194" y2="280" class="flow" marker-end="url(#ocArrow)"/>
+  <line x1="330" y1="280" x2="342" y2="280" class="flow" marker-end="url(#ocArrow)"/>
+  <line x1="478" y1="280" x2="490" y2="280" class="flow" marker-end="url(#ocArrow)"/>
+  <line x1="626" y1="280" x2="638" y2="280" class="flow" marker-end="url(#ocArrow)"/>
+  <line x1="774" y1="280" x2="786" y2="280" class="flow" marker-end="url(#ocArrow)"/>
+
+  <path d="M 707 308 L 707 330 L 411 330 L 411 312" fill="none" class="undo" marker-end="url(#ocArrowUndo)"/>
+  <text x="559" y="346" class="note" text-anchor="middle" fill="#a5b4fc">/undo · /redo — step through changes like text edits</text>
+
+  <text x="52" y="378" class="note">Nothing lands in your codebase unseen.</text>
+  <text x="948" y="378" class="note" text-anchor="end">Runs over SSH, in containers, anywhere a shell exists.</text>
+
+  <!-- five reasons -->
+  <g>
+    <rect x="52" y="426" width="104" height="28" rx="14" fill="#101728" stroke="#24344d"/>
+    <text x="104" y="444" class="chip" text-anchor="middle">open source</text>
+  </g>
+  <g>
+    <rect x="168" y="426" width="132" height="28" rx="14" fill="#101728" stroke="#24344d"/>
+    <text x="234" y="444" class="chip" text-anchor="middle">terminal-native</text>
+  </g>
+  <g>
+    <rect x="312" y="426" width="96" height="28" rx="14" fill="#101728" stroke="#24344d"/>
+    <text x="360" y="444" class="chip" text-anchor="middle">any model</text>
+  </g>
+  <g>
+    <rect x="420" y="426" width="156" height="28" rx="14" fill="#101728" stroke="#24344d"/>
+    <text x="498" y="444" class="chip" text-anchor="middle">diffs you can undo</text>
+  </g>
+  <g>
+    <rect x="588" y="426" width="138" height="28" rx="14" fill="#101728" stroke="#24344d"/>
+    <text x="657" y="444" class="chip" text-anchor="middle">grows with you</text>
+  </g>
+
+  <circle cx="756" cy="440" r="4" fill="#22c55e" class="pulse"/>
+  <text x="768" y="444" class="note">rules travel in AGENTS.md</text>
+
+  <text x="500" y="492" class="closing" text-anchor="middle">Pick the tool for the job: chatbots answer, agents ship.</text>
+</svg>
