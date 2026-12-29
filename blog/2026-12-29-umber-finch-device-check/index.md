@@ -35,7 +35,7 @@ Where those disagree — how much remote control existed, which fields were actu
 - **It was encrypted, with no local key.** 255,597 bytes holding four AES-256-GCM candidate blocks. The app could not decrypt it alone.
 - **Anthropic's servers switched it on.** A remote flag, then a grant returned by `POST /api/organizations/{org}/device_check_token`; the first 32 bytes of that grant opened one block and released a 61,712-byte WebAssembly program.
 - **It produced a device report.** One offline run made 153 native queries and built 136 fields. One live capture returned 20 readable fields plus an 8,291-byte encrypted block.
-- **It was removed.** 20.3155.2, 20.9373.0 and 19.39161.8 no longer contain the file or matching code in `app.asar`. Anthropic says the test is off and the data is being deleted.
+- **It was removed.** 20.3155.2 and 19.39161.8 no longer contain the file or matching code in `app.asar`, on macOS, Windows and Linux; Anthropic names 20.9373.0 as the threshold for its "latest" channel. Anthropic says the test is off and the data is being deleted.
 
 Everything else — intent, whether any ban followed, what the phone apps did — is contested, undocumented, or both. That is the honest boundary of the record, and it is where the last section starts.
 
@@ -104,7 +104,7 @@ Three details in that list did most of the work in the public argument.
 
 **Port 7890 was labeled `clash` from the port table alone.** The check read listening ports without process names, so on the researchers' test machine a *different* proxy listening on 7890 earned the same label. A heuristic that is wrong sometimes is still usable for triage. It is not evidence, and it should not be treated as one.
 
-**The five-second counter counts events, not content.** The teardown found counts of keyboard and mouse events inside the Claude window and no recording of which keys were pressed, where the pointer was, or what was typed. Anthropic says the same. Every serious analysis of the module agrees on this point; the "keylogger" framing does not survive contact with the code.
+**The five-second counter counts events, not content.** The teardown found counts of keyboard and mouse events inside the Claude window and no recording of which keys were pressed, where the pointer was, or what was typed. Anthropic's note says the test did not read "anything you typed." Every serious analysis of the module agrees on this point; the "keylogger" framing does not survive contact with the code.
 
 The other correction worth making: items 110–128 in the viral list were **Claude Code's own request metadata** — device ID, working directory, Git branch — not Umber Finch. LiteLoaderCC found no Umber Finch in the CLI, and Anthropic says the test never ran there. Two programs were folded into one thread, and the resulting list was wrong in a way that made the real findings easier to dismiss.
 
@@ -174,29 +174,31 @@ What made it hold up was the shape of the evidence, not its volume:
 - A **named endpoint with a flag number** — `device_check_token`, `4002574122`.
 - A **live capture** with counts — 26 checks, 20 fields, 8,291 bytes.
 - A **reproducible script**, published.
-- A **removal check** using the same method in reverse: 6 references in 20.3155.1, 0 in 20.3155.2.
+- A **removal check** using the same method in reverse: `grep -c umber-finch` on `app.asar` returned 6 for 20.3155.1 and 0 for 20.3155.2.
 
 That last one is the part I find most instructive. The same grep that proved the module existed proved it was gone. When the verification method is public, the fix can be verified by the people who found the problem, without waiting for a vendor statement.
 
 ## 7. How it was fixed
 
-![What the fix changed: builds 20.3155.2 on stable, 20.9373.0 on latest and 19.39161.8 on staggered no longer contain the file or matching code, with 6 references dropping to 0; below, the cleanup Anthropic described and what it does not explain](./07-the-fix.svg)
+![What the fix changed: the stable build 20.3155.2 and staggered 19.39161.8 were checked and no longer contain the payload or matching code, with the umber-finch count in app.asar dropping from 6 to 0 and the Linux archive clean, while 20.9373.0 is Anthropic's stated threshold for the latest channel rather than an independently re-checked build; below, the cleanup Anthropic described and what it does not explain](./07-the-fix.svg)
 
-The removal was fast by the standards of large-client releases. 20.3155.2 and 19.39161.8 were published on 28 December; the module was gone from the official packages and from `app.asar`, and the Linux build was clean too. Anthropic pointed users at three thresholds:
+The removal was fast by the standards of large-client releases. 20.3155.2 and 19.39161.8 were published on 28 December; the module was gone from the official packages and from `app.asar`, including the Linux build. Anthropic pointed users at three thresholds, though only two of the three builds were re-checked by outsiders:
 
-| Channel | Version without the code |
-|---|---|
-| Stable | 20.3155.2 or later |
-| Latest | 20.9373.0 or later |
-| Staggered | 19.39161.8 or later |
+| Channel | Version without the code | Independent check |
+|---|---|---|
+| Stable | 20.3155.2 or later | macOS, Windows and Linux packages searched |
+| Latest | 20.9373.0 or later | Anthropic's stated threshold, not re-checked here |
+| Staggered | 19.39161.8 or later | module gone on macOS, Windows and Linux |
+
+The verification record that came with the removal is worth reading closely, because it is precise about what stayed. `app.asar` still holds one `device_check_unavailable` error string, the worker files still contain generic `finch` substrings, and `ion-dist.asar` keeps a single `device_check_token` reference in bundled web code that posts to that endpoint as part of session reporting. None of those is a payload or a loader. But it is why the accurate sentence is "the module is gone," not "nothing about device checks remains."
 
 The help-center note adds the rest of Anthropic's account: the test ran 15–27 December, reached fewer than 10% of Free, Pro, Max and Ultra accounts, skipped Team and Enterprise, API, Government and terminal Claude Code, did not read chats, documents or typed text, is off, and its data is being deleted except where legally required to keep it. It also discloses that the iOS and Android apps "included code related to a similar test", now off, with removal in upcoming releases. And it concedes the important sentence: the code "was broader than the test required, and could have allowed for access to data that we did not collect."
 
 That concession is the closest thing to a root cause in the record. It is also where the explanation stops. The note does not say why the payload had to be encrypted, why the key had to be remote, why there was no setting, or which of the 136 fields were actually requested in practice.
 
-**What the fix does:** removes the capability from the build, turns the server gate off, and starts deleting the data.
+**What the fix does:** removes the payload, its loader and the gate from the build, turns the test off on the server side, and starts deleting the data.
 
-**What the fix does not do:** add an opt-out, publish an audit, explain the encryption, or prevent the same capability returning under another name. The Register's report made that point directly, and it is the right one. A point release reverts a binary. It does not revert the design philosophy that produced it — and the endpoint, the flag mechanism and the pattern all still exist.
+**What the fix does not do:** add an opt-out, publish an audit, explain the encryption, or prevent the same capability returning under another name. The Register's report made that point directly, and it is the right one. A point release reverts a binary. It does not revert the design philosophy that produced it — the request path is still referenced in the app's bundled web code, and nothing about the pattern has changed.
 
 If you used Claude Desktop in December, the practical checks are small: compare your version against the thresholds above, and treat a leftover `umber-finch.json` as a hint rather than proof. Researchers read the code as writing that marker when the client asks for permission; Anthropic says the file's presence does not mean the check ran or that data was collected. Anthropic's position is that no user action is required because the data is being deleted.
 
@@ -220,7 +222,7 @@ And four questions worth asking any desktop client, not just this one:
 - **Can I see what it sends?** A payload, a field list, a size — or only a promise.
 - **Who shares my host?** VMs, RDP sessions, resale. What joins my account to someone else's machine.
 
-Anthropic deserves credit for the parts it got right: it confirmed the test within a day of the public post, removed the module the next day, admitted the collection was broader than needed, and committed to deletion. Osmani, who took the public questions, said he had "zero involvement" in the change shipping and "pushed for it to be removed as soon as I learned what happened", and called the collection "overzealous". Those are not nothing.
+Anthropic deserves credit for the parts it got right: it confirmed the test within a day of the public post, removed the module the next day, admitted the collection was broader than needed, and committed to deletion. Osmani, who took the public questions, said he had "zero involvement" in the change and "did push for them to be turned off as soon as I learned about them today," and called the collection "overzealous." Those are not nothing.
 
 They are also not the point. The module was encrypted, server-gated, absent from the changelog, and had no opt-out. Outsiders, not the company, did the discovery. That ordering is the lesson.
 
@@ -256,7 +258,7 @@ The pattern is bigger than one release. Client-side checks are becoming normal �
 - [LiteLoaderCC: What Does Claude Actually See?](https://github.com/LiteLoaderCC/claude-risk-control-report) — teardown, payload, key, `decrypt.mjs`
 - [WildVariable01's field list on X](https://x.com/WildVariable01/status/2137028909870858703)
 - [The Register: Anthropic under fire for hoovering up metadata on Claude users](https://www.theregister.com/security/2026-12-28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502)
-- [BleepingComputer: Anthropic removes Claude app system scanner after privacy backlash](https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-privacy-backlash/)
+- [BleepingComputer: Anthropic removes Claude app system scanner after backlash](https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/)
 - [SiliconANGLE: Anthropic removes Claude Desktop module that collected user device data](https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/)
 - [Cybernews: Anthropic caught hiding device-scanning module in Claude Desktop](https://cybernews.com/security/anthropic-claude-desktop-umber-finch-tracking/)
 - [Michael Tsai: Claude App's "Umber Finch" Data Collection](https://mjtsai.com/blog/2026/12/28/claude-apps-umber-finch-data-collection/)
